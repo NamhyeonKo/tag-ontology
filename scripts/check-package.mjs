@@ -29,7 +29,7 @@ try {
   run(process.execPath, ['--input-type=module', '-e', `
     import assert from 'node:assert/strict';
     import { Ontology, validate } from 'tag-ontology';
-    import { OverlayError, overlayIssues, readOverlay, scan } from 'tag-ontology/vault';
+    import { OverlayError, overlayIssues, readOverlay, resolveLink, scan } from 'tag-ontology/vault';
     import { treePositions } from 'tag-ontology/view';
     assert.ok(import.meta.resolve('tag-ontology').endsWith('/dist/index.js'));
     assert.ok(import.meta.resolve('tag-ontology/view').endsWith('/dist/view/index.js'));
@@ -40,6 +40,7 @@ try {
     assert.equal(typeof readOverlay, 'function');
     assert.equal(typeof overlayIssues, 'function');
     assert.equal(typeof OverlayError, 'function');
+    assert.equal(resolveLink(['a/B.md'], 'x.md', 'B'), 'a/B.md');
   `], installed);
 
   const vault = join(temp, 'vault');
@@ -56,6 +57,7 @@ try {
   assert.equal(run(bin, ['--version'], vault), `${pkg.version}\n`);
   assert.equal(cli(['check']).ok, true);
   assert.equal(cli(['scan']).notes.length, 4);
+  assert.ok(cli(['scan']).notes.every(note => Array.isArray(note.links)));
   assert.deepEqual(cli(['show', 'ML', '--notes']).notePaths, ['Nested/Deep/Note.md', 'notes/Alpha.md']);
   writeFileSync(join(vault, 'changes.json'), JSON.stringify({ changes: [{ kind: 'delete', tag: 'unused-leaf' }] }));
   const plan = cli(['plan', 'changes.json']);

@@ -11,7 +11,7 @@ npx tag-ontology <command> [arguments] [options]
 | Command | What it does | Writes |
 | --- | --- | --- |
 | [`check`](#check) | Validates the dictionary and reports errors and warnings | nothing |
-| [`scan [paths…]`](#scan) | Reads notes: frontmatter, tags, body tags, headings | nothing |
+| [`scan [paths…]`](#scan) | Reads notes: frontmatter, tags, body tags, headings, links | nothing |
 | [`usage [paths…]`](#usage) | Compares the tags on notes with the dictionary | nothing |
 | [`show <tag>`](#show) | One tag: its place in the hierarchy, notes, and an editable draft | nothing |
 | [`suggest <term>`](#suggest) | Suggest matching tags | nothing |
@@ -58,6 +58,9 @@ What the CLI reads from a note follows Obsidian 1.14.5's metadata cache, which i
   - Nothing counts in fenced code (inside a list item or a quote too, ending with it), indented code, `$$` math blocks, `$…$` inline math or inline code (both may run over several lines of a paragraph), HTML comments and HTML blocks, `[[…]]` and images.
   - Tags inside `%%` comments count, as in Obsidian. A `%%` comment over several lines holds no headings or code; it runs to the next `%%`, or to the end of the note.
 - **Headings**: the note's top-level headings, not those in lists, quotes, code, HTML or `%%` comments. ATX headings are `#` to `######` and a space, closing `#`s removed; a setext heading underlines a one-line paragraph with `===` or `---`. The text is as written, markup kept.
+- **Links** (`links`): wikilinks (`[[target]]`, `[[target#heading|alias]]`) and embeds (`![[target]]`) in the note body, and relative Markdown links (`[label](target.md#heading "title")`). For wikilinks and embeds, anything from `|` (and an immediately preceding `\`, as in Obsidian table cells) or `#` onward is dropped and the target is trimmed; empty targets such as `[[#heading]]` are ignored. For Markdown links (not `![alt](…)` image embeds), targets with a URI scheme or starting with `#` or `/` are ignored, `#…` is dropped, the path is URL-decoded (keeping the raw path if decoding fails), and targets not ending in `.md` (ignoring case) are ignored. Nothing counts in fenced or indented code, inline code, `$$` math blocks, `$…$` inline math, HTML blocks or comments, or `%%` comments (single-line or multi-line). Each target is kept once, in order of first appearance.
+  - The library's `resolveLink(paths, from, target)` resolves a target to one note path: empty targets give `null`; `.md` is tried as an added suffix if absent (exact target first). Targets starting with `./` or `../` try only paths relative to `from`'s folder; others try vault-relative first, then folder-relative, skipping any path that normalizes outside the vault root and matching `paths` in exact case. If no exact match exists (and the target did not start with `./` or `../`), it picks the shortest path in `paths` matching `<target>.md` (case-insensitive) at the whole path or after `/`, breaking ties in code-unit order.
+  - Differences from Obsidian: links in frontmatter properties are not read; Markdown link targets that do not end in `.md` (attachments) are ignored; angle-bracketed Markdown paths such as `<path with spaces.md>` are not supported; and `resolveLink` always uses the resolution order above regardless of Obsidian's "New link format" setting.
 
 Obsidian parses full Markdown with an old version of remark. The CLI reads the blocks and then the inline text of each, which is the part of the structure tags and headings depend on. It was compared with the metadata cache that Obsidian 1.14.5's own worker builds: it agrees on every note of the two vaults tried (681 notes) and on the examples above. Random notes built from unclosed and nested constructs still differ about 2% of the time, for example when Obsidian pairs emphasis across lines.
 
@@ -167,7 +170,8 @@ Reads every note in `paths` (files or folders; default: the whole vault), sorted
       "tags": ["dropout", "overfitting"],
       "bodyTags": ["deep-learning"],
       "overlayTags": ["rag"],
-      "headings": [{ "level": 2, "text": "1.1. Idea" }]
+      "headings": [{ "level": 2, "text": "1.1. Idea" }],
+      "links": ["Dropout", "../ml/Overfitting.md"]
     }
   ]
 }
@@ -177,6 +181,7 @@ Reads every note in `paths` (files or folders; default: the whole vault), sorted
 - `tags`: as written, duplicates kept, so a reader can report them.
 - `bodyTags`: each tag once, in the order it first appears.
 - `overlayTags`: present only when at least one `--tags-file` is given; normalized tags from those files for this note, duplicates removed.
+- `links`: link targets in the body as written (wikilink targets without heading or alias, relative `.md` targets of Markdown links, decoded), each once in order of first appearance. Resolve them with the library's `resolveLink`.
 
 ### usage
 

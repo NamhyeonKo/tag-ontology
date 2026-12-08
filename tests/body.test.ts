@@ -5,6 +5,7 @@ import { readBody } from '../src/vault/body.ts';
 // The expectations are what Obsidian 1.14.5's metadata-cache worker returns for the same text.
 const tags = (body: string) => readBody(body).tags;
 const headings = (body: string) => readBody(body).headings;
+const links = (body: string) => readBody(body).links;
 
 test('a tag starts with # at the start of a line or after whitespace', () => {
   assert.deepEqual(tags('#a and #b/c, then #d.\n- #e\n> #f'), ['a', 'b/c', 'd', 'e', 'f']);
@@ -80,12 +81,12 @@ test('only the note\'s top level has headings: not in code, quotes, lists or HTM
 });
 
 test('a %% comment over several lines keeps its tags but has no blocks, until the next %% or the end', () => {
-  assert.deepEqual(readBody('%%\n# Commented out\n#kept\n```\n%%\n# After'), { tags: ['kept'], headings: [{ level: 1, text: 'After' }] });
-  assert.deepEqual(readBody('%%\nopen to the end #end\n# no heading'), { tags: ['end'], headings: [] });
+  assert.deepEqual(readBody('%%\n# Commented out\n#kept\n```\n%%\n# After'), { tags: ['kept'], headings: [{ level: 1, text: 'After' }], links: [] });
+  assert.deepEqual(readBody('%%\nopen to the end #end\n# no heading'), { tags: ['end'], headings: [], links: [] });
 });
 
 test('a heading, a fence or a list item ends a list item or a quote even inside its code', () => {
-  assert.deepEqual(readBody('- ```\n## Heading #c\n- ```\n```\n## In code #d'), { tags: ['c'], headings: [{ level: 2, text: 'Heading #c' }] });
+  assert.deepEqual(readBody('- ```\n## Heading #c\n- ```\n```\n## In code #d'), { tags: ['c'], headings: [{ level: 2, text: 'Heading #c' }], links: [] });
   assert.deepEqual(tags('> ```\n> #q\n- item #e'), ['e']);
 });
 
@@ -95,4 +96,24 @@ test('a line underlined next is a setext heading even when it looks like HTML', 
 
 test('an HTML block ends at an empty line only, not at a bare >', () => {
   assert.deepEqual(tags('<div>\n>\n#in-html\n\n#out'), ['out']);
+});
+
+test('links are wikilink targets without heading or alias, embeds included', () => {
+  assert.deepEqual(links('See [[Alpha]], [[Beta#Part|b]], ![[Gamma]] and [[#Local]].'), ['Alpha', 'Beta', 'Gamma']);
+  assert.deepEqual(links('| a | [[Delta\\|d]] |\n| - | - |\n| x | y |'), ['Delta']);
+});
+
+test('markdown links give relative .md targets, decoded, without anchor or title', () => {
+  assert.deepEqual(links('[a](My%20Note.md#part "t") [b](../up.md) [c](https://x.io/a.md) [d](mailto:a@b) [e](#h) [f](img.png) ![g](pic.md) [h](/abs.md) [i](100%.md)'),
+    ['My Note.md', '../up.md', '100%.md']);
+});
+
+test('links in code, math, HTML comments and %% comments are not read', () => {
+  assert.deepEqual(links('`[[A]]` $[[B]]$ <!-- [[C]] --> %%[[D]]%%\n```\n[[E]]\n```\n$$\n[[F]]\n$$\n%%\n[[G]]\n%%\n    [[H]]\n[[I]]'), ['I']);
+  assert.deepEqual(links('%%\n[[Hidden]]\n%% [[After]]'), ['After']);
+});
+
+test('each link once, in order of first appearance', () => {
+  assert.deepEqual(links('[[B]] [[A]] [[B]] [x](A.md)'), ['B', 'A', 'A.md']);
+  assert.deepEqual(links('[x](A.md) [[B]] [y](A.md)'), ['A.md', 'B']);
 });
