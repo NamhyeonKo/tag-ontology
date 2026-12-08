@@ -1,5 +1,10 @@
 # tag-ontology
 
+[![npm](https://img.shields.io/npm/v/tag-ontology?logo=npm)](https://www.npmjs.com/package/tag-ontology)
+[![CI](https://github.com/NamhyeonKo/tag-ontology/actions/workflows/ci.yml/badge.svg)](https://github.com/NamhyeonKo/tag-ontology/actions/workflows/ci.yml)
+[![Node](https://img.shields.io/node/v/tag-ontology?logo=nodedotjs)](https://www.npmjs.com/package/tag-ontology)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Validate, query and edit a tag dictionary (`tow/tag-dictionary.json`, or `Tag-Dictionary.json` in older vaults) against the Markdown notes in a vault. The MIT-licensed library and CLI share their dictionary rules with the [Tag Ontology Obsidian plugin](https://github.com/NamhyeonKo/obsidian-tag-ontology).
 
 Requires **Node.js 22.18 or later**. The CLI does not require Obsidian. The library is ESM; CommonJS callers can use dynamic `import()`.
