@@ -7,3 +7,8 @@ export { arrowAt, cameraDepth, fitView, fogRange, labelBounds, labelScale, sprin
 export type { Point as Point3D } from './geometry3d.ts';
 export * from './explorer-card.ts';
 export * from './check.ts';
+export * from './i18n/index.ts';
+export * from './i18n/types.ts';
+export type { Messages, MessageKey, StringMessageKey, PluralMessageKey } from './i18n/locales/en.ts';
+export * from './settings.ts';
+export * from './palettes.ts';
