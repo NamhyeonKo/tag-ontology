@@ -4,6 +4,8 @@ Changes to the `tag-ontology` package (library and CLI). The [CLI contract](http
 
 ## Unreleased
 
+## 0.3.3 — 2026-12-08
+
 - `Ontology.related()` answers from an index built once, instead of scanning the dictionary on every call. New `Ontology.tagsOf(path)` returns a note's registered tags in dictionary order.
 - The package moved from `packages/tag-ontology` in the Obsidian plugin repository to its own repository, with its history.
 
