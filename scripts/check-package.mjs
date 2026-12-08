@@ -15,6 +15,8 @@ try {
   const tarball = join(temp, pack.filename);
   assert.ok(pack.files.some(file => file.path === 'dist/cli/main.js'));
   assert.ok(pack.files.some(file => file.path === 'dist/index.d.ts'));
+  assert.ok(pack.files.some(file => file.path === 'dist/view/index.js'));
+  assert.ok(pack.files.some(file => file.path === 'dist/view/index.d.ts'));
   assert.ok(pack.files.some(file => file.path === 'LICENSE'));
   assert.ok(!pack.files.some(file => /^(tests|node_modules)\//.test(file.path)));
   process.stdout.write(run('npm', ['exec', '--offline', '--', 'publint', tarball, '--strict']));
@@ -28,10 +30,13 @@ try {
     import assert from 'node:assert/strict';
     import { Ontology, validate } from 'tag-ontology';
     import { scan } from 'tag-ontology/vault';
+    import { treePositions } from 'tag-ontology/view';
     assert.ok(import.meta.resolve('tag-ontology').endsWith('/dist/index.js'));
+    assert.ok(import.meta.resolve('tag-ontology/view').endsWith('/dist/view/index.js'));
     assert.deepEqual(validate({}), []);
     assert.deepEqual(new Ontology({}, []).roots, []);
     assert.equal(typeof scan, 'function');
+    assert.equal(typeof treePositions, 'function');
   `], installed);
 
   const vault = join(temp, 'vault');
