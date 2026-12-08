@@ -6,8 +6,7 @@
   "author": "NamhyeonKo",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/NamhyeonKo/obsidian-tag-ontology.git",
-    "directory": "packages/tag-ontology"
+    "url": "git+https://github.com/NamhyeonKo/tag-ontology.git"
   },
   "type": "module",
   "sideEffects": false,
@@ -38,13 +37,23 @@
     "build": "tsc -p tsconfig.build.json",
     "prepack": "npm run build",
     "typecheck": "tsc --noEmit",
-    "test": "node --conditions=source --test tests/*.test.ts"
+    "test": "node --conditions=source --test tests/*.test.ts",
+    "lint": "eslint .",
+    "check:package": "node scripts/check-package.mjs"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
     "@types/node": "22.20.5",
-    "typescript": "5.8.3"
+    "eslint": "9.39.5",
+    "publint": "0.3.25",
+    "typescript": "5.8.3",
+    "typescript-eslint": "8.72.0"
   },
   "dependencies": {
     "yaml": "2.9.1"
-  }
+  },
+  "bugs": {
+    "url": "https://github.com/NamhyeonKo/tag-ontology/issues"
+  },
+  "homepage": "https://github.com/NamhyeonKo/tag-ontology#readme"
 }
