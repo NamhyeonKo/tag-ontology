@@ -5,6 +5,7 @@ Changes to the `tag-ontology` package (library and CLI). The [CLI contract](http
 ## Unreleased
 
 - New `tag-ontology/view` entry point with the editor-shared graph, layout, color, i18n and settings code from the Obsidian plugin, under the same names.
+- `tag-ontology/vault` exports `readOverlay` and `overlayIssues`, the `--tags-file` reader, with `OverlayError` for malformed files. CLI output and exit codes are unchanged.
 
 ## 0.3.3 — 2026-12-08
 

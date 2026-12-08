@@ -1,9 +1,12 @@
+// Overlay tag files (TOW's .tow/documents*.json shape): note path -> { tags }. Format: docs/cli.md, Notes.
 import { readFileSync, readdirSync } from 'node:fs';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { isRecord, isStringList } from '../core/guards.ts';
 import { issue, type Issue } from '../core/validate.ts';
-import { cleanTags } from '../vault/frontmatter.ts';
-import { UsageError } from './arguments.ts';
+import { cleanTags } from './frontmatter.ts';
+
+// A malformed overlay file or note path inside one, which the CLI reports as wrong usage.
+export class OverlayError extends Error {}
 
 export function readOverlay(root: string, files: readonly string[]): Map<string, string[]> {
   const overlay = new Map<string, string[]>();
@@ -12,22 +15,22 @@ export function readOverlay(root: string, files: readonly string[]): Map<string,
     let raw: unknown;
     try { raw = JSON.parse(readFileSync(path, 'utf8')); }
     catch (error) {
-      if (error instanceof SyntaxError) throw new UsageError(`${path}: overlay file is not valid JSON.`);
+      if (error instanceof SyntaxError) throw new OverlayError(`${path}: overlay file is not valid JSON.`);
       throw error;
     }
-    if (!isRecord(raw)) throw new UsageError(`${path}: expected an object mapping note paths to { tags: string[] }.`);
+    if (!isRecord(raw)) throw new OverlayError(`${path}: expected an object mapping note paths to { tags: string[] }.`);
     for (const [key, value] of Object.entries(raw)) {
       const notePath = key.replace(/^\.\//, '');
       if (isAbsolute(key) || /^[A-Za-z]:\//.test(key) || key.includes('\\') || notePath.split('/').some(part => !part || part === '.' || part === '..')) {
-        throw new UsageError(`${path}: invalid overlay note path ${key}.`);
+        throw new OverlayError(`${path}: invalid overlay note path ${key}.`);
       }
       const resolved = resolve(root, notePath);
       const fromRoot = relative(root, resolved);
       if (fromRoot === '..' || fromRoot.startsWith(`..${sep}`) || isAbsolute(fromRoot)) {
-        throw new UsageError(`${path}: overlay note path ${key} is outside the vault root.`);
+        throw new OverlayError(`${path}: overlay note path ${key} is outside the vault root.`);
       }
       if (!isRecord(value) || !isStringList(value.tags)) {
-        throw new UsageError(`${path}: overlay entry ${key} must have a tags array of strings.`);
+        throw new OverlayError(`${path}: overlay entry ${key} must have a tags array of strings.`);
       }
       const tags = overlay.get(notePath) ?? [];
       for (const tag of cleanTags(value.tags)) if (!tags.includes(tag)) tags.push(tag);
