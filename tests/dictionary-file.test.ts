@@ -71,3 +71,19 @@ test('writing replaces the file with the serialized dictionary and leaves no tem
   assert.equal(hash, sha256(readFileSync(file)));
   assert.deepEqual(readdirSync(dir), ['Tag-Dictionary.json']);
 });
+
+test('writing with eol \\r\\n gives CRLF line endings and the hash of the written bytes', t => {
+  const file = join(temp(t), 'Tag-Dictionary.json');
+  const hash = writeDictionary(file, { ai: { description: 'AI\nline', broader: [] } }, { eol: '\r\n' });
+  const bytes = readFileSync(file), text = bytes.toString('utf8');
+  assert.ok(text.includes('\r\n'));
+  assert.equal(/(?<!\r)\n/.test(text), false);
+  assert.equal(hash, readDictionary(file).hash);
+  assert.deepEqual(JSON.parse(text), { ai: { description: 'AI\nline', broader: [] } });
+});
+
+test('writing without eol keeps LF', t => {
+  const file = join(temp(t), 'Tag-Dictionary.json');
+  writeDictionary(file, { ai: { description: 'AI', broader: [] } });
+  assert.equal(readFileSync(file, 'utf8').includes('\r'), false);
+});
