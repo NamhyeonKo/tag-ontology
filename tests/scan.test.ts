@@ -20,6 +20,7 @@ test('a note is read into frontmatter, tags, body tags and headings', () => {
     tags: ['machine-learning', 'cnn'],
     bodyTags: ['deep-learning', 'ML', 'ai'],
     headings: [{ level: 1, text: 'Alpha' }, { level: 2, text: 'Details #ai' }],
+    links: [],
   }]);
 });
 

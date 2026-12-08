@@ -1,11 +1,11 @@
-// Tags and headings in a note's body, as Obsidian 1.14.5's metadata cache finds them. Obsidian runs a full Markdown parser
+// Tags and headings in a note's body, and the links in it, as Obsidian 1.14.5's metadata cache finds them. Obsidian runs a full Markdown parser
 // (an old remark); this reads the part of the structure its results depend on, in the same two steps: the blocks first
 // (lists, quotes, code, math, HTML, headings, tables), then the inline text of each block.
 
 export interface Heading { level: number; text: string }
 
 // A run of inline text: a paragraph, a heading's text, or a table row, where | separates cells.
-interface Inline { text: string; table: boolean }
+interface Inline { text: string; table: boolean; comment?: true }
 
 const FENCE = /^(`{3,}|~{3,})(.*)$/;
 const ATX = /^(#{1,6})(?:[ \t]+(.*?))?[ \t]*$/;
@@ -105,7 +105,7 @@ function readBlocks(lines: string[]): { headings: Heading[]; inline: Inline[] } 
       if (!paragraph) continue;
     } else {
       if (COMMENT_BLOCK.test(text)) {
-        comment = { text: text.slice(2), table: false };
+        comment = { text: text.slice(2), table: false, comment: true };
         inline.push(comment);
         endParagraph();
         continue;
@@ -186,9 +186,35 @@ function addTags({ text, table }: Inline, tags: Set<string>) {
   }
 }
 
-export function readBody(body: string): { tags: string[]; headings: Heading[] } {
+// Links ignore inline code, HTML comments, math, and %%…%% comments (multi-line %% blocks are marked comment: true).
+const LINK_MASKS: [RegExp, string][] = [...MASKS.slice(0, 3), [/%%[\s\S]*?%%/g, ' ']];
+const LINK = /!?\[\[([^\]]*)\]\]|(?<!!)\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
+const SCHEME = /^[a-z][a-z0-9+.-]*:/i;
+
+function addLinks({ text, comment }: Inline, links: Set<string>) {
+  if (comment) return;
+  const visible = LINK_MASKS.reduce((rest, [pattern, by]) => rest.replace(pattern, by), text);
+  for (const match of visible.matchAll(LINK)) {
+    if (match[1] !== undefined) {
+      const pipe = match[1].indexOf('|');
+      const beforePipe = pipe === -1 ? match[1] : match[1].slice(0, match[1][pipe - 1] === '\\' ? pipe - 1 : pipe);
+      const hash = beforePipe.indexOf('#');
+      const target = (hash === -1 ? beforePipe : beforePipe.slice(0, hash)).trim();
+      if (target) links.add(target);
+    } else if (match[2] !== undefined) {
+      const raw = match[2];
+      if (SCHEME.test(raw) || raw.startsWith('#') || raw.startsWith('/')) continue;
+      const hash = raw.indexOf('#');
+      let path = hash === -1 ? raw : raw.slice(0, hash);
+      try { path = decodeURIComponent(path); } catch { /* keep raw */ }
+      if (/\.md$/i.test(path)) links.add(path);
+    }
+  }
+}
+
+export function readBody(body: string): { tags: string[]; headings: Heading[]; links: string[] } {
   const { headings, inline } = readBlocks(body.split('\n'));
-  const tags = new Set<string>();
-  for (const run of inline) addTags(run, tags);
-  return { tags: [...tags], headings };
+  const tags = new Set<string>(), links = new Set<string>();
+  for (const run of inline) { addTags(run, tags); addLinks(run, links); }
+  return { tags: [...tags], headings, links: [...links] };
 }
