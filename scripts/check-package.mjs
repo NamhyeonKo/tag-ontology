@@ -29,7 +29,7 @@ try {
   run(process.execPath, ['--input-type=module', '-e', `
     import assert from 'node:assert/strict';
     import { Ontology, validate } from 'tag-ontology';
-    import { scan } from 'tag-ontology/vault';
+    import { OverlayError, overlayIssues, readOverlay, scan } from 'tag-ontology/vault';
     import { treePositions } from 'tag-ontology/view';
     assert.ok(import.meta.resolve('tag-ontology').endsWith('/dist/index.js'));
     assert.ok(import.meta.resolve('tag-ontology/view').endsWith('/dist/view/index.js'));
@@ -37,6 +37,9 @@ try {
     assert.deepEqual(new Ontology({}, []).roots, []);
     assert.equal(typeof scan, 'function');
     assert.equal(typeof treePositions, 'function');
+    assert.equal(typeof readOverlay, 'function');
+    assert.equal(typeof overlayIssues, 'function');
+    assert.equal(typeof OverlayError, 'function');
   `], installed);
 
   const vault = join(temp, 'vault');
