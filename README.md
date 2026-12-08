@@ -18,7 +18,7 @@ Or from a repository checkout:
 ```sh
 npm ci
 npm run build
-node packages/tag-ontology/dist/cli/main.js check --root /path/to/vault --json
+node dist/cli/main.js check --root /path/to/vault --json
 ```
 
 ## CLI
@@ -38,7 +38,7 @@ The vault root defaults to the current directory; without `--dictionary`, the CL
 
 `--json` prints one document with `schemaVersion: 1`, `command`, `ok` and `issues`, followed by command-specific fields. Exit codes are 0 (success), 1 (problems found), 2 (wrong usage), 3 (dictionary changed) and 70 (internal error).
 
-Changes by version are in the [changelog](https://github.com/NamhyeonKo/obsidian-tag-ontology/blob/main/packages/tag-ontology/CHANGELOG.md). The [full CLI contract](https://github.com/NamhyeonKo/obsidian-tag-ontology/blob/dev/docs/cli.md) defines every option, field, issue code and note-parsing rule. Text output is for people and is not a versioned interface.
+Changes by version are in the [changelog](https://github.com/NamhyeonKo/tag-ontology/blob/main/CHANGELOG.md). The [full CLI contract](https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/cli.md) defines every option, field, issue code and note-parsing rule. Text output is for people and is not a versioned interface.
 
 ## Editing safely
 

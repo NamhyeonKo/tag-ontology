@@ -1,6 +1,11 @@
 # Changelog
 
-Changes to the `tag-ontology` package (library and CLI). The [CLI contract](https://github.com/NamhyeonKo/obsidian-tag-ontology/blob/main/docs/cli.md) defines every command, field and exit code.
+Changes to the `tag-ontology` package (library and CLI). The [CLI contract](https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/cli.md) defines every command, field and exit code.
+
+## Unreleased
+
+- `Ontology.related()` answers from an index built once, instead of scanning the dictionary on every call. New `Ontology.tagsOf(path)` returns a note's registered tags in dictionary order.
+- The package moved from `packages/tag-ontology` in the Obsidian plugin repository to its own repository, with its history.
 
 ## 0.3.2 — 2026-11-12
 
@@ -20,4 +25,4 @@ Changes to the `tag-ontology` package (library and CLI). The [CLI contract](http
 
 - Exports `isKebabName` for the kebab-case tag name option.
 
-Earlier versions are in the [commit history](https://github.com/NamhyeonKo/obsidian-tag-ontology/commits/main/packages/tag-ontology).
+Earlier versions are in the [commit history](https://github.com/NamhyeonKo/tag-ontology/commits/main).
