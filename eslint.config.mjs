@@ -2,6 +2,8 @@ import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 import { builtinModules } from 'node:module';
 
+const purePaths = [...new Set(builtinModules.flatMap(name => [name, `node:${name}`])), 'obsidian', 'vscode'];
+
 export default defineConfig([
   { ignores: ['dist/', 'node_modules/', '.npm-cache/', 'scripts/', 'eslint.config.mjs'] },
   { files: ['**/*.ts'], extends: tseslint.configs.strictTypeChecked,
@@ -16,8 +18,8 @@ export default defineConfig([
     // node:test owns registered tests and reports their failures without awaiting each registration.
     '@typescript-eslint/no-floating-promises': ['error', { allowForKnownSafeCalls: [{ from: 'package', package: 'node', name: 'test' }] }],
   } },
-  // Layers: cli -> vault -> core. core stays free of Node and Obsidian so any host (plugin, editor, browser) can use it.
-  { files: ['src/{core,vault}/**/*.ts'], rules: {
+  // Layers: cli -> vault -> core; view -> core. core and view stay free of Node, Obsidian and VS Code.
+  { files: ['src/{core,vault,view}/**/*.ts'], rules: {
     'no-restricted-syntax': ['error', {
       selector: "ImportExpression, CallExpression[callee.name='require'], TSImportEqualsDeclaration",
       message: 'Use static imports so package layer boundaries can be checked.',
@@ -25,7 +27,14 @@ export default defineConfig([
   } },
   { files: ['src/core/**/*.ts'], rules: {
     'no-restricted-imports': ['error', {
-      paths: [...new Set(builtinModules.flatMap(name => [name, `node:${name}`])), 'obsidian'],
+      paths: purePaths,
+      patterns: ['**/vault', '**/vault/**', '**/cli', '**/cli/**', '**/view', '**/view/**'],
+    }],
+  } },
+  // view: editor-shared code (plugin, VS Code webview). Same purity as core; it may import core.
+  { files: ['src/view/**/*.ts'], rules: {
+    'no-restricted-imports': ['error', {
+      paths: purePaths,
       patterns: ['**/vault', '**/vault/**', '**/cli', '**/cli/**'],
     }],
   } },

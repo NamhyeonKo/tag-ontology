@@ -48,7 +48,7 @@ All rules live in `core/validate.ts`, which returns a list of issues. The `Ontol
 
 ## 7. Dependencies point one way: `cli → vault → core`
 
-`core` does no I/O and imports neither Node nor Obsidian. `vault` reads files with Node. `cli` parses arguments and sets exit codes. ESLint's `no-restricted-imports` enforces the direction.
+`core` does no I/O and imports neither Node nor Obsidian. `vault` reads files with Node. `cli` parses arguments and sets exit codes. `view → core` follows the same boundary: `view` may import `core`, uses static imports, and stays free of Node, `obsidian` and `vscode` (see [24](#24-editor-shared-view-code-in-tag-ontologyview)). ESLint's `no-restricted-imports` enforces the direction.
 
 `core` and `vault` use static imports so those boundaries can be checked; dynamic imports and `require()` are rejected there too. The plugin build checks its external imports and fails unless `obsidian` is the only one.
 
@@ -160,3 +160,10 @@ The package moved out of the Obsidian plugin repository into `NamhyeonKo/tag-ont
 
 - **Why:** the two now change independently (since 2026-11-01, 121 plugin-only commits, 32 package-only, 4 both), and each repository can carry one product with one version. Obsidian's community review lints every file in the plugin repository with its own rules, so library and CLI code there was reviewed as plugin code. Shared view code, when a second editor needs it, goes in a `tag-ontology/view` subpath of this package.
 - **Rejected:** one monorepo for the package, the plugin and the VS Code extension. It keeps the review scope problem and gives each release several versions to coordinate.
+
+## 24. Editor-shared view code in `tag-ontology/view`
+
+The `tag-ontology/view` subpath holds the editor-independent view logic shared across hosts: graph data, tree and mind-map layouts, 3D geometry, palette colors, explorer cards, check grouping, i18n messages, and settings normalization. It stays pure: no Node, `obsidian`, or `vscode` imports, static imports only from `core`, and any DOM access uses only passed-in elements and the global `document`.
+
+- **Why:** the Obsidian plugin and the VS Code extension must produce the same layout, colors, labels and normalized settings (anticipated in [23](#23-a-repository-of-its-own)). Putting this code under `tag-ontology/view` keeps both editors reading one implementation without pulling Node or DOM code into `core`.
+- **Rejected:** a separate npm package (another version to coordinate alongside `tag-ontology`); keeping two copies across the plugin and VS Code repositories (the two would drift, as the plugin and `vault_meta.py` did before [6](#6-one-validator)).
