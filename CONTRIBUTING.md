@@ -74,6 +74,24 @@ The package publishes through [npm trusted publishing](https://docs.npmjs.com/tr
 
 The [publish workflow](.github/workflows/publish-package.yml) runs the checks on Node 22.18.0 and 24, verifies that the tag matches the package version, rebuilds, and runs `npm publish --access public --provenance`.
 
+### Publish a prerelease
+
+1. Follow step 1 above with version `X.Y.Z-next.N` and merge it into `dev`.
+2. Do not merge `dev` into `main` (`main` keeps full releases only).
+3. Confirm `npm run check:package` passes and inspect `npm publish --access public --tag next --dry-run`.
+4. Tag the merge commit on `dev` and push the tag:
+
+   ```sh
+   git tag tag-ontology-X.Y.Z-next.N origin/dev
+   git push origin tag-ontology-X.Y.Z-next.N
+   ```
+
+The workflow detects the `-` in `X.Y.Z-next.N` and publishes with `--tag next`. In addition to the checks below, verify `latest` did not change:
+
+```sh
+npm view tag-ontology dist-tags --json --prefer-online
+```
+
 ### Verify the registry result
 
 ```sh
