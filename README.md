@@ -118,4 +118,4 @@ console.log(result.unregistered);
 
 ## License
 
-[MIT](LICENSE). Both this package and the root Obsidian plugin are licensed under the MIT License.
+[MIT](LICENSE).
