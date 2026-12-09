@@ -40,8 +40,11 @@ export function readDictionary(file: string): DictionaryFile {
 
 // The new content goes to a hidden temporary file beside the dictionary and replaces it in one rename, so a reader sees
 // the old file or the new one, never half of one. Returns the new file's hash.
-export function writeDictionary(file: string, dict: RawDictionary): string {
-  const text = serialize(dict), temp = join(dirname(file), `.${basename(file)}.${randomUUID()}.tmp`);
+// options.eol '\r\n' keeps a CRLF file CRLF, as the plugin does.
+export function writeDictionary(file: string, dict: RawDictionary, options?: { eol?: '\n' | '\r\n' }): string {
+  const serialized = serialize(dict);
+  const text = options?.eol === '\r\n' ? serialized.replace(/\n/g, '\r\n') : serialized;
+  const temp = join(dirname(file), `.${basename(file)}.${randomUUID()}.tmp`);
   try {
     writeFileSync(temp, text, { flag: 'wx' });
     renameSync(temp, file);

@@ -13,6 +13,8 @@ export interface ScannedNote {
   tags: string[];
   bodyTags: string[];
   headings: Heading[];
+  // Link targets in the body as written: see readBody.
+  links: string[];
 }
 
 export interface ScanOptions {
@@ -70,8 +72,8 @@ export function scan(root: string, options: ScanOptions = {}): Scan {
     try { JSON.stringify(frontmatter); }
     catch { jsonFrontmatter = null; problem = 'The frontmatter cannot be represented as JSON (for example, circular YAML aliases).'; }
     if (problem !== undefined) issues.push(issue('invalid-frontmatter', `${path}: ${problem}`, { path }));
-    const { tags: bodyTags, headings } = readBody(body);
-    notes.push({ path, frontmatter: jsonFrontmatter, tags: frontmatterTags(frontmatter), bodyTags, headings });
+    const { tags: bodyTags, headings, links } = readBody(body);
+    notes.push({ path, frontmatter: jsonFrontmatter, tags: frontmatterTags(frontmatter), bodyTags, headings, links });
   }
   return { notes, issues: issues.sort(compareIssues) };
 }

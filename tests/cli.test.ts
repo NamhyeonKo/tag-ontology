@@ -89,6 +89,7 @@ test('scan reads every note, with invalid frontmatter as a warning, and exits 0'
     tags: ['machine-learning', 'cnn'],
     bodyTags: ['deep-learning', 'ML', 'ai'],
     headings: [{ level: 1, text: 'Alpha' }, { level: 2, text: 'Details #ai' }],
+    links: [],
   });
   assert.deepEqual((run.doc.issues as { code: string; path: string }[]).map(({ code, path }) => ({ code, path })),
     [{ code: 'invalid-frontmatter', path: 'notes/Broken.md' }]);
@@ -120,8 +121,8 @@ test('scan reports non-JSON frontmatter without losing tags or aborting other no
   const run = json(['scan', 'notes/Cyclic.md', 'notes/Shared.md'], vault);
   assert.equal(run.code, 0);
   assert.deepEqual(run.doc.notes, [
-    { path: 'notes/Cyclic.md', frontmatter: null, tags: ['ai'], bodyTags: ['quantum'], headings: [{ level: 1, text: 'Heading' }] },
-    { path: 'notes/Shared.md', frontmatter: { thing: { child: 'value' }, other: { child: 'value' } }, tags: [], bodyTags: [], headings: [] },
+    { path: 'notes/Cyclic.md', frontmatter: null, tags: ['ai'], bodyTags: ['quantum'], headings: [{ level: 1, text: 'Heading' }], links: [] },
+    { path: 'notes/Shared.md', frontmatter: { thing: { child: 'value' }, other: { child: 'value' } }, tags: [], bodyTags: [], headings: [], links: [] },
   ]);
   assert.deepEqual((run.doc.issues as { code: string; path: string }[]).map(({ code, path }) => ({ code, path })),
     [{ code: 'invalid-frontmatter', path: 'notes/Cyclic.md' }]);

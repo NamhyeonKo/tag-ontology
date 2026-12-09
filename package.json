@@ -1,6 +1,6 @@
 {
   "name": "tag-ontology",
-  "version": "0.3.3",
+  "version": "0.4.0",
   "description": "Validate, query and edit a tag ontology dictionary (tow/tag-dictionary.json or Tag-Dictionary.json) for Markdown vaults.",
   "license": "MIT",
   "author": "NamhyeonKo",
@@ -23,6 +23,11 @@
       "source": "./src/vault/index.ts",
       "types": "./dist/vault/index.d.ts",
       "default": "./dist/vault/index.js"
+    },
+    "./view": {
+      "source": "./src/view/index.ts",
+      "types": "./dist/view/index.d.ts",
+      "default": "./dist/view/index.js"
     }
   },
   "files": [

@@ -4,6 +4,22 @@ Changes to the `tag-ontology` package (library and CLI). The [CLI contract](http
 
 ## Unreleased
 
+## 0.4.0 — 2026-12-09
+
+- Releases 0.4.0-next.1 on `latest` with no further changes.
+- New `tag-ontology/view` entry point with the editor-shared graph, layout, color, i18n and settings code from the Obsidian plugin, under the same names.
+- `tag-ontology/vault` exports `readOverlay` and `overlayIssues`, the `--tags-file` reader, with `OverlayError` for malformed files. CLI output and exit codes are unchanged.
+- `writeDictionary` takes `{ eol: '\r\n' }` to write CRLF line endings; the default stays LF.
+- `scan` reports each note's `links`: wikilink and relative Markdown link targets in the body. The library adds `resolveLink`, which finds the note a target names by Obsidian's rules (docs/cli.md lists where it differs).
+
+## 0.4.0-next.1 — 2026-12-08
+
+- Prerelease on the `next` dist-tag for the plugin and the VS Code extension; `latest` stays 0.3.3.
+- New `tag-ontology/view` entry point with the editor-shared graph, layout, color, i18n and settings code from the Obsidian plugin, under the same names.
+- `tag-ontology/vault` exports `readOverlay` and `overlayIssues`, the `--tags-file` reader, with `OverlayError` for malformed files. CLI output and exit codes are unchanged.
+- `writeDictionary` takes `{ eol: '\r\n' }` to write CRLF line endings; the default stays LF.
+- `scan` reports each note's `links`: wikilink and relative Markdown link targets in the body. The library adds `resolveLink`, which finds the note a target names by Obsidian's rules (docs/cli.md lists where it differs).
+
 ## 0.3.3 — 2026-12-08
 
 - `Ontology.related()` answers from an index built once, instead of scanning the dictionary on every call. New `Ontology.tagsOf(path)` returns a note's registered tags in dictionary order.

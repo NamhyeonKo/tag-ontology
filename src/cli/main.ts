@@ -8,9 +8,9 @@ import { serialize } from '../core/dictionary.ts';
 import { compareIssues, isWellFormed, validate, type Issue } from '../core/validate.ts';
 import { findDictionary, readDictionary, writeDictionary } from '../vault/dictionary-file.ts';
 import { PathError, scan } from '../vault/scan.ts';
+import { OverlayError, overlayIssues, readOverlay } from '../vault/overlay.ts';
 import { argumentsOf, HELP, UsageError } from './arguments.ts';
 import { readChanges } from './changes.ts';
-import { overlayIssues, readOverlay } from './overlay.ts';
 import { show, type NoteSources } from './show.ts';
 import { subset } from './subset.ts';
 import { checkText, editText, scanText, showText, suggestText, usageText, visible, type EditFields } from './text.ts';
@@ -113,7 +113,7 @@ function run(): void {
 
 try { run(); }
 catch (error) {
-  const code = error instanceof UsageError || error instanceof PathError
+  const code = error instanceof UsageError || error instanceof PathError || error instanceof OverlayError
     || error instanceof Error && 'syscall' in error && typeof error.syscall === 'string' ? 2 : 70;
   process.stderr.write(`tag-ontology: ${visible(error instanceof Error ? error.message : String(error))}\n`);
   process.exitCode = code;
