@@ -4,6 +4,10 @@ Changes to the `tag-ontology` package (library and CLI). The [CLI contract](http
 
 ## Unreleased
 
+## 0.4.1 — 2026-12-09
+
+- Share the empty dictionary sidebar guide across editors in all 11 supported languages.
+
 ## 0.4.0 — 2026-12-09
 
 - Releases 0.4.0-next.1 on `latest` with no further changes.
