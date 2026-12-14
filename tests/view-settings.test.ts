@@ -22,7 +22,7 @@ test('sanitizes saved settings to the supported fields', () => {
   assert.deepEqual(sanitizeViewSettings({ dictionaryPath: '03_Resources/tags.json', layout: 'tree', expanded: ['a', 'a', 3, 'b'],
     showNotes: false, showRelated: 'x', notes: ['private'] }, '.obsidian'), {
     dictionaryPath: '03_Resources/tags.json', layout: 'tree', expanded: ['a', 'b'], showNotes: false, showRelated: true,
-    customColors: false, hierarchyColors: false, hierarchyPalette: [...DEFAULT_VIEW_SETTINGS.hierarchyPalette], customHierarchyPalette: [], hierarchyPalettePreset: '', savedHierarchyPalettes: [], workingPaletteSource: '', tagColor: '', titleAccent: true, tagListStyle: 'chips', focus: false, focusDescendants: true, focusNotes: true, enable3d: true,
+    customColors: false, hierarchyColors: false, hierarchyPalette: [...DEFAULT_VIEW_SETTINGS.hierarchyPalette], customHierarchyPalette: [], hierarchyPalettePreset: '', savedHierarchyPalettes: [], workingPaletteSource: '', tagColor: '', titleAccent: true, tagListStyle: 'chips', focus: false, focusDescendants: true, focusNotes: true, focusMode: 'off', tagSizeMode: 'visible', tagSizeBasis: 'tag+link', noteLinkSize: true, enable3d: true,
     perspectiveLabels: true, labelSize: 0.8, kebabNames: false, enableExplorer: true, enableTree: true, enableTreeHorizontal: true,
     forces3d: { center: 0.52, repel: 10, link: 1, distance: 250 }, dragTension3d: true, language: 'auto',
     filters3d: { search: '', attachments: false, existingOnly: true, orphans: true },
@@ -34,6 +34,7 @@ test('sanitizes saved settings to the supported fields', () => {
   assert.equal(sanitizeViewSettings({ tagListStyle: 'list' }, '.obsidian').tagListStyle, 'list');
   assert.equal(sanitizeViewSettings({ tagListStyle: 'grid' }, '.obsidian').tagListStyle, 'chips');
   assert.equal(sanitizeViewSettings({ focus: true }, '.obsidian').focus, true);
+  assert.equal(sanitizeViewSettings({ focus: true }, '.obsidian').focusMode, 'branch+notes');
   assert.deepEqual(sanitizeViewSettings({ focusDescendants: false, focusNotes: 'x', focusAncestors: true }, '.obsidian'), { ...DEFAULT_VIEW_SETTINGS, focusDescendants: false });
   assert.deepEqual(sanitizeViewSettings({ customColors: true, tagColor: '#12AB3c' }, '.obsidian'), { ...DEFAULT_VIEW_SETTINGS, customColors: true, tagColor: '#12AB3c' });
   // An empty tag color follows the accent color. In a file from 0.7.6 or earlier (the ones with highlightColor), the old default is
@@ -197,4 +198,47 @@ test('sanitizes 3D filters and display settings with bounds and backwards compat
   assert.deepEqual(malformed.filters3d, DEFAULT_VIEW_SETTINGS.filters3d);
   assert.deepEqual(malformed.display3d, DEFAULT_VIEW_SETTINGS.display3d);
   assert.equal(sanitizeViewSettings({ filters3d: { search: 'a'.repeat(700) } }, '.obsidian').filters3d.search.length, 500);
+});
+
+test('sanitizes tagSizeMode, tagSizeBasis, noteLinkSize, and migrates/syncs focusMode', () => {
+  assert.equal(DEFAULT_VIEW_SETTINGS.tagSizeMode, 'visible');
+  assert.equal(DEFAULT_VIEW_SETTINGS.tagSizeBasis, 'tag+link');
+  assert.equal(DEFAULT_VIEW_SETTINGS.noteLinkSize, true);
+  assert.equal(DEFAULT_VIEW_SETTINGS.focusMode, 'off');
+
+  assert.equal(sanitizeViewSettings({ tagSizeMode: 'cumulative' }, '.obsidian').tagSizeMode, 'cumulative');
+  assert.equal(sanitizeViewSettings({ tagSizeMode: 'expanded' }, '.obsidian').tagSizeMode, 'expanded');
+  assert.equal(sanitizeViewSettings({ tagSizeMode: 'invalid' }, '.obsidian').tagSizeMode, 'visible');
+
+  assert.equal(sanitizeViewSettings({ tagSizeBasis: 'tag' }, '.obsidian').tagSizeBasis, 'tag');
+  assert.equal(sanitizeViewSettings({ tagSizeBasis: 'link' }, '.obsidian').tagSizeBasis, 'link');
+  assert.equal(sanitizeViewSettings({ tagSizeBasis: 'invalid' }, '.obsidian').tagSizeBasis, 'tag+link');
+
+  assert.equal(sanitizeViewSettings({ noteLinkSize: false }, '.obsidian').noteLinkSize, false);
+  assert.equal(sanitizeViewSettings({ noteLinkSize: 'no' }, '.obsidian').noteLinkSize, true);
+
+  // Legacy 3-boolean flags migrate when focusMode is absent.
+  assert.equal(sanitizeViewSettings({ focus: true, focusDescendants: false, focusNotes: false }, '.obsidian').focusMode, 'neighbors');
+  assert.equal(sanitizeViewSettings({ focus: true, focusDescendants: true, focusNotes: false }, '.obsidian').focusMode, 'branch');
+  assert.equal(sanitizeViewSettings({ focus: true, focusDescendants: false, focusNotes: true }, '.obsidian').focusMode, 'direct+notes');
+  assert.equal(sanitizeViewSettings({ focus: true, focusDescendants: true, focusNotes: true }, '.obsidian').focusMode, 'branch+notes');
+
+  // Explicit focusMode overrides legacy flags and keeps them in sync.
+  const synced = sanitizeViewSettings({ focusMode: 'direct+notes', focus: false, focusDescendants: true, focusNotes: false }, '.obsidian');
+  assert.equal(synced.focusMode, 'direct+notes');
+  assert.equal(synced.focus, true);
+  assert.equal(synced.focusDescendants, false);
+  assert.equal(synced.focusNotes, true);
+
+  // Explicit focusMode: 'off' forces focus=false while preserving focusDescendants/focusNotes.
+  const offSynced = sanitizeViewSettings({ focusMode: 'off', focus: true, focusDescendants: false, focusNotes: false }, '.obsidian');
+  assert.equal(offSynced.focusMode, 'off');
+  assert.equal(offSynced.focus, false);
+  assert.equal(offSynced.focusDescendants, false);
+  assert.equal(offSynced.focusNotes, false);
+
+  // Invalid focusMode falls back to legacy migration.
+  const fallback = sanitizeViewSettings({ focusMode: 'unknown', focus: true, focusDescendants: false, focusNotes: false }, '.obsidian');
+  assert.equal(fallback.focusMode, 'neighbors');
+  assert.equal(fallback.focus, true);
 });
