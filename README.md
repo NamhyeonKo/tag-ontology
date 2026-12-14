@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/icon.png" alt="tag-ontology" width="128" height="128">
+</p>
+
 # tag-ontology
 
 [![npm](https://img.shields.io/npm/v/tag-ontology?logo=npm)](https://www.npmjs.com/package/tag-ontology)
