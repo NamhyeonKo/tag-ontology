@@ -4,6 +4,11 @@ Changes to the `tag-ontology` package (library and CLI). The [CLI contract](http
 
 ## Unreleased
 
+## 0.5.0 — 2026-12-14
+
+- `tag-ontology/view` adds shared tag/note node sizing (`computeTagWeights`, `isDefaultTagSizing`, `TagSizeMode`, `TagSizeBasis`) and unified 6-option Focus mode (`focusIdsForMode`, `focusModeFromLegacy`, `focusFlagsFromMode`, `FocusMode`) with `ViewSettings` persistence/migration and 11-language UI strings.
+- `linkTone` in `tag-ontology/view` now fades non-hovered links whose endpoint is outside `lit` even when touching `center`, and accents all links whose endpoints are both inside `lit`.
+
 ## 0.4.1 — 2026-12-09
 
 - Share the empty dictionary sidebar guide across editors in all 11 supported languages.
