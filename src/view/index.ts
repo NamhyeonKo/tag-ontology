@@ -13,6 +13,8 @@ export type { Messages, MessageKey, StringMessageKey, PluralMessageKey } from '.
 export * from './settings.ts';
 export * from './palettes.ts';
 export * from './layer.ts';
+export * from './node-sizing.ts';
+export * from './focus-mode.ts';
 export * from './filter3d.ts';
 export * from './vault-data.ts';
 export * from './explorer-layout.ts';
