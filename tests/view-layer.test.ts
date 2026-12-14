@@ -164,11 +164,14 @@ test('linkTone: around a hovered node only its own links take the accent, and ev
   assert.equal(linkTone('b', 'c', hover), 'faded'); assert.equal(linkTone('x', 'y', hover), 'faded');
 });
 
-test('linkTone: under Focus the selected tag looks hovered, links inside what stays bright are kept, and the rest fades', () => {
+test('linkTone: under Focus all in-focus links take the accent, and unfocused center edges fade', () => {
   const focus = { center: 'a', lit: new Set(['a', 'b', 'c']), hovered: false };
   assert.equal(linkTone('a', 'b', focus), 'accent');
-  assert.equal(linkTone('b', 'c', focus), 'normal');
+  assert.equal(linkTone('b', 'c', focus), 'accent');
   assert.equal(linkTone('c', 'x', focus), 'faded');
+  // Regression: an unfocused note edge touching center must fade when the note is not in lit.
+  assert.equal(linkTone('note.md', 'a', focus), 'faded');
+  assert.equal(linkTone('a', 'note.md', focus), 'faded');
 });
 
 test('depth colors survive filters and collapse, retain native color identity, and leave other tags alone', () => {

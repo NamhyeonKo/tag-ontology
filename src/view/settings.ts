@@ -1,7 +1,9 @@
 import { DICTIONARY_LOCATIONS } from '../core/locations.ts';
 import { PALETTE, PALETTE_PRESETS, paletteFor, samePalette } from './colors.ts';
+import { FOCUS_MODES, focusFlagsFromMode, focusModeFromLegacy, type FocusMode } from './focus-mode.ts';
 import { isSupportedLocale } from './i18n/index.ts';
 import type { LanguageSetting } from './i18n/types.ts';
+import { TAG_SIZE_BASES, TAG_SIZE_MODES, type TagSizeBasis, type TagSizeMode } from './node-sizing.ts';
 
 export interface SavedPalette { name: string; colors: string[] }
 
@@ -18,6 +20,10 @@ export interface ViewSettings {
   // With focus on, the selected tag and the tags next to it stay bright and the rest fades; the focus flags add every tag below
   // it and the notes on the selected tag (and on its descendants, with those on).
   focus: boolean; focusDescendants: boolean; focusNotes: boolean;
+  focusMode: FocusMode;
+  tagSizeMode: TagSizeMode;
+  tagSizeBasis: TagSizeBasis;
+  noteLinkSize: boolean;
   // Enables the 3D mode button and command; modes share a graph tab by default.
   enable3d: boolean;
   // Enables the ontology explorer mode button and command.
@@ -62,7 +68,7 @@ export function isHiddenPath(path: string): boolean {
 }
 export const DEFAULT_VIEW_SETTINGS: ViewSettings = {
   dictionaryPath: TOW_FOLDER_DICTIONARY, layout: 'force', expanded: [], showNotes: true, showRelated: true,
-  customColors: false, hierarchyColors: false, hierarchyPalette: [...PALETTE], customHierarchyPalette: [], hierarchyPalettePreset: '', tagColor: '', titleAccent: true, tagListStyle: 'chips', focus: false, focusDescendants: true, focusNotes: true, enable3d: true,
+  customColors: false, hierarchyColors: false, hierarchyPalette: [...PALETTE], customHierarchyPalette: [], hierarchyPalettePreset: '', tagColor: '', titleAccent: true, tagListStyle: 'chips', focus: false, focusDescendants: true, focusNotes: true, focusMode: 'off', tagSizeMode: 'visible', tagSizeBasis: 'tag+link', noteLinkSize: true, enable3d: true,
   savedHierarchyPalettes: [], workingPaletteSource: '',
   perspectiveLabels: true, labelSize: 0.8, kebabNames: false, enableExplorer: true, enableTree: true, enableTreeHorizontal: true,
   forces3d: { center: FORCES.center.value, repel: FORCES.repel.value, link: FORCES.link.value, distance: FORCES.distance.value },
@@ -100,6 +106,9 @@ export function isPaletteName(value: unknown): value is string {
 const recordOf = (raw: unknown): Record<string, unknown> =>
   raw !== null && typeof raw === 'object' && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
 
+const oneOf = <T extends string>(value: unknown, choices: readonly T[], fallback: T): T =>
+  typeof value === 'string' && choices.includes(value as T) ? value as T : fallback;
+
 const numberIn = (n: unknown, { min, max }: { min: number; max: number }, fallback: number): number =>
   typeof n === 'number' && n >= min && n <= max ? n : fallback;
 
@@ -134,7 +143,19 @@ function sanitizeDisplay3d(raw: unknown): Display3D {
 
 export function sanitizeViewSettings(raw: unknown, configDir: string): ViewSettings {
   const value = recordOf(raw);
-  const flag = (key: 'showNotes' | 'showRelated' | 'customColors' | 'hierarchyColors' | 'titleAccent' | 'focus' | 'focusDescendants' | 'focusNotes' | 'enable3d' | 'enableExplorer' | 'enableTree' | 'enableTreeHorizontal' | 'perspectiveLabels' | 'kebabNames' | 'dragTension3d') => typeof value[key] === 'boolean' ? value[key] : DEFAULT_VIEW_SETTINGS[key];
+  const flag = (key: 'showNotes' | 'showRelated' | 'customColors' | 'hierarchyColors' | 'titleAccent' | 'focus' | 'focusDescendants' | 'focusNotes' | 'noteLinkSize' | 'enable3d' | 'enableExplorer' | 'enableTree' | 'enableTreeHorizontal' | 'perspectiveLabels' | 'kebabNames' | 'dragTension3d') => typeof value[key] === 'boolean' ? value[key] : DEFAULT_VIEW_SETTINGS[key];
+  const legacyFocus = {
+    focus: flag('focus'),
+    focusDescendants: flag('focusDescendants'),
+    focusNotes: flag('focusNotes'),
+  };
+  const legacyMode = focusModeFromLegacy(legacyFocus);
+  const focusMode = Object.hasOwn(value, 'focusMode')
+    ? oneOf(value.focusMode, FOCUS_MODES, legacyMode)
+    : legacyMode;
+  const focusFlags = focusMode === 'off'
+    ? { ...legacyFocus, focus: false }
+    : focusFlagsFromMode(focusMode);
   // Up to 0.7.6 the tag color started as Obsidian's default accent, #8b6cef, so in a file from then (every one has highlightColor,
   // which came in the same release) that value follows the accent now. Picked later, the same color stays.
   const legacy = Object.hasOwn(value, 'highlightColor') && value.tagColor === '#8b6cef';
@@ -175,9 +196,11 @@ export function sanitizeViewSettings(raw: unknown, configDir: string): ViewSetti
     showNotes: flag('showNotes'), showRelated: flag('showRelated'),
     customColors: flag('customColors'), hierarchyColors: flag('hierarchyColors'),
     hierarchyPalette, customHierarchyPalette, hierarchyPalettePreset, savedHierarchyPalettes, workingPaletteSource,
-    tagColor, titleAccent: flag('titleAccent'), focus: flag('focus'),
+    tagColor, titleAccent: flag('titleAccent'), ...focusFlags, focusMode,
     tagListStyle: value.tagListStyle === 'list' ? 'list' : 'chips',
-    focusDescendants: flag('focusDescendants'), focusNotes: flag('focusNotes'),
+    tagSizeMode: oneOf(value.tagSizeMode, TAG_SIZE_MODES, DEFAULT_VIEW_SETTINGS.tagSizeMode),
+    tagSizeBasis: oneOf(value.tagSizeBasis, TAG_SIZE_BASES, DEFAULT_VIEW_SETTINGS.tagSizeBasis),
+    noteLinkSize: flag('noteLinkSize'),
     enable3d: flag('enable3d'),
     enableExplorer: flag('enableExplorer'), enableTree: flag('enableTree'), enableTreeHorizontal: flag('enableTreeHorizontal'),
     kebabNames: flag('kebabNames'),

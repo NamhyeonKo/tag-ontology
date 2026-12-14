@@ -128,12 +128,12 @@ export type Tone = 'accent' | 'normal' | 'faded';
 export interface Highlight { center?: string; lit?: ReadonlySet<string>; hovered: boolean }
 
 // How a link is drawn while something is highlighted, as in the core graph. Around a hovered node only its own links take the
-// accent and every other link fades. Under Focus the selected tag looks hovered: its links take the accent, links inside what
-// Focus keeps bright stay as they are, and the rest fades.
+// accent and every other link fades. Under Focus (not hovering), links whose endpoints are both kept bright take the accent,
+// and any link touching an unfocused node fades even if the other endpoint is the selected center.
 export function linkTone(source: string, target: string, { center, lit, hovered }: Highlight): Tone {
   if (!lit) return 'normal';
-  if (source === center || target === center) return 'accent';
-  return !hovered && lit.has(source) && lit.has(target) ? 'normal' : 'faded';
+  if (hovered) return source === center || target === center ? 'accent' : 'faded';
+  return lit.has(source) && lit.has(target) ? 'accent' : 'faded';
 }
 
 export function buildLayer(data: NativeData, model: Ontology, state: LayerState) {
