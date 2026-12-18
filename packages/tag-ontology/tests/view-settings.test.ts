@@ -22,11 +22,11 @@ test('sanitizes saved settings to the supported fields', () => {
   assert.deepEqual(sanitizeViewSettings({ dictionaryPath: '03_Resources/tags.json', layout: 'tree', expanded: ['a', 'a', 3, 'b'],
     showNotes: false, showRelated: 'x', notes: ['private'] }, '.obsidian'), {
     dictionaryPath: '03_Resources/tags.json', layout: 'tree', expanded: ['a', 'b'], showNotes: false, showRelated: true,
-    customColors: false, hierarchyColors: false, hierarchyPalette: [...DEFAULT_VIEW_SETTINGS.hierarchyPalette], customHierarchyPalette: [], hierarchyPalettePreset: '', savedHierarchyPalettes: [], workingPaletteSource: '', tagColor: '', titleAccent: true, tagListStyle: 'chips', focus: false, focusDescendants: true, focusNotes: true, focusMode: 'off', tagSizeMode: 'visible', tagSizeBasis: 'tag+link', noteLinkSize: true, enable3d: true,
-    perspectiveLabels: true, labelSize: 0.8, kebabNames: false, enableExplorer: true, enableTree: true, enableTreeHorizontal: true,
+    customColors: false, hierarchyColors: false, hierarchyPalette: [...DEFAULT_VIEW_SETTINGS.hierarchyPalette], customHierarchyPalette: [], hierarchyPalettePreset: '', savedHierarchyPalettes: [], workingPaletteSource: '', tagColor: '', titleAccent: true, tagListStyle: 'chips', focus: false, focusDescendants: true, focusNotes: true, focusMode: 'off', tagSizeMode: 'cumulative', tagSizeBasis: 'tag', noteLinkSize: true, enable3d: true,
+    perspectiveLabels: true, labelSize: 1, kebabNames: false, enableExplorer: true, enableTree: true, enableTreeHorizontal: true,
     forces3d: { center: 0.52, repel: 10, link: 1, distance: 250 }, dragTension3d: true, language: 'auto',
     filters3d: { search: '', attachments: false, existingOnly: true, orphans: true },
-    display3d: { arrows: false, textFadeThreshold: 0, nodeSize: 0.8, linkThickness: 0.8 },
+    display3d: { arrows: false, textFadeThreshold: 0, nodeSize: 1, linkThickness: 1 },
   });
   // 0.7.6 highlight settings are gone; a file that still has them loads without them.
   assert.deepEqual(sanitizeViewSettings({ highlightColor: '#000000', highlightSelected: false, highlightDescendants: true, highlightConnected: 'yes' }, '.obsidian'), DEFAULT_VIEW_SETTINGS);
@@ -122,11 +122,11 @@ test('3D forces keep each valid value and fall back per field', () => {
   assert.deepEqual(sanitizeViewSettings({ forces3d: 'strong' }, '.obsidian').forces3d, DEFAULT_VIEW_SETTINGS.forces3d);
 });
 
-test('label settings default to perspective on and size 0.8, and keep only valid values', () => {
-  assert.equal(DEFAULT_VIEW_SETTINGS.perspectiveLabels, true); assert.equal(DEFAULT_VIEW_SETTINGS.labelSize, 0.8);
+test('label settings default to perspective on and size 1, and keep only valid values', () => {
+  assert.equal(DEFAULT_VIEW_SETTINGS.perspectiveLabels, true); assert.equal(DEFAULT_VIEW_SETTINGS.labelSize, 1);
   const kept = sanitizeViewSettings({ labelSize: 1.5, perspectiveLabels: false }, '.obsidian');
   assert.equal(kept.labelSize, 1.5); assert.equal(kept.perspectiveLabels, false);
-  for (const labelSize of [3, 0.2, 'big', Number.NaN]) assert.equal(sanitizeViewSettings({ labelSize }, '.obsidian').labelSize, 0.8);
+  for (const labelSize of [3, 0.2, 'big', Number.NaN]) assert.equal(sanitizeViewSettings({ labelSize }, '.obsidian').labelSize, 1);
   assert.equal(sanitizeViewSettings({ perspectiveLabels: 'no' }, '.obsidian').perspectiveLabels, true);
 });
 
@@ -174,7 +174,7 @@ test('sanitizes language setting to auto or a supported locale', () => {
 
 test('sanitizes 3D filters and display settings with bounds and backwards compatibility', () => {
   assert.deepEqual(DEFAULT_VIEW_SETTINGS.filters3d, { search: '', attachments: false, existingOnly: true, orphans: true });
-  assert.deepEqual(DEFAULT_VIEW_SETTINGS.display3d, { arrows: false, textFadeThreshold: 0, nodeSize: 0.8, linkThickness: 0.8 });
+  assert.deepEqual(DEFAULT_VIEW_SETTINGS.display3d, { arrows: false, textFadeThreshold: 0, nodeSize: 1, linkThickness: 1 });
   assert.deepEqual(
     sanitizeViewSettings({
       filters3d: { search: 'path:notes -draft', attachments: true, existingOnly: false, orphans: false },
@@ -201,18 +201,18 @@ test('sanitizes 3D filters and display settings with bounds and backwards compat
 });
 
 test('sanitizes tagSizeMode, tagSizeBasis, noteLinkSize, and migrates/syncs focusMode', () => {
-  assert.equal(DEFAULT_VIEW_SETTINGS.tagSizeMode, 'visible');
-  assert.equal(DEFAULT_VIEW_SETTINGS.tagSizeBasis, 'tag+link');
+  assert.equal(DEFAULT_VIEW_SETTINGS.tagSizeMode, 'cumulative');
+  assert.equal(DEFAULT_VIEW_SETTINGS.tagSizeBasis, 'tag');
   assert.equal(DEFAULT_VIEW_SETTINGS.noteLinkSize, true);
   assert.equal(DEFAULT_VIEW_SETTINGS.focusMode, 'off');
 
-  assert.equal(sanitizeViewSettings({ tagSizeMode: 'cumulative' }, '.obsidian').tagSizeMode, 'cumulative');
+  assert.equal(sanitizeViewSettings({ tagSizeMode: 'visible' }, '.obsidian').tagSizeMode, 'visible');
   assert.equal(sanitizeViewSettings({ tagSizeMode: 'expanded' }, '.obsidian').tagSizeMode, 'expanded');
-  assert.equal(sanitizeViewSettings({ tagSizeMode: 'invalid' }, '.obsidian').tagSizeMode, 'visible');
+  assert.equal(sanitizeViewSettings({ tagSizeMode: 'invalid' }, '.obsidian').tagSizeMode, 'cumulative');
 
-  assert.equal(sanitizeViewSettings({ tagSizeBasis: 'tag' }, '.obsidian').tagSizeBasis, 'tag');
+  assert.equal(sanitizeViewSettings({ tagSizeBasis: 'tag+link' }, '.obsidian').tagSizeBasis, 'tag+link');
   assert.equal(sanitizeViewSettings({ tagSizeBasis: 'link' }, '.obsidian').tagSizeBasis, 'link');
-  assert.equal(sanitizeViewSettings({ tagSizeBasis: 'invalid' }, '.obsidian').tagSizeBasis, 'tag+link');
+  assert.equal(sanitizeViewSettings({ tagSizeBasis: 'invalid' }, '.obsidian').tagSizeBasis, 'tag');
 
   assert.equal(sanitizeViewSettings({ noteLinkSize: false }, '.obsidian').noteLinkSize, false);
   assert.equal(sanitizeViewSettings({ noteLinkSize: 'no' }, '.obsidian').noteLinkSize, true);

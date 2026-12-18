@@ -16,6 +16,7 @@ const de = {
   'commands.reloadDictionary': 'Wörterbuch neu laden',
 
   'views.dictionaryTitle': 'Tag-Wörterbuch',
+  'views.graph2dTitle': 'Tag-Ontologie-Graph',
   'views.graph3dTitle': '3D-Tag-Ontologie',
   'views.explorerTitle': 'Ontologie-Explorer',
 
@@ -121,6 +122,8 @@ const de = {
   'settings.focus.notes.desc': 'Auch die verknüpften Notizen des Tags (und ggf. seiner Unter-Tags) hell halten.',
 
   'settings.views.heading': 'Weitere Ansichten',
+  'settings.views.integrateCoreGraph.name': 'In den Obsidian-Kern-Graphen integrieren',
+  'settings.views.integrateCoreGraph.desc': 'Legt die 2D-Tag-Hierarchie über die eingebaute Graph-Ansicht von Obsidian, statt einen eigenständigen Tag-Ontologie-Tab zu öffnen (nur Desktop).',
   'settings.views.tree.name': 'Vertikalen Baum aktivieren',
   'settings.views.tree.desc': 'Schaltfläche für vertikalen Baum in Graph-Tabs anzeigen. Beim Deaktivieren wechseln betroffene Tabs zu Force.',
   'settings.views.treeHorizontal.name': 'Horizontalen Baum aktivieren',

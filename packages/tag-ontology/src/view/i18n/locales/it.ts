@@ -16,6 +16,7 @@ const it = {
   'commands.reloadDictionary': 'Ricarica dizionario',
 
   'views.dictionaryTitle': 'Dizionario dei tag',
+  'views.graph2dTitle': 'Grafo ontologia tag',
   'views.graph3dTitle': 'Ontologia dei tag 3D',
   'views.explorerTitle': 'Esploratore ontologia',
 
@@ -121,6 +122,8 @@ const it = {
   'settings.focus.notes.desc': 'Mantiene luminose anche le note del tag selezionato e dei suoi discendenti se attivi.',
 
   'settings.views.heading': 'Viste aggiuntive',
+  'settings.views.integrateCoreGraph.name': 'Integra nel grafo nativo di Obsidian',
+  'settings.views.integrateCoreGraph.desc': 'Sovrappone la gerarchia 2D dei tag alla vista grafo integrata di Obsidian invece di aprire una scheda autonoma (solo desktop).',
   'settings.views.tree.name': 'Abilita albero verticale',
   'settings.views.tree.desc': 'Mostra il pulsante dell’albero verticale nelle schede grafo. Disattivandolo, le schede in questa modalità tornano a Force.',
   'settings.views.treeHorizontal.name': 'Abilita albero orizzontale',

@@ -16,6 +16,7 @@ const fr = {
   'commands.reloadDictionary': 'Recharger le dictionnaire',
 
   'views.dictionaryTitle': 'Dictionnaire d’étiquettes',
+  'views.graph2dTitle': 'Graphe d’ontologie de tags',
   'views.graph3dTitle': 'Ontologie d’étiquettes 3D',
   'views.explorerTitle': 'Explorateur d’ontologie',
 
@@ -121,6 +122,8 @@ const fr = {
   'settings.focus.notes.desc': 'Maintient aussi lumineuses les notes liées à l’étiquette sélectionnée et à ses descendants si activés.',
 
   'settings.views.heading': 'Vues supplémentaires',
+  'settings.views.integrateCoreGraph.name': 'Intégrer au graphe natif d’Obsidian',
+  'settings.views.integrateCoreGraph.desc': 'Superpose la hiérarchie 2D des tags sur la vue graphe intégrée d’Obsidian au lieu d’ouvrir un onglet indépendant (bureau uniquement).',
   'settings.views.tree.name': 'Activer l’arbre vertical',
   'settings.views.tree.desc': 'Affiche le bouton d’arbre vertical dans les onglets de graphique. Si désactivé, les onglets ouverts repassent en mode Force.',
   'settings.views.treeHorizontal.name': 'Activer l’arbre horizontal',

@@ -16,6 +16,7 @@ const en = {
   'commands.reloadDictionary': 'Reload dictionary',
 
   'views.dictionaryTitle': 'Tag dictionary',
+  'views.graph2dTitle': 'Tag ontology graph',
   'views.graph3dTitle': '3D tag ontology',
   'views.explorerTitle': 'Ontology explorer',
 
@@ -121,6 +122,8 @@ const en = {
   'settings.focus.notes.desc': 'Also keep the notes on the selected tag bright, and on its descendants when those are on.',
 
   'settings.views.heading': 'Additional views',
+  'settings.views.integrateCoreGraph.name': 'Integrate with Obsidian core graph',
+  'settings.views.integrateCoreGraph.desc': 'Layer the 2D tag hierarchy onto Obsidian’s built-in Graph view instead of opening a standalone Tag Ontology graph tab (desktop only).',
   'settings.views.tree.name': 'Enable vertical tree',
   'settings.views.tree.desc': 'Show the vertical tree mode button in graph tabs. A tab in this mode goes back to force when it is turned off.',
   'settings.views.treeHorizontal.name': 'Enable horizontal tree',

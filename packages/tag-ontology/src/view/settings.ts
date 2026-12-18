@@ -51,8 +51,8 @@ export interface Display3D { arrows: boolean; textFadeThreshold: number; nodeSiz
 export interface Forces { center: number; repel: number; link: number; distance: number }
 export const LABEL_SIZE = { min: 0.5, max: 2, step: 0.1 };
 export const TEXT_FADE = { min: -3, max: 3, step: 0.1, value: 0 } as const;
-export const NODE_SIZE = { min: 0.1, max: 5, step: 0.1, value: 0.8 } as const;
-export const LINK_THICKNESS = { min: 0.1, max: 5, step: 0.1, value: 0.8 } as const;
+export const NODE_SIZE = { min: 0.1, max: 5, step: 0.1, value: 1 } as const;
+export const LINK_THICKNESS = { min: 0.1, max: 5, step: 0.1, value: 1 } as const;
 export const FORCES: Record<keyof Forces, { min: number; max: number; step: number; value: number }> = {
   center: { min: 0, max: 1, step: 0.01, value: 0.52 },
   repel: { min: 0, max: 20, step: 0.1, value: 10 },
@@ -68,9 +68,9 @@ export function isHiddenPath(path: string): boolean {
 }
 export const DEFAULT_VIEW_SETTINGS: ViewSettings = {
   dictionaryPath: TOW_FOLDER_DICTIONARY, layout: 'force', expanded: [], showNotes: true, showRelated: true,
-  customColors: false, hierarchyColors: false, hierarchyPalette: [...PALETTE], customHierarchyPalette: [], hierarchyPalettePreset: '', tagColor: '', titleAccent: true, tagListStyle: 'chips', focus: false, focusDescendants: true, focusNotes: true, focusMode: 'off', tagSizeMode: 'visible', tagSizeBasis: 'tag+link', noteLinkSize: true, enable3d: true,
+  customColors: false, hierarchyColors: false, hierarchyPalette: [...PALETTE], customHierarchyPalette: [], hierarchyPalettePreset: '', tagColor: '', titleAccent: true, tagListStyle: 'chips', focus: false, focusDescendants: true, focusNotes: true, focusMode: 'off', tagSizeMode: 'cumulative', tagSizeBasis: 'tag', noteLinkSize: true, enable3d: true,
   savedHierarchyPalettes: [], workingPaletteSource: '',
-  perspectiveLabels: true, labelSize: 0.8, kebabNames: false, enableExplorer: true, enableTree: true, enableTreeHorizontal: true,
+  perspectiveLabels: true, labelSize: 1, kebabNames: false, enableExplorer: true, enableTree: true, enableTreeHorizontal: true,
   forces3d: { center: FORCES.center.value, repel: FORCES.repel.value, link: FORCES.link.value, distance: FORCES.distance.value },
   dragTension3d: true,
   language: 'auto',

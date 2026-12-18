@@ -16,6 +16,7 @@ const ko = {
   'commands.reloadDictionary': '사전 다시 불러오기',
 
   'views.dictionaryTitle': '태그 사전',
+  'views.graph2dTitle': '태그 온톨로지 그래프',
   'views.graph3dTitle': '3D 태그 온톨로지',
   'views.explorerTitle': '온톨로지 탐색기',
 
@@ -92,7 +93,7 @@ const ko = {
   'settings.graph.heading': '그래프',
   'settings.graph.tagSizeMode.name': '태그 크기 모드',
   'settings.graph.tagSizeMode.desc': '하위 태그를 접거나 펼칠 때 태그 노드 크기가 반응하는 방식을 선택합니다.',
-  'settings.graph.tagSizeMode.visible': '화면 연결 (기본)',
+  'settings.graph.tagSizeMode.visible': '화면 연결',
   'settings.graph.tagSizeMode.cumulative': '항상 크게 (하위 포함)',
   'settings.graph.tagSizeMode.expanded': '펼치면 크게 (직접/하위 전환)',
   'settings.graph.tagSizeBasis.name': '태그 크기 기준',
@@ -120,6 +121,8 @@ const ko = {
   'settings.focus.notes.desc': '선택한 태그와 (하위 태그 포함 시) 하위 태그에 연결된 노트도 함께 밝게 유지합니다.',
 
   'settings.views.heading': '추가 보기',
+  'settings.views.integrateCoreGraph.name': 'Obsidian 기본 그래프와 연동',
+  'settings.views.integrateCoreGraph.desc': '독립 태그 온톨로지 그래프 탭 대신 Obsidian 기본 그래프 보기에 2D 태그 계층을 연결합니다 (데스크톱 전용).',
   'settings.views.tree.name': '세로 트리 사용',
   'settings.views.tree.desc': '그래프 탭에 세로 트리 모드 버튼을 표시합니다. 끄면 해당 모드의 탭은 Force 배치로 돌아갑니다.',
   'settings.views.treeHorizontal.name': '가로 트리 사용',

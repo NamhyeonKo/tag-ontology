@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const temp = mkdtempSync(join(tmpdir(), 'tag-ontology-package-'));
-const run = (command, args, cwd = root) => execFileSync(command, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
+const cleanEnv = Object.fromEntries(Object.entries(process.env).filter(([k]) => k !== 'npm_config_workspace' && k !== 'npm_config_workspaces'));
+const run = (command, args, cwd = root) => execFileSync(command, args, { cwd, env: cleanEnv, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
 try {
   // prepack builds dist, even after a clean checkout.
   const [pack] = JSON.parse(run('npm', ['pack', '--pack-destination', temp, '--json']));
@@ -24,7 +25,7 @@ try {
 
   const installed = join(temp, 'installed');
   // npm changes config scope under --prefix, so pass the invoking project's cache explicitly.
-  const cache = run('npm', ['config', 'get', 'cache']).trim();
+  const cache = process.env.npm_config_cache || run('npm', ['config', 'get', 'cache'], temp).trim();
   run('npm', ['install', '--prefix', installed, '--cache', cache, '--ignore-scripts', '--no-audit', '--no-fund', '--no-package-lock', tarball]);
   run(process.execPath, ['--input-type=module', '-e', `
     import assert from 'node:assert/strict';

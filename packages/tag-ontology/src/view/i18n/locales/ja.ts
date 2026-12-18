@@ -16,6 +16,7 @@ const ja = {
   'commands.reloadDictionary': '辞書を再読み込み',
 
   'views.dictionaryTitle': 'タグ辞書',
+  'views.graph2dTitle': 'タグオントロジーグラフ',
   'views.graph3dTitle': '3D タグオントロジー',
   'views.explorerTitle': 'オントロジー エクスプローラー',
 
@@ -120,6 +121,8 @@ const ja = {
   'settings.focus.notes.desc': '選択タグ（および有効時は子孫タグ）に付いたノートも明るく保ちます。',
 
   'settings.views.heading': '追加ビュー',
+  'settings.views.integrateCoreGraph.name': 'Obsidianコアグラフと連携',
+  'settings.views.integrateCoreGraph.desc': '独立したタグオントロジーグラフタブの代わりに、Obsidian組み込みのグラフビューに2Dタグ階層を重ねます（デスクトップのみ）。',
   'settings.views.tree.name': '垂直ツリーを有効にする',
   'settings.views.tree.desc': 'グラフタブに垂直ツリーモードのボタンを表示します。オフにすると開いている垂直ツリーのタブは Force に戻ります。',
   'settings.views.treeHorizontal.name': '水平ツリーを有効にする',

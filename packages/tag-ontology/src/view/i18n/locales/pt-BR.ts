@@ -16,6 +16,7 @@ const ptBR = {
   'commands.reloadDictionary': 'Recarregar dicionário',
 
   'views.dictionaryTitle': 'Dicionário de tags',
+  'views.graph2dTitle': 'Grafo de ontologia de tags',
   'views.graph3dTitle': 'Ontologia de tags 3D',
   'views.explorerTitle': 'Explorador de ontologia',
 
@@ -121,6 +122,8 @@ const ptBR = {
   'settings.focus.notes.desc': 'Também mantém brilhantes as notas da tag selecionada e de suas descendentes quando ativadas.',
 
   'settings.views.heading': 'Visualizações adicionais',
+  'settings.views.integrateCoreGraph.name': 'Integrar ao grafo nativo do Obsidian',
+  'settings.views.integrateCoreGraph.desc': 'Sobrepõe a hierarquia 2D de tags na visualização de grafo integrada do Obsidian em vez de abrir uma aba independente (somente desktop).',
   'settings.views.tree.name': 'Habilitar árvore vertical',
   'settings.views.tree.desc': 'Mostra o botão de árvore vertical nas abas de grafo. Ao desativar, abas nesse modo voltam para Force.',
   'settings.views.treeHorizontal.name': 'Habilitar árvore horizontal',

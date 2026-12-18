@@ -16,6 +16,7 @@ const zh = {
   'commands.reloadDictionary': '重新加载字典',
 
   'views.dictionaryTitle': '标签字典',
+  'views.graph2dTitle': '标签本体图谱',
   'views.graph3dTitle': '3D 标签本体',
   'views.explorerTitle': '本体浏览器',
 
@@ -120,6 +121,8 @@ const zh = {
   'settings.focus.notes.desc': '同时高亮关联到选中标签（及开启后代时的下级标签）的笔记。',
 
   'settings.views.heading': '附加视图',
+  'settings.views.integrateCoreGraph.name': '与 Obsidian 核心图谱集成',
+  'settings.views.integrateCoreGraph.desc': '将 2D 标签层级叠加到 Obsidian 内置关系图谱中，而不是打开独立的标签本体图谱标签页（仅限桌面端）。',
   'settings.views.tree.name': '启用垂直树形布局',
   'settings.views.tree.desc': '在图谱标签页显示垂直树形模式按钮。关闭后，处于该模式的标签页将切回力导向布局。',
   'settings.views.treeHorizontal.name': '启用水平树形布局',

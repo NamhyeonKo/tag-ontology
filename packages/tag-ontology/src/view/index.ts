@@ -1,4 +1,4 @@
-// Editor-shared entry point (tag-ontology/view): pure view logic for the Obsidian plugin and the VS Code extension. No Node, Obsidian or VS Code imports.
+// Editor-shared entry point (tag-ontology/view): pure view logic for the Obsidian plugin, VS Code extension, and @tag-ontology/ui. No Node, Obsidian or VS Code imports.
 export * from './hierarchy.ts';
 export * from './colors.ts';
 export * from './layout.ts';
@@ -18,5 +18,9 @@ export * from './focus-mode.ts';
 export * from './filter3d.ts';
 export * from './vault-data.ts';
 export * from './explorer-layout.ts';
+export * from './graph2d-model.ts';
+export * from './graph3d-model.ts';
+export * from './mindmap-model.ts';
+export * from './explorer-model.ts';
 export type { EdgeKind } from './layer.ts';
 export type { EdgeKind as ExplorerEdgeKind } from './explorer-layout.ts';

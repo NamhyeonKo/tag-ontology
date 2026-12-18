@@ -16,6 +16,7 @@ const ru = {
   'commands.reloadDictionary': 'Перезагрузить словарь',
 
   'views.dictionaryTitle': 'Словарь тегов',
+  'views.graph2dTitle': 'Граф онтологии тегов',
   'views.graph3dTitle': '3D-онтология тегов',
   'views.explorerTitle': 'Проводник онтологии',
 
@@ -123,6 +124,8 @@ const ru = {
   'settings.focus.notes.desc': 'Также подсвечивать заметки выбранного тега и его потомков, если они включены.',
 
   'settings.views.heading': 'Дополнительные режимы',
+  'settings.views.integrateCoreGraph.name': 'Интеграция со встроенным графом Obsidian',
+  'settings.views.integrateCoreGraph.desc': 'Накладывает 2D-иерархию тегов поверх встроенного графа Obsidian вместо открытия отдельной вкладки графа (только для ПК).',
   'settings.views.tree.name': 'Включить вертикальное дерево',
   'settings.views.tree.desc': 'Показывать кнопку вертикального дерева во вкладках графа. При выключении такие вкладки вернутся к Force.',
   'settings.views.treeHorizontal.name': 'Включить горизонтальное дерево',

@@ -16,6 +16,7 @@ const zhTW = {
   'commands.reloadDictionary': '重新載入字典',
 
   'views.dictionaryTitle': '標籤字典',
+  'views.graph2dTitle': '標籤本體圖譜',
   'views.graph3dTitle': '3D 標籤本體',
   'views.explorerTitle': '本體瀏覽器',
 
@@ -120,6 +121,8 @@ const zhTW = {
   'settings.focus.notes.desc': '同時讓選取標籤（及開啟後代時的下層標籤）上的筆記維持明亮。',
 
   'settings.views.heading': '額外檢視',
+  'settings.views.integrateCoreGraph.name': '與 Obsidian 核心圖譜整合',
+  'settings.views.integrateCoreGraph.desc': '將 2D 標籤層級疊加到 Obsidian 內建關聯圖譜中，而不是開啟獨立的標籤本體圖譜分頁（僅限桌面版）。',
   'settings.views.tree.name': '啟用垂直樹狀配置',
   'settings.views.tree.desc': '在關聯圖分頁顯示垂直樹狀模式按鈕。關閉後，處於此模式的分頁會切回力導向配置。',
   'settings.views.treeHorizontal.name': '啟用水平樹狀配置',
