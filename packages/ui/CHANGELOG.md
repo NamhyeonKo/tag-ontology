@@ -6,9 +6,15 @@ Changes to the `@tag-ontology/ui` package, the browser graph views shared by the
 
 ## 0.1.2 — 2026-12-18
 
-- Graph controls: move Display and Forces restore-defaults buttons into compact `↺` section-header icons (keeping Filters' top-level reset) and drop unused full-width reset CSS.
-- Mobile support: harden 2D touch long-press with 10px movement tolerance, multi-touch pinch cancellation, zoom-aware hit radius, and click suppression; cap 3D WebGL `pixelRatio` at `2`; declare `touch-action: none` on all four graph stages.
-- Regression tests: add unit and stylesheet regression tests for `GraphControls`, `GraphLegend`, shared styles, focus label visibility, mobile touch guards, and large mind map culling.
+### Added
+
+- **Compact section-header reset icons.** Moved Display and Forces restore-defaults actions into compact `↺` icon buttons inside their section headers (keeping Filters' top-level reset) without collapsing sections on click.
+
+### Changed & Performance
+
+- **Mobile touch & GPU hardening.** Added 10px movement tolerance, multi-touch pinch cancellation, zoom-aware hit radius, and click suppression for 2D touch long-press menus; capped 3D WebGL `pixelRatio` at `2`; and declared `touch-action: none` on all four graph stages.
+
+[Full changelog](https://github.com/NamhyeonKo/tag-ontology/compare/tag-ontology-ui-0.1.1...tag-ontology-ui-0.1.2)
 
 ## 0.1.1 — 2026-12-18
 
