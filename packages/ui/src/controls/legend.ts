@@ -18,11 +18,19 @@ export class GraphLegend {
   private menuButton: HTMLButtonElement | undefined;
   private stopMenu: (() => void) | undefined;
 
+  private readonly elRoot: HTMLElement;
+  private readonly adapter: Pick<GraphHostAdapter, 'renderIcon' | 'setTooltip'>;
+  private readonly callbacks: LegendCallbacks;
+
   constructor(
-    private readonly elRoot: HTMLElement,
-    private readonly adapter: Pick<GraphHostAdapter, 'renderIcon' | 'setTooltip'>,
-    private readonly callbacks: LegendCallbacks,
-  ) {}
+    elRoot: HTMLElement,
+    adapter: Pick<GraphHostAdapter, 'renderIcon' | 'setTooltip'>,
+    callbacks: LegendCallbacks,
+  ) {
+    this.elRoot = elRoot;
+    this.adapter = adapter;
+    this.callbacks = callbacks;
+  }
 
   render(settings: ViewSettings): void {
     const key = JSON.stringify([

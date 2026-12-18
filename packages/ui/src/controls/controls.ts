@@ -96,6 +96,8 @@ const defaultForces = () => ({ ...DEFAULT_VIEW_SETTINGS.forces3d, dragTension: D
  */
 export class GraphControls {
   private readonly panel: HTMLElement;
+  private readonly adapter: Pick<GraphHostAdapter, 'isMobile' | 'renderIcon' | 'setTooltip'>;
+  private readonly callbacks: GraphControlsCallbacks;
   private readonly collapsed = new Set<SectionKey>();
   private readonly showVaultFilters: boolean;
   private state: SharedGraphState;
@@ -107,10 +109,12 @@ export class GraphControls {
 
   constructor(
     root: HTMLElement,
-    private readonly adapter: Pick<GraphHostAdapter, 'isMobile' | 'renderIcon' | 'setTooltip'>,
-    private readonly callbacks: GraphControlsCallbacks,
+    adapter: Pick<GraphHostAdapter, 'isMobile' | 'renderIcon' | 'setTooltip'>,
+    callbacks: GraphControlsCallbacks,
     options?: GraphControlsOptions,
   ) {
+    this.adapter = adapter;
+    this.callbacks = callbacks;
     this.showVaultFilters = Boolean(options?.showVaultFilters);
     this.state = {
       layout: 'force',
