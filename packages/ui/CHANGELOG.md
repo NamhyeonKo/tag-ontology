@@ -4,6 +4,10 @@ Changes to the `@tag-ontology/ui` package, the browser graph views shared by the
 
 ## Unreleased
 
+## 0.1.1 — 2026-12-18
+
+- No code changes. The first version published by the release workflow, with npm provenance; 0.1.0 was published by hand.
+
 ## 0.1.0 — 2026-12-18
 
 - First release. Graph views for Tag Ontology editors, driven through a small `GraphHostAdapter` (icons, tooltips, context menus, theme, tag search):
