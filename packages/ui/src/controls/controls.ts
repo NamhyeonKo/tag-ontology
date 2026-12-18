@@ -240,7 +240,7 @@ export class GraphControls {
       this.panel.classList.remove('is-close');
     });
 
-    const section = (key: SectionKey, title: string): HTMLElement => {
+    const section = (key: SectionKey, title: string, onReset?: () => void): HTMLElement => {
       const box = createEl(this.panel, 'div', { cls: 'tree-item graph-control-section' });
       const heading = createEl(box, 'div', {
         cls: 'tree-item-self mod-collapsible',
@@ -250,6 +250,24 @@ export class GraphControls {
       this.adapter.renderIcon(icon, 'chevron-down');
       const inner = createEl(heading, 'div', { cls: 'tree-item-inner' });
       createEl(inner, 'header', { cls: 'graph-control-section-header', text: title });
+      if (onReset) {
+        const resetLabel = `${title}: ${t('common.restoreDefaults')}`;
+        const resetBtn = createEl(heading, 'button', {
+          cls: 'clickable-icon tag-ontology-section-reset',
+          attrs: { type: 'button', 'aria-label': resetLabel },
+        });
+        this.adapter.renderIcon(resetBtn, 'rotate-ccw');
+        applyTooltip(this.adapter, resetBtn, resetLabel, 'left');
+        resetBtn.addEventListener('click', event => {
+          event.stopPropagation();
+          onReset();
+        });
+        resetBtn.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.stopPropagation();
+          }
+        });
+      }
       const body = createEl(box, 'div', { cls: 'tree-item-children' });
       const apply = (collapsed: boolean) => {
         box.classList.toggle('is-collapsed', collapsed);
@@ -385,18 +403,7 @@ export class GraphControls {
       });
     };
 
-    const addReset = (parent: HTMLElement, action: () => void) => {
-      const row = createEl(parent, 'div', { cls: 'setting-item tag-ontology-3d-reset' });
-      createEl(row, 'div', { cls: 'setting-item-info' });
-      const control = createEl(row, 'div', { cls: 'setting-item-control' });
-      const btn = createEl(control, 'button', {
-        text: t('common.restoreDefaults'),
-        attrs: { type: 'button' },
-      });
-      btn.addEventListener('click', action);
-    };
-
-    // Filters section
+    // Filters section (uses the panel's existing top-right reset button)
     const filters = section('filters', t('controls3d.filtersSection'));
     const searchRow = createEl(filters, 'div', { cls: 'setting-item mod-search-setting' });
     const searchControl = createEl(searchRow, 'div', { cls: 'setting-item-control' });
@@ -483,12 +490,10 @@ export class GraphControls {
         this.callbacks.onPatch({ filters: { orphans: value } });
       },
     );
-    addReset(filters, () => {
-      this.resetDefaults('filters');
-    });
-
     // Display section
-    const display = section('display', t('controls3d.displaySection'));
+    const display = section('display', t('controls3d.displaySection'), () => {
+      this.resetDefaults('display');
+    });
     addToggle(
       display,
       'controls3d.arrows',
@@ -583,12 +588,10 @@ export class GraphControls {
         this.callbacks.onSettingsPatch({ focusMode: value });
       },
     );
-    addReset(display, () => {
-      this.resetDefaults('display');
-    });
-
     // Forces section
-    const forces = section('forces', t('controls3d.forcesSection'));
+    const forces = section('forces', t('controls3d.forcesSection'), () => {
+      this.resetDefaults('forces');
+    });
     addToggle(
       forces,
       'controls3d.dragTension',
@@ -615,8 +618,5 @@ export class GraphControls {
         },
       );
     }
-    addReset(forces, () => {
-      this.resetDefaults('forces');
-    });
   }
 }
