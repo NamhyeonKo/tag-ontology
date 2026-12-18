@@ -11,6 +11,7 @@
 .tag-ontology-2d-stage {
   position: absolute;
   inset: 0;
+  touch-action: none;
 }
 
 .tag-ontology-2d.is-pointing {
@@ -430,6 +431,7 @@
 .tag-ontology-3d-stage {
   position: absolute;
   inset: 0;
+  touch-action: none;
 }
 
 .tag-ontology-3d.is-pointing {
@@ -448,6 +450,7 @@
 .tag-ontology-mindmap-stage {
   position: absolute;
   inset: 0;
+  touch-action: none;
 }
 
 .tag-ontology-mindmap-layer {
@@ -574,6 +577,7 @@
 .tag-ontology-explorer-stage {
   position: absolute;
   inset: 0;
+  touch-action: none;
 }
 
 /* Shared start screen for Mind map and Explorer */
