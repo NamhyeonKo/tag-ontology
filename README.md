@@ -9,11 +9,18 @@
 [![Node](https://img.shields.io/node/v/tag-ontology?logo=nodedotjs)](https://www.npmjs.com/package/tag-ontology)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Validate, query and edit a tag dictionary (`tow/tag-dictionary.json`, or `Tag-Dictionary.json` in older vaults) against the Markdown notes in a vault. The MIT-licensed library and CLI share their dictionary rules with the [Tag Ontology Obsidian plugin](https://github.com/NamhyeonKo/obsidian-tag-ontology).
+Validate, query and edit a tag dictionary (`tow/tag-dictionary.json`, `.tow/tag-dictionary.json`, or `Tag-Dictionary.json` in older vaults) against the Markdown notes in a vault. This monorepo publishes both the core library/CLI (`tag-ontology`) and the shared browser graph UI engine (`@tag-ontology/ui`) used by the [Tag Ontology Obsidian plugin](https://github.com/NamhyeonKo/obsidian-tag-ontology) and [Tag Ontology for VS Code](https://github.com/NamhyeonKo/vscode-tag-ontology).
 
-Requires **Node.js 22.18 or later**. The CLI does not require Obsidian. The library is ESM; CommonJS callers can use dynamic `import()`.
+Requires **Node.js 22.18 or later**. The CLI does not require Obsidian. The libraries are ESM; CommonJS callers can use dynamic `import()`.
 
-Published on npm as [`tag-ontology`](https://www.npmjs.com/package/tag-ontology), with [provenance](https://docs.npmjs.com/generating-provenance-statements) from this repository's GitHub Actions.
+## Packages
+
+| Package | Purpose | npm |
+| --- | --- | --- |
+| [`tag-ontology`](packages/tag-ontology) | Pure dictionary model & validation (`.`), vault scanner (`./vault`), shared graph view models & i18n (`./view`), and CLI (`tag-ontology`) | [![npm](https://img.shields.io/npm/v/tag-ontology?logo=npm)](https://www.npmjs.com/package/tag-ontology) |
+| [`@tag-ontology/ui`](packages/ui) | Shared browser graph views (`./graph2d`, `./mindmap`, `./explorer`, `./graph3d`), settings panel & depth legend (`./controls`), host adapter (`./adapter`), and stylesheet (`./styles.css`) | [![npm](https://img.shields.io/npm/v/@tag-ontology/ui?logo=npm)](https://www.npmjs.com/package/@tag-ontology/ui) |
+
+Both packages are published on npm with [provenance](https://docs.npmjs.com/generating-provenance-statements) from this repository's GitHub Actions.
 
 ## Installation
 
@@ -27,7 +34,7 @@ Or from a repository checkout:
 ```sh
 npm ci
 npm run build
-node dist/cli/main.js check --root /path/to/vault --json
+node packages/tag-ontology/dist/cli/main.js check --root /path/to/vault --json
 ```
 
 ## CLI
