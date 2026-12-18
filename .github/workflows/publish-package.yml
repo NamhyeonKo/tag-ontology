@@ -1,4 +1,6 @@
-name: Publish tag-ontology
+name: Publish package
+
+# tag-ontology-X.Y.Z publishes tag-ontology; tag-ontology-ui-X.Y.Z publishes @tag-ontology/ui.
 
 on:
   push:
@@ -37,22 +39,30 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
-      - name: Check package release tag
+      - name: Resolve the package from the tag
+        id: package
         run: |
           node --input-type=module - <<'JS'
           import assert from 'node:assert/strict';
-          import { readFileSync } from 'node:fs';
-          const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
-          assert.equal(process.env.GITHUB_REF_NAME, `tag-ontology-${pkg.version}`);
+          import { appendFileSync, readFileSync } from 'node:fs';
+          const tag = process.env.GITHUB_REF_NAME;
+          const [dir, prefix] = tag.startsWith('tag-ontology-ui-')
+            ? ['packages/ui', 'tag-ontology-ui-']
+            : ['packages/tag-ontology', 'tag-ontology-'];
+          const pkg = JSON.parse(readFileSync(`${dir}/package.json`, 'utf8'));
+          assert.equal(tag, `${prefix}${pkg.version}`, 'tag must match the package version');
+          appendFileSync(process.env.GITHUB_OUTPUT, `name=${pkg.name}\nversion=${pkg.version}\n`);
           JS
       - run: npm install --global npm@11.19.1
       - run: npm ci
       - run: npm run build
       - name: Publish with provenance
         # A prerelease (a version with -, such as 0.4.0-next.1) goes to the next dist-tag; latest moves only with a release.
+        env:
+          NAME: ${{ steps.package.outputs.name }}
+          VERSION: ${{ steps.package.outputs.version }}
         run: |
-          version=$(node -p "require('./package.json').version")
-          case "$version" in
-            *-*) npm publish --access public --provenance --tag next ;;
-            *) npm publish --access public --provenance ;;
+          case "$VERSION" in
+            *-*) npm publish --workspace="$NAME" --access public --provenance --tag next ;;
+            *) npm publish --workspace="$NAME" --access public --provenance ;;
           esac

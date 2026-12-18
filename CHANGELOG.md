@@ -4,6 +4,13 @@ Changes to the `tag-ontology` package (library and CLI). The [CLI contract](http
 
 ## Unreleased
 
+## 0.6.0 — 2026-12-18
+
+- `tag-ontology/view` adds the editor-shared view models moved out of the VS Code extension: 2D graph (`buildGraph2D`, `computeHighlight`, `labelOpacity2D`, `computeFitTransform`, `GraphMode`, …), 3D graph (`buildGraph3D`, `computeHighlight3D`, `computeFlyDestination`, …), mind map (`buildMindMapData`, `computeMindMapBright`, `mindmapAncestorsToExpand`) and explorer cards (`explorerTagCard`, `explorerNoteCard`, `explorerStatusLine`, …). The [`@tag-ontology/ui`](https://www.npmjs.com/package/@tag-ontology/ui) package draws them.
+- Default view settings change: `nodeSize`, `linkThickness` and `labelSize` default to 1 (was 0.8), `tagSizeMode` to `cumulative` (was `visible`) and `tagSizeBasis` to `tag` (was `tag+link`). Saved settings keep their values.
+- New UI strings in all 11 languages: `views.graph2dTitle` and `settings.views.integrateCoreGraph.name`/`.desc`.
+- The source moved to `packages/tag-ontology` in a workspace with `@tag-ontology/ui`. The published entry points (`.`, `./vault`, `./view`), the CLI and its contract are unchanged.
+
 ## 0.5.0 — 2026-12-14
 
 - `tag-ontology/view` adds shared tag/note node sizing (`computeTagWeights`, `isDefaultTagSizing`, `TagSizeMode`, `TagSizeBasis`) and unified 6-option Focus mode (`focusIdsForMode`, `focusModeFromLegacy`, `focusFlagsFromMode`, `FocusMode`) with `ViewSettings` persistence/migration and 11-language UI strings.

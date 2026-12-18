@@ -1,0 +1,90 @@
+{
+  "name": "@tag-ontology/ui",
+  "version": "0.1.0",
+  "description": "Shared browser graph, mind map, explorer, and visualization UI components for Tag Ontology editors and web apps.",
+  "license": "MIT",
+  "author": "NamhyeonKo",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NamhyeonKo/tag-ontology.git",
+    "directory": "packages/ui"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "sideEffects": [
+    "./dist/styles.css"
+  ],
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./adapter": {
+      "source": "./src/adapter.ts",
+      "types": "./dist/adapter.d.ts",
+      "default": "./dist/adapter.js"
+    },
+    "./graph2d": {
+      "source": "./src/graph2d/index.ts",
+      "types": "./dist/graph2d/index.d.ts",
+      "default": "./dist/graph2d/index.js"
+    },
+    "./graph3d": {
+      "source": "./src/graph3d/index.ts",
+      "types": "./dist/graph3d/index.d.ts",
+      "default": "./dist/graph3d/index.js"
+    },
+    "./mindmap": {
+      "source": "./src/mindmap/index.ts",
+      "types": "./dist/mindmap/index.d.ts",
+      "default": "./dist/mindmap/index.js"
+    },
+    "./explorer": {
+      "source": "./src/explorer/index.ts",
+      "types": "./dist/explorer/index.d.ts",
+      "default": "./dist/explorer/index.js"
+    },
+    "./controls": {
+      "source": "./src/controls/index.ts",
+      "types": "./dist/controls/index.d.ts",
+      "default": "./dist/controls/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist",
+    "src",
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-styles.mjs",
+    "prepack": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --conditions=source --test tests/*.test.ts",
+    "check:package": "node scripts/check-package.mjs"
+  },
+  "dependencies": {
+    "3d-force-graph": "1.80.1",
+    "cytoscape": "3.34.4",
+    "d3-force-3d": "3.0.8",
+    "force-graph": "1.52.1",
+    "tag-ontology": "0.6.0",
+    "three": "0.186.1",
+    "three-spritetext": "1.10.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.186.0"
+  },
+  "bugs": {
+    "url": "https://github.com/NamhyeonKo/tag-ontology/issues"
+  },
+  "homepage": "https://github.com/NamhyeonKo/tag-ontology#readme"
+}
