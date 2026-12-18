@@ -671,7 +671,9 @@ export class ForceGraph3DCanvas {
     this.controls = controls;
     controls.addEventListener('change', this.onControlChange);
 
-    const canvas = (graph.renderer() as { domElement?: HTMLElement }).domElement;
+    const renderer = graph.renderer() as { domElement?: HTMLElement; setPixelRatio?: (ratio: number) => void };
+    renderer.setPixelRatio?.(Math.min(this.doc.defaultView?.devicePixelRatio ?? 1, 2));
+    const canvas = renderer.domElement;
     if (canvas) {
       const onLost = (event: Event): void => {
         if (this.closed) return;

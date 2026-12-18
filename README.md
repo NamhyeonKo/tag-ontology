@@ -5,84 +5,56 @@
 # tag-ontology
 
 [![npm](https://img.shields.io/npm/v/tag-ontology?logo=npm)](https://www.npmjs.com/package/tag-ontology)
+[![npm ui](https://img.shields.io/npm/v/@tag-ontology/ui?logo=npm&label=%40tag-ontology%2Fui)](https://www.npmjs.com/package/@tag-ontology/ui)
 [![CI](https://github.com/NamhyeonKo/tag-ontology/actions/workflows/ci.yml/badge.svg)](https://github.com/NamhyeonKo/tag-ontology/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/node/v/tag-ontology?logo=nodedotjs)](https://www.npmjs.com/package/tag-ontology)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Validate, query and edit a tag dictionary (`tow/tag-dictionary.json`, or `Tag-Dictionary.json` in older vaults) against the Markdown notes in a vault. The MIT-licensed library and CLI share their dictionary rules with the [Tag Ontology Obsidian plugin](https://github.com/NamhyeonKo/obsidian-tag-ontology).
+**Index the map, not the text — shared core library, CLI, and browser graph UI for the Tag Ontology ecosystem.**
 
-Requires **Node.js 22.18 or later**. The CLI does not require Obsidian. The library is ESM; CommonJS callers can use dynamic `import()`.
+## Why Tag Ontology?
 
-Published on npm as [`tag-ontology`](https://www.npmjs.com/package/tag-ontology), with [provenance](https://docs.npmjs.com/generating-provenance-statements) from this repository's GitHub Actions.
+Instead of chunking and embedding document bodies, Tag Ontology indexes only the **map**—concept tags, aliases, descriptions, and their `broader` / `related` hierarchy—while leaving original Markdown notes untouched. Like the index at the back of a textbook, one human-readable JSON dictionary lets **humans** visually explore and organize knowledge and lets **AI agents** navigate documents deterministically. Read the full [Philosophy](docs/philosophy.md).
 
-## Installation
+## Role in the Ecosystem
+
+`tag-ontology` is the **single source of truth** for dictionary rules, vault scanning, graph view models, and shared browser graph renderers. Every editor and agent skill builds on exact published versions of these packages so the same query and hierarchy behave identically everywhere.
+
+| Repository | Role |
+| --- | --- |
+| **[`tag-ontology`](https://github.com/NamhyeonKo/tag-ontology)** *(this repo)* | **Shared core, CLI, and browser UI engine (`tag-ontology` + `@tag-ontology/ui`)** |
+| [`obsidian-tag-ontology`](https://github.com/NamhyeonKo/obsidian-tag-ontology) | Obsidian plugin (desktop & mobile) for vault tag management and interactive graphs |
+| [`vscode-tag-ontology`](https://github.com/NamhyeonKo/vscode-tag-ontology) | VS Code / Open VSX extension for project docs and connected Obsidian vaults |
+| [`tag-ontology-wiki`](https://github.com/NamhyeonKo/tag-ontology-wiki) | TOW agent skills for Claude Code, Codex, and Google Antigravity |
+
+## Packages
+
+| Package | Exports | npm |
+| --- | --- | --- |
+| [`tag-ontology`](packages/tag-ontology) | Core ontology model & validation (`.`), vault scanner (`./vault`), shared graph view models & i18n (`./view`), and CLI (`tag-ontology`) | [`tag-ontology`](https://www.npmjs.com/package/tag-ontology) |
+| [`@tag-ontology/ui`](packages/ui) | Shared browser graph views (`./graph2d`, `./mindmap`, `./explorer`, `./graph3d`), settings panel & depth legend (`./controls`), host adapter (`./adapter`), and stylesheet (`./styles.css`) | [`@tag-ontology/ui`](https://www.npmjs.com/package/@tag-ontology/ui) |
+
+Requires **Node.js 22.18 or later**. Both packages are ESM (CommonJS callers can use dynamic `import()`) and published with [npm provenance](https://docs.npmjs.com/generating-provenance-statements).
+
+## Quick Start
+
+### CLI
 
 ```sh
 npm install tag-ontology
 npx tag-ontology check --root /path/to/vault --json
+npx tag-ontology usage --root /path/to/vault --json
+npx tag-ontology show machine-learning --notes --root /path/to/vault --json
 ```
 
-Or from a repository checkout:
-
-```sh
-npm ci
-npm run build
-node dist/cli/main.js check --root /path/to/vault --json
-```
-
-## CLI
-
-| Command | Purpose |
-| --- | --- |
-| `check` | Validate the dictionary; add `--strict` to fail on warnings |
-| `scan [paths…]` | Read frontmatter, tags, body tags and headings |
-| `usage [paths…]` | Find unregistered, non-canonical, unused and redundant tags |
-| `show <tag>` | Show hierarchy, note counts and an editable draft; `--notes` lists paths |
-| `suggest <term>` | Suggest matching tags, shortening a term with no match; `--limit` caps results (default 10) |
-| `subset <tag…>` | Print selected tags and their broader ancestors as a dictionary |
-| `plan <changes.json>` | Preview changes in memory and return the dictionary hash |
-| `apply <changes.json> --base <hash>` | Write validated changes only while the hash still matches |
-
-The vault root defaults to the current directory; without `--dictionary`, the CLI uses the first dictionary it finds: `tow/tag-dictionary.json`, `.tow/tag-dictionary.json`, then `Tag-Dictionary.json`. `--exclude` globs are repeatable for `scan`, `usage` and `show`. Repeat `--tags-file <file>` on `scan`, `usage` or `show` to add overlay tags from JSON path-to-tags mappings. Folder conventions are supplied by the caller. `scan` does not need a dictionary.
-
-`--json` prints one document with `schemaVersion: 1`, `command`, `ok` and `issues`, followed by command-specific fields. Exit codes are 0 (success), 1 (problems found), 2 (wrong usage), 3 (dictionary changed) and 70 (internal error).
-
-Changes by version are in the [changelog](https://github.com/NamhyeonKo/tag-ontology/blob/main/CHANGELOG.md). The [full CLI contract](https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/cli.md) defines every option, field, issue code and note-parsing rule. Text output is for people and is not a versioned interface.
-
-## Editing safely
-
-Start an edit from `show --json`'s complete `draft`, including `children` and `related`. A changes file has a `changes` array of `add`, `edit` and `delete` objects; unknown keys are rejected.
-
-```json
-{
-  "schemaVersion": 1,
-  "changes": [
-    {
-      "kind": "add",
-      "draft": {
-        "name": "new-tag",
-        "description": "A new concept.",
-        "aliases": [],
-        "parents": [],
-        "children": [],
-        "related": []
-      }
-    }
-  ]
-}
-```
+Safe edits use two-step optimistic concurrency (`plan` returns the current hash; `apply` writes only if unchanged, never editing note files):
 
 ```sh
 npx tag-ontology plan changes.json --root /path/to/vault --json
-# Copy the complete base value from the plan output:
 npx tag-ontology apply changes.json --root /path/to/vault --base sha256:... --json
 ```
 
-`apply` writes only the dictionary, preserves unknown entry fields and uses the plugin's one-entry-per-line layout. It writes a temporary file and renames it over the original. The hash is checked again before writing, but a write between that check and the rename is not detected. Note files are never edited.
-
-## Library
-
-The main entry point has no filesystem or Obsidian imports:
+### Library
 
 ```js
 import { Ontology, validate } from 'tag-ontology';
@@ -99,31 +71,18 @@ console.log(issues); // []
 console.log(model.notesFor('ai', true)); // ['Notes/Training.md']
 ```
 
-Node-only file access is under `tag-ontology/vault`:
+Node-only vault scanning is under `tag-ontology/vault` (`readDictionary`, `scan`), and shared browser graph components are under `@tag-ontology/ui` (see [`packages/ui/README.md`](packages/ui/README.md)).
 
-```js
-import { readDictionary, scan } from 'tag-ontology/vault';
-import { usage, validate } from 'tag-ontology';
+## Documentation
 
-const { raw, issues: fileIssues } = readDictionary('/path/to/vault/tow/tag-dictionary.json');
-const issues = fileIssues.length ? fileIssues : validate(raw);
-if (issues.some(issue => issue.severity === 'error')) throw new Error('Invalid dictionary');
-const { notes } = scan('/path/to/vault', { exclude: ['**/archive'] });
-const result = usage(raw, notes.map(note => ({
-  path: note.path,
-  tags: [...note.tags, ...note.bodyTags],
-})));
-console.log(result.unregistered);
-```
-
-`validate()` returns errors for dictionaries the plugin cannot open, and warnings for consistency/style issues. `isKebabName(name)` checks one name against the `--names kebab` rule, as the plugin's edit form does. `planChanges(raw, changes, options)` applies the same `Change` objects as the CLI, without I/O, and returns the changed dictionary, entry diff and issues.
-
-## Limits
-
-- Names match dictionary tags ignoring case. Aliases are reported as non-canonical and do not count as using a tag.
-- Unused tags are judged over all scanned notes, even when usage findings are scoped to particular paths.
-- Note parsing follows Obsidian 1.14.5's worker. It agrees on the real vaults tested, but some unclosed or nested Markdown constructs still differ; see the contract.
-- Frontmatter that cannot fit JSON, such as circular YAML aliases, is returned by `scan` as `null` with a warning. Its tags are retained.
+| Document | Contents |
+| --- | --- |
+| [Philosophy](docs/philosophy.md) | Why Tag Ontology indexes the map, not the text, and the 5 core principles |
+| [CLI & Dictionary Contract](docs/cli.md) | Every CLI command (`check`, `scan`, `usage`, `show`, `suggest`, `subset`, `plan`, `apply`), JSON schema, exit codes, and note-parsing rules |
+| [Design Decisions](docs/decisions.md) | Architectural decisions and trade-offs |
+| [`@tag-ontology/ui` Guide](packages/ui/README.md) | Browser graph renderers, `GraphHostAdapter`, and CSP bundling notes |
+| [Changelog (Core)](CHANGELOG.md) · [Changelog (UI)](packages/ui/CHANGELOG.md) | Release history for both npm packages |
+| [Contributing](CONTRIBUTING.md) | Monorepo development, testing, and release workflow |
 
 ## License
 

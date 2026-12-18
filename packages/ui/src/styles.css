@@ -11,6 +11,7 @@
 .tag-ontology-2d-stage {
   position: absolute;
   inset: 0;
+  touch-action: none;
 }
 
 .tag-ontology-2d.is-pointing {
@@ -148,9 +149,38 @@
   transform: rotate(-90deg);
 }
 
+.tag-ontology-graph-controls .tree-item-self.mod-collapsible .tree-item-inner {
+  flex: 1;
+  min-width: 0;
+}
+
 .tag-ontology-graph-controls .graph-control-section-header {
   font-size: var(--font-ui-small, 12px);
   font-weight: var(--font-semibold, 600);
+  color: var(--text-normal);
+}
+
+.tag-ontology-graph-controls .tag-ontology-section-reset {
+  flex: none;
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  padding: 2px;
+  line-height: 1;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--icon-color, var(--text-muted));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.tag-ontology-graph-controls .tag-ontology-section-reset:hover,
+.tag-ontology-graph-controls .tag-ontology-section-reset:focus-visible {
+  background: var(--background-modifier-hover);
   color: var(--text-normal);
 }
 
@@ -321,16 +351,6 @@
   font-size: var(--font-ui-smaller, 11.5px);
 }
 
-.tag-ontology-graph-controls .tag-ontology-3d-reset .setting-item-info {
-  display: none;
-}
-
-.tag-ontology-graph-controls .tag-ontology-3d-reset .setting-item-control,
-.tag-ontology-graph-controls .tag-ontology-3d-reset button {
-  width: 100%;
-  justify-content: center;
-}
-
 /* Popover menu for depth legend palette picker */
 .tag-ontology-menu {
   position: fixed;
@@ -411,6 +431,7 @@
 .tag-ontology-3d-stage {
   position: absolute;
   inset: 0;
+  touch-action: none;
 }
 
 .tag-ontology-3d.is-pointing {
@@ -429,6 +450,7 @@
 .tag-ontology-mindmap-stage {
   position: absolute;
   inset: 0;
+  touch-action: none;
 }
 
 .tag-ontology-mindmap-layer {
@@ -555,6 +577,7 @@
 .tag-ontology-explorer-stage {
   position: absolute;
   inset: 0;
+  touch-action: none;
 }
 
 /* Shared start screen for Mind map and Explorer */

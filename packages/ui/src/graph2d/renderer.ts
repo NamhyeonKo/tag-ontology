@@ -193,6 +193,8 @@ export class ForceGraph2DCanvas implements Graph2DRenderer {
   private fitTimer: ReturnType<typeof setTimeout> | undefined;
   private wheelTimer: ReturnType<typeof setTimeout> | undefined;
   private longPressTimer: ReturnType<typeof setTimeout> | undefined;
+  private longPressOrigin: { x: number; y: number } | undefined;
+  private longPressFired = false;
   private resizeRaf: number | undefined;
   private cameraAnim: number | undefined;
   private userInteracting = false;
@@ -303,6 +305,10 @@ export class ForceGraph2DCanvas implements Graph2DRenderer {
       })
       .onNodeClick(node => {
         this.clearLongPress();
+        if (this.longPressFired) {
+          this.longPressFired = false;
+          return;
+        }
         if (performance.now() - this.lastDragEnd < 120) return;
         this.handleNodeClick(node);
       })
@@ -350,12 +356,20 @@ export class ForceGraph2DCanvas implements Graph2DRenderer {
     const onPointerDown = (event: PointerEvent) => {
       cancelPendingCamera();
       this.userInteracting = true;
+      this.longPressFired = false;
       if (this.adapter.isMobile && event.pointerType === 'touch') {
-        this.scheduleLongPress(event);
+        if (!event.isPrimary) {
+          this.clearLongPress();
+        } else {
+          this.scheduleLongPress(event);
+        }
       }
     };
-    const onPointerMove = () => {
-      this.clearLongPress();
+    const onPointerMove = (event: PointerEvent) => {
+      const origin = this.longPressOrigin;
+      if (origin && Math.hypot(event.clientX - origin.x, event.clientY - origin.y) > 10) {
+        this.clearLongPress();
+      }
     };
     const onPointerUp = () => {
       this.clearLongPress();
@@ -777,20 +791,24 @@ export class ForceGraph2DCanvas implements Graph2DRenderer {
       clearTimeout(this.longPressTimer);
       this.longPressTimer = undefined;
     }
+    this.longPressOrigin = undefined;
   }
 
   private scheduleLongPress(event: PointerEvent): void {
     this.clearLongPress();
     const { clientX, clientY } = event;
+    this.longPressOrigin = { x: clientX, y: clientY };
     this.longPressTimer = setTimeout(() => {
       this.longPressTimer = undefined;
+      this.longPressOrigin = undefined;
       const rect = this.stage.getBoundingClientRect();
       const world = this.graph.screen2GraphCoords(clientX - rect.left, clientY - rect.top);
+      const scale = Math.max(0.05, this.graph.zoom() || 1);
       let closest: GraphNode2D | undefined;
       let bestDist = Infinity;
       for (const node of this.nodes) {
         if (node.x === undefined || node.y === undefined) continue;
-        const hit = Math.max(node.radius + 14, 20);
+        const hit = Math.max(node.radius + 14 / scale, 22 / scale);
         const dist = Math.hypot(node.x - world.x, node.y - world.y);
         if (dist <= hit && dist < bestDist) {
           bestDist = dist;
@@ -798,6 +816,7 @@ export class ForceGraph2DCanvas implements Graph2DRenderer {
         }
       }
       if (closest) {
+        this.longPressFired = true;
         this.openNodeMenu(closest, clientX, clientY);
       }
     }, LONG_PRESS_MS);
