@@ -1,50 +1,19 @@
 {
-  "name": "tag-ontology",
-  "version": "0.5.0",
-  "description": "Validate, query and edit a tag ontology dictionary (tow/tag-dictionary.json or Tag-Dictionary.json) for Markdown vaults.",
-  "license": "MIT",
-  "author": "NamhyeonKo",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/NamhyeonKo/tag-ontology.git"
-  },
+  "name": "tag-ontology-workspace",
+  "private": true,
   "type": "module",
-  "sideEffects": false,
-  "bin": {
-    "tag-ontology": "dist/cli/main.js"
-  },
-  "exports": {
-    ".": {
-      "source": "./src/index.ts",
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
-    },
-    "./vault": {
-      "source": "./src/vault/index.ts",
-      "types": "./dist/vault/index.d.ts",
-      "default": "./dist/vault/index.js"
-    },
-    "./view": {
-      "source": "./src/view/index.ts",
-      "types": "./dist/view/index.d.ts",
-      "default": "./dist/view/index.js"
-    }
-  },
-  "files": [
-    "dist",
-    "src",
-    "CHANGELOG.md"
+  "workspaces": [
+    "packages/*"
   ],
   "engines": {
     "node": ">=22.18"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
-    "prepack": "npm run build",
-    "typecheck": "tsc --noEmit",
-    "test": "node --conditions=source --test tests/*.test.ts",
+    "build": "npm run build --workspace=tag-ontology && npm run build --workspace=@tag-ontology/ui",
+    "typecheck": "npm run typecheck --workspace=tag-ontology && npm run typecheck --workspace=@tag-ontology/ui",
+    "test": "npm run test --workspace=tag-ontology && npm run test --workspace=@tag-ontology/ui",
     "lint": "eslint .",
-    "check:package": "node scripts/check-package.mjs"
+    "check:package": "npm run check:package --workspace=tag-ontology && npm run check:package --workspace=@tag-ontology/ui"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
@@ -53,12 +22,5 @@
     "publint": "0.3.25",
     "typescript": "5.8.3",
     "typescript-eslint": "8.72.0"
-  },
-  "dependencies": {
-    "yaml": "2.9.1"
-  },
-  "bugs": {
-    "url": "https://github.com/NamhyeonKo/tag-ontology/issues"
-  },
-  "homepage": "https://github.com/NamhyeonKo/tag-ontology#readme"
+  }
 }
