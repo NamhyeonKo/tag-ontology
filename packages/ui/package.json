@@ -1,6 +1,6 @@
 {
   "name": "@tag-ontology/ui",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Shared browser graph, mind map, explorer, and visualization UI components for Tag Ontology editors and web apps.",
   "license": "MIT",
   "author": "NamhyeonKo",
