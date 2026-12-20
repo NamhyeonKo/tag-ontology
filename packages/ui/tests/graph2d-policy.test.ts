@@ -57,6 +57,12 @@ test('ForceGraph2DCanvas draws unfocused nodes behind highlighted edges and focu
   assert.ok(fadedNodesIdx > 0 && accentLinksIdx > fadedNodesIdx && litNodesIdx > accentLinksIdx);
 });
 
+test('ForceGraph3DCanvas locks hover highlight onto the dragged node until release', () => {
+  assert.match(graph3dSrc, /if \(this\.dragId !== undefined\) return;/);
+  assert.match(graph3dSrc, /const activeHover = this\.dragId \?\? this\.hoverId;/);
+  assert.match(graph3dSrc, /this\.dragId = item\.id;/);
+});
+
 test('MindMapCanvas guards large trees with viewport culling and avoids large GPU layer promotion', () => {
   assert.match(mindmapSrc, /CULL_THRESHOLD_NODES/);
   assert.match(mindmapSrc, /is-large/);
