@@ -242,6 +242,23 @@ const fr = {
     one: '{count} note utilise #{tag}. Elle la conservera et l’étiquette apparaîtra comme absente du dictionnaire.',
     other: '{count} notes utilisent #{tag}. Elles la conserveront et l’étiquette apparaîtra comme absente du dictionnaire.',
   },
+  'sidebar.renameUpdateNotes': {
+    one: 'Mettre aussi à jour #{tag} dans {count} note',
+    other: 'Mettre aussi à jour #{tag} dans {count} notes',
+  },
+  'sidebar.renameNotesUpdated': {
+    one: '{count} note mise à jour (#{from} → #{to}).',
+    other: '{count} notes mises à jour (#{from} → #{to}).',
+  },
+  'sidebar.addToDict': 'Ajouter au dictionnaire',
+  'sidebar.replaceInNotes': {
+    one: 'Remplacer par #{canonical} dans {count} note',
+    other: 'Remplacer par #{canonical} dans {count} notes',
+  },
+  'sidebar.replaceConfirm': {
+    one: 'Remplacer #{tag} par #{canonical} dans {count} note ? Cela modifiera le fichier de la note.',
+    other: 'Remplacer #{tag} par #{canonical} dans {count} notes ? Cela modifiera ces fichiers de notes.',
+  },
   'sidebar.unsavedChanges': {
     one: '{count} modification non enregistrée',
     other: '{count} modifications non enregistrées',

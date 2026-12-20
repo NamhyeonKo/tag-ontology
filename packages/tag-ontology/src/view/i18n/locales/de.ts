@@ -242,6 +242,23 @@ const de = {
     one: '{count} Notiz nutzt #{tag}. Sie behält ihn und er erscheint als nicht im Wörterbuch.',
     other: '{count} Notizen nutzen #{tag}. Sie behalten ihn und er erscheint als nicht im Wörterbuch.',
   },
+  'sidebar.renameUpdateNotes': {
+    one: '#{tag} auch in {count} Notiz aktualisieren',
+    other: '#{tag} auch in {count} Notizen aktualisieren',
+  },
+  'sidebar.renameNotesUpdated': {
+    one: '{count} Notiz aktualisiert (#{from} → #{to}).',
+    other: '{count} Notizen aktualisiert (#{from} → #{to}).',
+  },
+  'sidebar.addToDict': 'Zum Wörterbuch hinzufügen',
+  'sidebar.replaceInNotes': {
+    one: 'In {count} Notiz durch #{canonical} ersetzen',
+    other: 'In {count} Notizen durch #{canonical} ersetzen',
+  },
+  'sidebar.replaceConfirm': {
+    one: '#{tag} in {count} Notiz durch #{canonical} ersetzen? Dabei wird die Notizdatei bearbeitet.',
+    other: '#{tag} in {count} Notizen durch #{canonical} ersetzen? Dabei werden diese Notizdateien bearbeitet.',
+  },
   'sidebar.unsavedChanges': {
     one: '{count} ungespeicherte Änderung',
     other: '{count} ungespeicherte Änderungen',

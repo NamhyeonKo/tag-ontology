@@ -8,7 +8,7 @@
 [![npm ui](https://img.shields.io/npm/v/@tag-ontology/ui?logo=npm&label=%40tag-ontology%2Fui)](https://www.npmjs.com/package/@tag-ontology/ui)
 [![CI](https://github.com/NamhyeonKo/tag-ontology/actions/workflows/ci.yml/badge.svg)](https://github.com/NamhyeonKo/tag-ontology/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/node/v/tag-ontology?logo=nodedotjs)](https://www.npmjs.com/package/tag-ontology)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 **Index the map, not the text — shared core library, CLI, and browser graph UI for the Tag Ontology ecosystem.**
 
@@ -86,4 +86,4 @@ Node-only vault scanning is under `tag-ontology/vault` (`readDictionary`, `scan`
 
 ## License
 
-[MIT](LICENSE).
+[Apache-2.0](LICENSE).

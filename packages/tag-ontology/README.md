@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/tag-ontology?logo=npm)](https://www.npmjs.com/package/tag-ontology)
 [![Node](https://img.shields.io/node/v/tag-ontology?logo=nodedotjs)](https://www.npmjs.com/package/tag-ontology)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/NamhyeonKo/tag-ontology/blob/main/LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/NamhyeonKo/tag-ontology/blob/main/LICENSE)
 
 **Index the map, not the text — core library, vault scanner, shared view models, and CLI for the Tag Ontology ecosystem.**
 
@@ -52,4 +52,4 @@ console.log(model.notesFor('ai', true)); // ['Notes/Training.md']
 
 ## License
 
-[MIT](https://github.com/NamhyeonKo/tag-ontology/blob/main/LICENSE)
+[Apache-2.0](https://github.com/NamhyeonKo/tag-ontology/blob/main/LICENSE)

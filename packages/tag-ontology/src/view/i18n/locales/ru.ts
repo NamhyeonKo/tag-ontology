@@ -258,6 +258,31 @@ const ru = {
     many: '{count} заметок используют #{tag}. Они сохранят его, и тег будет показан как отсутствующий в словаре.',
     other: '{count} заметок используют #{tag}. Они сохранят его, и тег будет показан как отсутствующий в словаре.',
   },
+  'sidebar.renameUpdateNotes': {
+    one: 'Также обновить #{tag} в {count} заметке',
+    few: 'Также обновить #{tag} в {count} заметках',
+    many: 'Также обновить #{tag} в {count} заметках',
+    other: 'Также обновить #{tag} в {count} заметках',
+  },
+  'sidebar.renameNotesUpdated': {
+    one: 'Обновлена {count} заметка (#{from} → #{to}).',
+    few: 'Обновлены {count} заметки (#{from} → #{to}).',
+    many: 'Обновлено {count} заметок (#{from} → #{to}).',
+    other: 'Обновлено {count} заметок (#{from} → #{to}).',
+  },
+  'sidebar.addToDict': 'Добавить в словарь',
+  'sidebar.replaceInNotes': {
+    one: 'Заменить на #{canonical} в {count} заметке',
+    few: 'Заменить на #{canonical} в {count} заметках',
+    many: 'Заменить на #{canonical} в {count} заметках',
+    other: 'Заменить на #{canonical} в {count} заметках',
+  },
+  'sidebar.replaceConfirm': {
+    one: 'Заменить #{tag} на #{canonical} в {count} заметке? Файл заметки будет изменён.',
+    few: 'Заменить #{tag} на #{canonical} в {count} заметках? Файлы заметок будут изменены.',
+    many: 'Заменить #{tag} на #{canonical} в {count} заметках? Файлы заметок будут изменены.',
+    other: 'Заменить #{tag} на #{canonical} в {count} заметках? Файлы заметок будут изменены.',
+  },
   'sidebar.unsavedChanges': {
     one: '{count} несохранённое изменение',
     few: '{count} несохранённых изменения',
