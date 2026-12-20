@@ -11,12 +11,12 @@ npm workspaces: the Obsidian plugin stays at the repository root and the library
 - **Why:** Obsidian reads `manifest.json`, the README and the release assets from the root of the plugin repository, so the plugin can't move. A workspace package lets the plugin import the library by name (`from 'tag-ontology'`), the way any other user will.
 - **Rejected:** a separate repository now. The plugin and the library change together while the rules are being unified; the package boundary already makes a later move a copy.
 
-## 2. Unified MIT License for both package and plugin
+## 2. Unified Apache-2.0 License across the ecosystem
 
-*(Supersedes former split: MIT for package, AGPL for plugin)*
+*(Supersedes former MIT license and earlier MIT/AGPL split)*
 
-- **Decision**: Both the Obsidian plugin and the standalone `tag-ontology` package are licensed under the MIT License.
-- **Why**: Simplifying to a permissive MIT license across the whole repository fosters open source adoption, ease of contribution, and consistency with common Obsidian community plugins and modern developer tools.
+- **Decision**: All Tag Ontology repositories (`tag-ontology`, `@tag-ontology/ui`, `obsidian-tag-ontology`, `vscode-tag-ontology`, and `tag-ontology-wiki`) are licensed under the Apache License 2.0 with a `NOTICE` file.
+- **Why**: Keeps permissive open-source adoption and full compatibility with npm, Obsidian Community Plugins, VS Code Marketplace, and Open VSX while adding explicit attribution (`NOTICE`), modification-notice requirements, trademark protection, and an express patent grant/retaliation clause.
 
 ## 3. A `source` export condition during development
 

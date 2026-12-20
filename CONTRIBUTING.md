@@ -48,7 +48,7 @@ npm run check:package   # inspect and install the actual npm tarballs
 3. Write commit messages and pull request titles in [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
 4. A change to a command, a JSON field or an exit code updates [`docs/cli.md`](docs/cli.md), the versioned CLI contract, in the same pull request. Add a line under `## Unreleased` in [`CHANGELOG.md`](CHANGELOG.md).
 
-Contributions are licensed under the [MIT License](LICENSE).
+Contributions are licensed under the [Apache License 2.0](LICENSE).
 
 ## Releasing to npm
 

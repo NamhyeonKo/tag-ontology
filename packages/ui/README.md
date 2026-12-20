@@ -1,7 +1,7 @@
 # `@tag-ontology/ui`
 
 [![npm](https://img.shields.io/npm/v/@tag-ontology/ui?logo=npm)](https://www.npmjs.com/package/@tag-ontology/ui)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/NamhyeonKo/tag-ontology/blob/main/LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/NamhyeonKo/tag-ontology/blob/main/LICENSE)
 
 Shared browser graph views for the Tag Ontology ecosystem — powering both [Tag Ontology for Obsidian](https://github.com/NamhyeonKo/obsidian-tag-ontology) (desktop & mobile) and [Tag Ontology for VS Code](https://github.com/NamhyeonKo/vscode-tag-ontology). It renders the view models from [`tag-ontology/view`](https://www.npmjs.com/package/tag-ontology) and requires a DOM; for the core library and CLI alone, install `tag-ontology`.
 
@@ -50,4 +50,4 @@ This package's own code never injects `<style>` elements or uses `new Function`;
 
 ## License
 
-[MIT](https://github.com/NamhyeonKo/tag-ontology/blob/main/LICENSE)
+[Apache-2.0](https://github.com/NamhyeonKo/tag-ontology/blob/main/LICENSE)
