@@ -214,13 +214,17 @@ export function sanitizeViewSettings(raw: unknown, configDir: string): ViewSetti
   };
 }
 
-// A theme color variable as hex: Obsidian's --color-accent holds hsl(), and themes may set hex or rgb() instead.
+// A theme color variable as hex: Obsidian's --color-accent holds hsl(), themes may set 3/4/6/8-digit hex, rgb(), or color(srgb ...).
 export function cssColorToHex(css: string): string | undefined {
   const text = css.trim(), byte = (n: number) => Math.round(Math.min(255, Math.max(0, n))).toString(16).padStart(2, '0');
-  const hex = /^#([0-9a-f]{6})$/i.exec(text);
-  if (hex) return '#' + hex[1]!.toLowerCase();
+  const hex6 = /^#([0-9a-f]{6})(?:[0-9a-f]{2})?$/i.exec(text);
+  if (hex6) return '#' + hex6[1]!.toLowerCase();
+  const hex3 = /^#([0-9a-f])([0-9a-f])([0-9a-f])(?:[0-9a-f])?$/i.exec(text);
+  if (hex3) return '#' + `${hex3[1]}${hex3[1]}${hex3[2]}${hex3[2]}${hex3[3]}${hex3[3]}`.toLowerCase();
   const rgb = /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/.exec(text);
   if (rgb) return '#' + rgb.slice(1, 4).map(n => byte(Number(n))).join('');
+  const srgb = /^color\(\s*srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/i.exec(text);
+  if (srgb) return '#' + srgb.slice(1, 4).map(n => byte(Number(n) * 255)).join('');
   const hsl = /^hsla?\(\s*([\d.]+)(?:deg)?[,\s]+([\d.]+)%[,\s]+([\d.]+)%/.exec(text);
   if (!hsl) return undefined;
   // CSS Color 4's hsl-to-rgb: f(0), f(8) and f(4) are red, green and blue.

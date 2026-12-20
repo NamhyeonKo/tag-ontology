@@ -118,38 +118,100 @@ export const DEFAULT_GRAPH_THEME: GraphThemeColors = {
   accent: '#8b6cef',
 };
 
-/** Read standard `--to-graph-*` / Obsidian `--graph-*` CSS variables from a document body. */
-export function readDefaultGraphTheme(doc: Document): ResolvedTheme {
+export const LIGHT_GRAPH_THEME: GraphThemeColors = {
+  background: '#ffffff',
+  note: '#666666',
+  tag: '#388e3c',
+  attachment: '#666666',
+  unresolved: '#999999',
+  line: '#d4d4d4',
+  text: '#222222',
+  accent: '#7c3aed',
+};
+
+/** True when the host document explicitly signals a light theme (Obsidian or VS Code). */
+export function isLightDocument(doc: Document): boolean {
+  const classList = (doc.body as { classList?: { contains?: (cls: string) => boolean } } | null | undefined)?.classList;
+  const contains = classList?.contains;
+  return typeof contains === 'function' && (contains.call(classList, 'theme-light') || contains.call(classList, 'vscode-light'));
+}
+
+/**
+ * Create a CSS-variable color reader that resolves any CSS color expression
+ * (`#fff`, `white`, `hsl(... calc(...))`, `oklch(...)`, `color-mix(...)`, `light-dark(...)`)
+ * by falling back to a single temporary probe element when `cssColorToHex` cannot parse the raw token.
+ */
+export function readCssColors(
+  doc: Document,
+  container?: HTMLElement | null,
+): { read: (names: readonly string[], fallback: string) => string; font: string; dispose: () => void } {
   const win = doc.defaultView;
-  const body = doc.body as HTMLElement | null | undefined;
-  if (!win || typeof win.getComputedStyle !== 'function' || !body) {
-    return { colors: { ...DEFAULT_GRAPH_THEME }, font: 'sans-serif' };
+  const isConnected = container ? (container as { isConnected?: boolean }).isConnected !== false : false;
+  const target = (isConnected ? container : (doc.body as HTMLElement | null | undefined)) ?? undefined;
+  if (!win || typeof win.getComputedStyle !== 'function' || !target) {
+    return { read: (_names, fallback) => fallback, font: 'sans-serif', dispose: () => {} };
   }
-  const style = win.getComputedStyle(body);
-  const hex = (names: readonly string[], fallback: string): string => {
+  const style = win.getComputedStyle(target);
+  let probe: HTMLElement | undefined;
+
+  const resolveViaProbe = (name: string): string | undefined => {
+    const create = (doc as unknown as { createElement?: (tag: string) => HTMLElement }).createElement;
+    if (typeof create !== 'function' || typeof target.appendChild !== 'function') return undefined;
+    if (!probe) {
+      probe = create.call(doc, 'span');
+      probe.style.display = 'none';
+      target.appendChild(probe);
+    }
+    probe.style.color = '';
+    probe.style.color = `var(${name})`;
+    const computed = win.getComputedStyle(probe).color;
+    return computed ? cssColorToHex(computed) : undefined;
+  };
+
+  const read = (names: readonly string[], fallback: string): string => {
     for (const name of names) {
-      const raw = style.getPropertyValue(name);
-      const parsed = raw ? cssColorToHex(raw) : undefined;
+      const raw = style.getPropertyValue(name).trim();
+      if (!raw) continue;
+      const parsed = cssColorToHex(raw) ?? resolveViaProbe(name);
       if (parsed) return parsed;
     }
     return fallback;
   };
-  return {
-    colors: {
-      background: hex(['--to-graph-bg', '--graph-bg', '--background-primary'], DEFAULT_GRAPH_THEME.background),
-      note: hex(['--to-graph-node', '--graph-node', '--text-muted'], DEFAULT_GRAPH_THEME.note),
-      tag: hex(['--to-graph-node-tag', '--graph-node-tag'], DEFAULT_GRAPH_THEME.tag),
-      attachment: hex(['--to-graph-node-attachment', '--graph-node-attachment', '--graph-node'], DEFAULT_GRAPH_THEME.attachment!),
-      unresolved: hex(['--to-graph-node-unresolved', '--graph-node-unresolved', '--text-faint'], DEFAULT_GRAPH_THEME.unresolved!),
-      line: hex(['--to-graph-line', '--graph-line', '--background-modifier-border'], DEFAULT_GRAPH_THEME.line),
-      text: hex(['--to-graph-text', '--graph-text', '--text-normal'], DEFAULT_GRAPH_THEME.text),
-      accent: hex(['--to-color-accent', '--color-accent', '--interactive-accent'], DEFAULT_GRAPH_THEME.accent),
-    },
-    font: style.fontFamily || (() => {
-      const raw = style.getPropertyValue('--font-interface').trim();
-      return raw && !raw.includes('var(') ? raw : 'sans-serif';
-    })(),
+
+  const font = style.fontFamily || (() => {
+    const raw = style.getPropertyValue('--font-interface').trim();
+    return raw && !raw.includes('var(') ? raw : 'sans-serif';
+  })();
+
+  const dispose = (): void => {
+    if (probe && probe.parentNode) probe.parentNode.removeChild(probe);
+    probe = undefined;
   };
+
+  return { read, font, dispose };
+}
+
+/** Read standard `--to-graph-*` / Obsidian `--graph-*` CSS variables from a document body or container. */
+export function readDefaultGraphTheme(doc: Document, container?: HTMLElement | null): ResolvedTheme {
+  const fallback = isLightDocument(doc) ? LIGHT_GRAPH_THEME : DEFAULT_GRAPH_THEME;
+  const reader = readCssColors(doc, container);
+  try {
+    return {
+      colors: {
+        background: reader.read(['--to-graph-bg', '--graph-bg', '--background-primary'], fallback.background),
+        note: reader.read(['--to-graph-node', '--graph-node', '--text-muted'], fallback.note),
+        tag: reader.read(['--to-graph-node-tag', '--graph-node-tag'], fallback.tag),
+        attachment: reader.read(['--to-graph-node-attachment', '--graph-node-attachment', '--graph-node'], fallback.attachment!),
+        unresolved: reader.read(['--to-graph-node-unresolved', '--graph-node-unresolved', '--text-faint'], fallback.unresolved!),
+        line: reader.read(['--to-graph-line', '--graph-line', '--background-modifier-border'], fallback.line),
+        text: reader.read(['--to-graph-text', '--graph-text', '--text-normal'], fallback.text),
+        accent: reader.read(['--to-color-accent', '--color-accent', '--interactive-accent'], fallback.accent),
+      },
+      font: reader.font,
+    };
+  } finally {
+    reader.dispose();
+  }
 }
 
 /**
