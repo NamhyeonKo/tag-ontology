@@ -234,6 +234,19 @@ const zhTW = {
   'sidebar.renameKeepWarning': {
     other: '有 {count} 篇筆記使用 #{tag}。這些筆記會保留原標籤，並顯示為未收錄於字典。',
   },
+  'sidebar.renameUpdateNotes': {
+    other: '同時更新 {count} 篇筆記中的 #{tag}',
+  },
+  'sidebar.renameNotesUpdated': {
+    other: '已更新 {count} 篇筆記的標籤（#{from} → #{to}）。',
+  },
+  'sidebar.addToDict': '新增至詞典',
+  'sidebar.replaceInNotes': {
+    other: '在 {count} 篇筆記中替換為 #{canonical}',
+  },
+  'sidebar.replaceConfirm': {
+    other: '要在 {count} 篇筆記中將 #{tag} 替換為 #{canonical} 嗎？這會修改這些筆記檔案。',
+  },
   'sidebar.unsavedChanges': {
     other: '{count} 項變更尚未儲存',
   },
