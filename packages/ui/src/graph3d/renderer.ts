@@ -189,6 +189,8 @@ export class ForceGraph3DCanvas {
   private lastPerspectiveLabels: boolean | undefined;
 
   private hoverId: string | undefined;
+  private dragId: string | undefined;
+  private pendingHoverId: string | undefined;
   private highlight: Highlight3D = { hovered: false };
   private centeredTag: string | undefined;
   private moved = false;
@@ -644,6 +646,8 @@ export class ForceGraph3DCanvas {
       .linkVisibility(false)
       .onNodeHover(item => {
         const nextId = item?.id;
+        this.pendingHoverId = nextId;
+        if (this.dragId !== undefined) return;
         if (this.hoverId === nextId) return;
         this.hoverId = nextId;
         this.el.classList.toggle('is-pointing', nextId !== undefined);
@@ -834,8 +838,9 @@ export class ForceGraph3DCanvas {
     if (!model || !settings || !this.data || !this.resolved) {
       this.highlight = { hovered: false };
     } else {
+      const activeHover = this.dragId ?? this.hoverId;
       this.highlight = computeHighlight3D({
-        ...(this.hoverId !== undefined && { hoverId: this.hoverId }),
+        ...(activeHover !== undefined && { hoverId: activeHover }),
         selectedTag: this.selectedTag,
         links: this.links,
         ...(this.base !== undefined && { base: this.base }),
@@ -1164,6 +1169,15 @@ export class ForceGraph3DCanvas {
   }
 
   private grab(item: ThreeNode, translate: Point3D): void {
+    if (this.dragId !== item.id) {
+      this.dragId = item.id;
+      this.pendingHoverId = item.id;
+      if (this.hoverId !== item.id) {
+        this.hoverId = item.id;
+        this.el.classList.add('is-pointing');
+        this.paint();
+      }
+    }
     if (this.state?.forces.dragTension ?? true) {
       if (!this.dragging) {
         this.dragging = true;
@@ -1184,6 +1198,15 @@ export class ForceGraph3DCanvas {
   }
 
   private release(item: ThreeNode): void {
+    if (this.dragId !== undefined) {
+      this.dragId = undefined;
+      const nextId = this.pendingHoverId;
+      if (this.hoverId !== nextId) {
+        this.hoverId = nextId;
+        this.el.classList.toggle('is-pointing', nextId !== undefined);
+        this.paint();
+      }
+    }
     if (this.state?.forces.dragTension ?? true) {
       this.dragging = false;
       return;
