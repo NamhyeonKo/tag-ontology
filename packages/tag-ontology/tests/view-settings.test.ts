@@ -76,6 +76,10 @@ test('reads the CSS colors a theme gives back as hex', () => {
   assert.equal(cssColorToHex('rgb(138, 92, 245)'), '#8a5cf5');
   assert.equal(cssColorToHex('rgba(1, 2, 3, 0.5)'), '#010203');
   assert.equal(cssColorToHex('#ABCDEF'), '#abcdef');
+  assert.equal(cssColorToHex('#fff'), '#ffffff');
+  assert.equal(cssColorToHex('#abc8'), '#aabbcc');
+  assert.equal(cssColorToHex('#11223380'), '#112233');
+  assert.equal(cssColorToHex('color(srgb 1 0.5 0)'), '#ff8000');
   // Obsidian's --color-accent holds an hsl() expression: its default accent, as the browser shows it.
   assert.equal(cssColorToHex('hsl(258, 88%, 66%)'), '#8a5cf5');
   assert.equal(cssColorToHex(' hsl(0, 100%, 50%) '), '#ff0000');
