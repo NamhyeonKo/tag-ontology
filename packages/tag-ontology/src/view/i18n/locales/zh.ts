@@ -234,6 +234,19 @@ const zh = {
   'sidebar.renameKeepWarning': {
     other: '有 {count} 篇笔记仍使用 #{tag}。这些笔记会保留原标签，并显示为未收录于字典。',
   },
+  'sidebar.renameUpdateNotes': {
+    other: '同时更新 {count} 篇笔记中的 #{tag}',
+  },
+  'sidebar.renameNotesUpdated': {
+    other: '已更新 {count} 篇笔记的标签（#{from} → #{to}）。',
+  },
+  'sidebar.addToDict': '添加到词典',
+  'sidebar.replaceInNotes': {
+    other: '在 {count} 篇笔记中替换为 #{canonical}',
+  },
+  'sidebar.replaceConfirm': {
+    other: '要在 {count} 篇笔记中将 #{tag} 替换为 #{canonical} 吗？这会修改这些笔记文件。',
+  },
   'sidebar.unsavedChanges': {
     other: '{count} 处更改尚未保存',
   },

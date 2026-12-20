@@ -234,6 +234,19 @@ const ja = {
   'sidebar.renameKeepWarning': {
     other: '{count} 件のノートが #{tag} を使用しています。ノートのタグはそのまま残り、辞書未登録として表示されます。',
   },
+  'sidebar.renameUpdateNotes': {
+    other: '{count}件のノート内の #{tag} も一緒に更新',
+  },
+  'sidebar.renameNotesUpdated': {
+    other: '{count}件のノートのタグを更新しました（#{from} → #{to}）。',
+  },
+  'sidebar.addToDict': '辞書に追加',
+  'sidebar.replaceInNotes': {
+    other: '{count}件のノートで #{canonical} に統一',
+  },
+  'sidebar.replaceConfirm': {
+    other: '{count}件のノートで #{tag} を #{canonical} に置換しますか？ノートファイルが編集されます。',
+  },
   'sidebar.unsavedChanges': {
     other: '未保存の変更が {count} 件あります',
   },

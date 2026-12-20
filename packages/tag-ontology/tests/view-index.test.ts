@@ -9,7 +9,8 @@ test('tag-ontology/view exports the shared view functions by their plugin names'
     'cssColorToHex', 'isValidDictionaryPath', 'isHiddenPath', 'choosePalette', 'savePalette',
     'buildLayer', 'resolveTags', 'focusIds', 'linkTone', 'edgeKey', 'parseFilterQuery', 'applySearchFilter',
     'removeOrphans', 'vaultData', 'canvasEdges', 'searchAround', 'pruneCanvas', 'relativeTime',
-    'computeTagWeights', 'isDefaultTagSizing', 'focusModeFromLegacy', 'focusFlagsFromMode', 'focusIdsForMode', 'focusLinkTone'])
+    'computeTagWeights', 'isDefaultTagSizing', 'focusModeFromLegacy', 'focusFlagsFromMode', 'focusIdsForMode', 'focusLinkTone',
+    'findBodyTagSpans', 'rewriteNoteTag'])
     assert.equal(typeof (view as Record<string, unknown>)[name], 'function', name);
   assert.ok(Array.isArray(view.PALETTE));
   assert.ok(Array.isArray(view.TAG_SIZE_MODES));

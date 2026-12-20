@@ -242,6 +242,23 @@ const en = {
     one: '{count} note uses #{tag}. It keeps it and it will show as not in the dictionary.',
     other: '{count} notes use #{tag}. They keep it and it will show as not in the dictionary.',
   },
+  'sidebar.renameUpdateNotes': {
+    one: 'Also update #{tag} in {count} note',
+    other: 'Also update #{tag} in {count} notes',
+  },
+  'sidebar.renameNotesUpdated': {
+    one: 'Updated {count} note (#{from} → #{to}).',
+    other: 'Updated {count} notes (#{from} → #{to}).',
+  },
+  'sidebar.addToDict': 'Add to dictionary',
+  'sidebar.replaceInNotes': {
+    one: 'Replace with #{canonical} in {count} note',
+    other: 'Replace with #{canonical} in {count} notes',
+  },
+  'sidebar.replaceConfirm': {
+    one: 'Replace #{tag} with #{canonical} in {count} note? This edits the note file.',
+    other: 'Replace #{tag} with #{canonical} in {count} notes? This edits those note files.',
+  },
   'sidebar.unsavedChanges': {
     one: '{count} change not saved',
     other: '{count} changes not saved',

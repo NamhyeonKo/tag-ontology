@@ -242,6 +242,23 @@ const ptBR = {
     one: '{count} nota usa #{tag}. Ela manterá a tag, e a tag aparecerá como fora do dicionário.',
     other: '{count} notas usam #{tag}. Elas manterão a tag, e a tag aparecerá como fora do dicionário.',
   },
+  'sidebar.renameUpdateNotes': {
+    one: 'Também atualizar #{tag} em {count} nota',
+    other: 'Também atualizar #{tag} em {count} notas',
+  },
+  'sidebar.renameNotesUpdated': {
+    one: '{count} nota atualizada (#{from} → #{to}).',
+    other: '{count} notas atualizadas (#{from} → #{to}).',
+  },
+  'sidebar.addToDict': 'Adicionar ao dicionário',
+  'sidebar.replaceInNotes': {
+    one: 'Substituir por #{canonical} em {count} nota',
+    other: 'Substituir por #{canonical} em {count} notas',
+  },
+  'sidebar.replaceConfirm': {
+    one: 'Substituir #{tag} por #{canonical} em {count} nota? Isso editará o arquivo da nota.',
+    other: 'Substituir #{tag} por #{canonical} em {count} notas? Isso editará esses arquivos de notas.',
+  },
   'sidebar.unsavedChanges': {
     one: '{count} alteração não salva',
     other: '{count} alterações não salvas',

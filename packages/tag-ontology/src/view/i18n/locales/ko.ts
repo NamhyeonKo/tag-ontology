@@ -234,6 +234,19 @@ const ko = {
   'sidebar.renameKeepWarning': {
     other: '노트 {count}개가 #{tag}를 사용 중입니다. 노트의 태그는 그대로 남으며 사전에 없는 태그로 표시됩니다.',
   },
+  'sidebar.renameUpdateNotes': {
+    other: '연결된 노트 {count}개의 #{tag}도 함께 변경',
+  },
+  'sidebar.renameNotesUpdated': {
+    other: '노트 {count}개의 태그를 변경했습니다 (#{from} → #{to}).',
+  },
+  'sidebar.addToDict': '사전에 추가',
+  'sidebar.replaceInNotes': {
+    other: '노트 {count}개에서 #{canonical}로 통일',
+  },
+  'sidebar.replaceConfirm': {
+    other: '노트 {count}개에서 #{tag}를 #{canonical}로 변경할까요? 노트 파일이 수정됩니다.',
+  },
   'sidebar.unsavedChanges': {
     other: '저장되지 않은 변경 사항 {count}건',
   },
