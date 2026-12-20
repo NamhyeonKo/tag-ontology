@@ -43,25 +43,27 @@ function rewriteFrontmatter(yamlSource: string, fromLower: string, toTag: string
     }
   } else if (isSeq(pair.value)) {
     const seq = pair.value;
+    const caseOnly = fromLower === toLower;
     const hasTargetAlready = seq.items.some(item => {
       if (!isScalar(item) || typeof item.value !== 'string') return false;
       const cleaned = item.value.trim().replace(/^#/, '');
-      return cleaned.toLowerCase() === toLower;
+      return caseOnly ? cleaned === toTag : cleaned.toLowerCase() === toLower;
     });
     let replacedOnce = hasTargetAlready;
-    for (let i = seq.items.length - 1; i >= 0; i--) {
+    for (let i = 0; i < seq.items.length; ) {
       const item = seq.items[i];
-      if (!isScalar(item) || typeof item.value !== 'string') continue;
+      if (!isScalar(item) || typeof item.value !== 'string') { i++; continue; }
       const raw = item.value.trim();
-      if (!raw || raw.includes(' ')) continue;
+      if (!raw || raw.includes(' ')) { i++; continue; }
       const hadHash = raw.startsWith('#');
       const cleaned = hadHash ? raw.slice(1) : raw;
-      if (cleaned.toLowerCase() !== fromLower || cleaned === toTag) continue;
+      if (cleaned.toLowerCase() !== fromLower || cleaned === toTag) { i++; continue; }
       if (replacedOnce) {
         seq.items.splice(i, 1);
       } else {
         item.value = (hadHash ? '#' : '') + toTag;
         replacedOnce = true;
+        i++;
       }
       changes++;
     }
@@ -103,13 +105,19 @@ export function rewriteNoteTag(text: string, from: string, to: string): NoteTagR
   let end = note.startsWith('---\n') ? note.indexOf('---', 3) : -1;
   while (end !== -1 && note[end - 1] !== '\n') end = note.indexOf('---', end + 3);
   if (end !== -1) {
-    const yamlSource = note.slice(4, end - 1);
     const closeLineEnd = note.indexOf('\n', end + 3);
-    const closeDelimiter = closeLineEnd === -1 ? note.slice(end) : note.slice(end, closeLineEnd + 1);
-    body = closeLineEnd === -1 ? '' : note.slice(closeLineEnd + 1);
-    const fm = rewriteFrontmatter(yamlSource, fromLower, toTag);
-    frontmatterChanges = fm.changes;
-    fmPrefix = `---\n${fm.yaml}\n${closeDelimiter}`;
+    const fmEnd = closeLineEnd === -1 ? note.length : closeLineEnd + 1;
+    const rawFm = note.slice(0, fmEnd);
+    body = note.slice(fmEnd);
+    if (end > 4) {
+      const yamlSource = note.slice(4, end - 1);
+      const closeDelimiter = note.slice(end, fmEnd);
+      const fm = rewriteFrontmatter(yamlSource, fromLower, toTag);
+      frontmatterChanges = fm.changes;
+      fmPrefix = fm.changes > 0 ? `---\n${fm.yaml}\n${closeDelimiter}` : rawFm;
+    } else {
+      fmPrefix = rawFm;
+    }
   }
 
   const bodyResult = rewriteBody(body, fromLower, toTag);

@@ -106,3 +106,19 @@ test('rewriteNoteTag preserves BOM, CRLF line endings, and returns untouched tex
   assert.equal(noop.changed, false);
   assert.equal(noop.text, untouched);
 });
+
+test('rewriteNoteTag handles case-only renames in YAML arrays and preserves empty frontmatter', () => {
+  const caseOnly = '---\ntags: [OLD-TAG, beta]\n---\nBody #OLD-TAG\n';
+  const res = rewriteNoteTag(caseOnly, 'OLD-TAG', 'old-tag');
+  assert.equal(res.changed, true);
+  assert.equal(res.frontmatterChanges, 1);
+  assert.equal(res.bodyChanges, 1);
+  assert.equal(res.text, '---\ntags: [old-tag, beta]\n---\nBody #old-tag\n');
+
+  const emptyFm = '---\n---\nBody #old-tag\n';
+  const emptyRes = rewriteNoteTag(emptyFm, 'old-tag', 'new-tag');
+  assert.equal(emptyRes.changed, true);
+  assert.equal(emptyRes.frontmatterChanges, 0);
+  assert.equal(emptyRes.bodyChanges, 1);
+  assert.equal(emptyRes.text, '---\n---\nBody #new-tag\n');
+});
