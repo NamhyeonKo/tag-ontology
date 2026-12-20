@@ -1344,13 +1344,15 @@ export class ForceGraph3DCanvas {
     for (const item of this.nodesById.values()) {
       if (item.x === undefined) continue;
       radius = Math.max(radius, Math.hypot(item.x - target.x, (item.y ?? 0) - target.y, (item.z ?? 0) - target.z));
+      const isCenter = this.highlight.center === item.id;
       const lit = !this.highlight.lit || this.highlight.lit.has(item.id);
       const distance = Math.hypot(camera.x - item.x, camera.y - (item.y ?? 0), camera.z - (item.z ?? 0));
       const opacity = computeLabelOpacity3D({
         distance,
         fadeThreshold: fade,
         lit,
-        hasHighlight: !!this.highlight.lit,
+        hasHighlight: isCenter,
+        isCenter,
       });
       if (opacity <= 0) {
         const existing = this.visuals.get(item.id)?.label;

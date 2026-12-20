@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { labelOpacity2D } from 'tag-ontology/view';
+import { computeLabelOpacity3D, labelOpacity2D } from 'tag-ontology/view';
 
 const graph2dSrc = readFileSync(new URL('../src/graph2d/renderer.ts', import.meta.url), 'utf8');
 const graph3dSrc = readFileSync(new URL('../src/graph3d/renderer.ts', import.meta.url), 'utf8');
@@ -28,6 +28,26 @@ test('ForceGraph2DCanvas guards mobile long-press with movement tolerance, multi
 
 test('ForceGraph3DCanvas caps WebGL pixel ratio for mobile GPU safety', () => {
   assert.match(graph3dSrc, /setPixelRatio\?\.\(Math\.min\(this\.doc\.defaultView\?\.devicePixelRatio \?\? 1, 2\)\)/);
+});
+
+test('computeLabelOpacity3D keeps only the focused/hovered center label visible when zoomed far out', () => {
+  assert.equal(
+    computeLabelOpacity3D({ distance: 900, fadeThreshold: 0, lit: true, hasHighlight: true, isCenter: true }),
+    1,
+    'center node stays visible when zoomed far out',
+  );
+  assert.equal(
+    computeLabelOpacity3D({ distance: 900, fadeThreshold: 0, lit: true, hasHighlight: false, isCenter: false }),
+    0,
+    'lit neighbor obeys distance fade threshold when zoomed far out',
+  );
+  assert.equal(
+    computeLabelOpacity3D({ distance: 900, fadeThreshold: 0, lit: false, hasHighlight: false, isCenter: false }),
+    0,
+    'faded node stays hidden when zoomed far out',
+  );
+  assert.match(graph3dSrc, /const isCenter = this\.highlight\.center === item\.id;/);
+  assert.match(graph3dSrc, /isCenter,/);
 });
 
 test('MindMapCanvas guards large trees with viewport culling and avoids large GPU layer promotion', () => {
