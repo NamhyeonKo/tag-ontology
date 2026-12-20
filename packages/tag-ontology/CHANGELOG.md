@@ -4,6 +4,15 @@ Changes to the `tag-ontology` package (library and CLI). The [CLI contract](http
 
 ## Unreleased
 
+## 0.6.1 — 2026-12-20
+
+### Fixed
+
+- **CSS color parsing:** Extended `cssColorToHex()` to parse 3/4/8-digit hex (`#fff`, `#abc8`, `#11223380`) and `color(srgb r g b)` strings used by modern themes and computed styles.
+- **3D zoomed-out focus labels:** Added `isCenter` support to `computeLabelOpacity3D()` so only the active focused/hovered node stays visible when zoomed far out while lit neighbors follow the distance fade threshold.
+
+[Full changelog](https://github.com/NamhyeonKo/tag-ontology/compare/tag-ontology-0.6.0...tag-ontology-0.6.1)
+
 ## 0.6.0 — 2026-12-18
 
 - `tag-ontology/view` adds the editor-shared view models moved out of the VS Code extension: 2D graph (`buildGraph2D`, `computeHighlight`, `labelOpacity2D`, `computeFitTransform`, `GraphMode`, …), 3D graph (`buildGraph3D`, `computeHighlight3D`, `computeFlyDestination`, …), mind map (`buildMindMapData`, `computeMindMapBright`, `mindmapAncestorsToExpand`) and explorer cards (`explorerTagCard`, `explorerNoteCard`, `explorerStatusLine`, …). The [`@tag-ontology/ui`](https://www.npmjs.com/package/@tag-ontology/ui) package draws them.

@@ -11,7 +11,6 @@ import {
   canvasEdges,
   cardHeight,
   cardImage,
-  cssColorToHex,
   documentMtimeMap,
   explorerGroupCard,
   explorerNoteCard,
@@ -38,7 +37,7 @@ import {
   type Size,
   type ViewSettings,
 } from 'tag-ontology/view';
-import type { ContextMenuItem, GraphHostAdapter } from '../adapter.ts';
+import { isLightDocument, readCssColors, type ContextMenuItem, type GraphHostAdapter } from '../adapter.ts';
 import { attachSuggest, isSubmitKey } from '../controls/suggest.ts';
 import { clearEl, createEl } from '../dom.ts';
 
@@ -76,50 +75,45 @@ export interface ExplorerGraphCallbacks {
   onMoveChange?(): void;
 }
 
+const LIGHT_FALLBACK_COLORS: ExplorerColors = {
+  tag: '#388e3c',
+  muted: '#666666',
+  line: '#d4d4d4',
+  card: '#f5f5f5',
+  border: '#d4d4d4',
+  text: '#222222',
+  accent: '#7c3aed',
+};
+
 function readExplorerTheme(target: HTMLElement): { colors: ExplorerColors; cardTheme: CardTheme } {
-  const win = target.ownerDocument.defaultView;
-  if (!win || typeof win.getComputedStyle !== 'function') {
+  const doc = target.ownerDocument;
+  const fallback = isLightDocument(doc) ? LIGHT_FALLBACK_COLORS : FALLBACK_COLORS;
+  const reader = readCssColors(doc, target);
+  try {
+    const colors: ExplorerColors = {
+      tag: reader.read(['--graph-node-tag'], fallback.tag),
+      muted: reader.read(['--text-muted'], fallback.muted),
+      line: reader.read(['--graph-line'], fallback.line),
+      card: reader.read(['--background-secondary'], fallback.card),
+      border: reader.read(['--background-modifier-border'], fallback.border),
+      text: reader.read(['--text-normal'], fallback.text),
+      accent: reader.read(['--interactive-accent'], fallback.accent),
+    };
     return {
-      colors: FALLBACK_COLORS,
+      colors,
       cardTheme: {
-        card: FALLBACK_COLORS.card,
-        border: FALLBACK_COLORS.border,
-        title: FALLBACK_COLORS.text,
-        sub: FALLBACK_COLORS.muted,
-        row: FALLBACK_COLORS.text,
-        divider: FALLBACK_COLORS.border,
-        font: 'sans-serif',
+        card: colors.card,
+        border: colors.border,
+        title: colors.text,
+        sub: colors.muted,
+        row: colors.text,
+        divider: colors.border,
+        font: reader.font,
       },
     };
+  } finally {
+    reader.dispose();
   }
-  const style = win.getComputedStyle(target);
-  const read = (name: string, fallback: string) => {
-    const raw = style.getPropertyValue(name);
-    return (raw ? cssColorToHex(raw) : undefined) ?? fallback;
-  };
-  const colors: ExplorerColors = {
-    tag: read('--graph-node-tag', FALLBACK_COLORS.tag),
-    muted: read('--text-muted', FALLBACK_COLORS.muted),
-    line: read('--graph-line', FALLBACK_COLORS.line),
-    card: read('--background-secondary', FALLBACK_COLORS.card),
-    border: read('--background-modifier-border', FALLBACK_COLORS.border),
-    text: read('--text-normal', FALLBACK_COLORS.text),
-    accent: read('--interactive-accent', FALLBACK_COLORS.accent),
-  };
-  const rawVar = style.getPropertyValue('--font-interface').trim();
-  const font = style.fontFamily || (rawVar && !rawVar.includes('var(') ? rawVar : 'sans-serif');
-  return {
-    colors,
-    cardTheme: {
-      card: colors.card,
-      border: colors.border,
-      title: colors.text,
-      sub: colors.muted,
-      row: colors.text,
-      divider: colors.border,
-      font,
-    },
-  };
 }
 
 function clientPosOf(event: EventObject): { clientX: number; clientY: number } {

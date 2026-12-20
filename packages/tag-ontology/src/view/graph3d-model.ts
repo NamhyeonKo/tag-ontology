@@ -239,11 +239,16 @@ export function computeLabelOpacity3D(input: {
   fadeThreshold: number;
   lit: boolean;
   hasHighlight: boolean;
+  isCenter?: boolean;
 }): number {
   const fadeFactor = 2 ** (-input.fadeThreshold);
   const near = LABEL_NEAR * fadeFactor;
   const farBand = LABEL_FAR * fadeFactor;
   const far = farBand > near ? Math.min(1, Math.max(0, (farBand - input.distance) / (farBand - near))) : 0;
+  if (input.isCenter !== undefined) {
+    if (input.isCenter) return 1;
+    return input.lit ? far : FADED_LABEL * far;
+  }
   if (!input.lit) return FADED_LABEL * far;
   return input.hasHighlight ? 1 : far;
 }

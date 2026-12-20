@@ -4,6 +4,16 @@ Changes to the `@tag-ontology/ui` package, the browser graph views shared by the
 
 ## Unreleased
 
+## 0.1.3 — 2026-12-20
+
+### Fixed
+
+- **Light & community theme backgrounds:** Resolved arbitrary CSS theme expressions (`#fff`, `white`, `hsl(... calc(...))`, `oklch()`, `color-mix()`, `light-dark()`) via browser-computed probe fallback, guarded disconnected containers with `doc.body`, and added `.theme-light` / `.vscode-light` fallback palettes across 2D, 3D, and Explorer views.
+- **3D zoomed-out focus labels:** Restricted forced zoomed-out labels in 3D graph to the active focused/hovered node (`isCenter`), matching 2D behavior so distant neighbors follow the text fade threshold.
+- **2D focus draw order:** Reordered 2D batched rendering so unfocused (faded) nodes render behind highlighted edges while focused/center nodes remain on top, matching Obsidian's native Graph view.
+
+[Full changelog](https://github.com/NamhyeonKo/tag-ontology/compare/tag-ontology-ui-0.1.2...tag-ontology-ui-0.1.3)
+
 ## 0.1.2 — 2026-12-18
 
 ### Added
