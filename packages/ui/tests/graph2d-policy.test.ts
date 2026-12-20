@@ -50,6 +50,13 @@ test('computeLabelOpacity3D keeps only the focused/hovered center label visible 
   assert.match(graph3dSrc, /isCenter,/);
 });
 
+test('ForceGraph2DCanvas draws unfocused nodes behind highlighted edges and focused nodes on top', () => {
+  const fadedNodesIdx = graph2dSrc.indexOf('drawNodeBuckets(this.fadedNodeBuckets);');
+  const accentLinksIdx = graph2dSrc.indexOf('drawLinkSlots(4, 6);');
+  const litNodesIdx = graph2dSrc.indexOf('drawNodeBuckets(this.litNodeBuckets);');
+  assert.ok(fadedNodesIdx > 0 && accentLinksIdx > fadedNodesIdx && litNodesIdx > accentLinksIdx);
+});
+
 test('MindMapCanvas guards large trees with viewport culling and avoids large GPU layer promotion', () => {
   assert.match(mindmapSrc, /CULL_THRESHOLD_NODES/);
   assert.match(mindmapSrc, /is-large/);

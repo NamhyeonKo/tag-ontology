@@ -1033,37 +1033,44 @@ export class ForceGraph2DCanvas implements Graph2DRenderer {
     const toneAlphas: [number, number, number] = [0.7, 0.85, 0.9];
     const dashPattern: [number, number] = [5 / scaleSafe, 4 / scaleSafe];
 
-    // Draw normal -> faded -> accent links strictly underneath all nodes.
-    for (let slot = 0; slot < 6; slot++) {
-      const segs = this.linkSegs[slot]!;
-      if (segs.length === 0) continue;
-      const toneIdx = slot >> 1;
-      ctx.globalAlpha = toneAlphas[toneIdx]!;
-      ctx.strokeStyle = toneColors[toneIdx]!;
-      ctx.setLineDash((slot & 1) === 1 ? dashPattern : []);
-      ctx.beginPath();
-      for (let i = 0; i < segs.length; i += 4) {
-        ctx.moveTo(segs[i]!, segs[i + 1]!);
-        ctx.lineTo(segs[i + 2]!, segs[i + 3]!);
+    const drawLinkSlots = (fromSlot: number, toSlot: number) => {
+      for (let slot = fromSlot; slot < toSlot; slot++) {
+        const segs = this.linkSegs[slot]!;
+        if (segs.length === 0) continue;
+        const toneIdx = slot >> 1;
+        ctx.globalAlpha = toneAlphas[toneIdx]!;
+        ctx.strokeStyle = toneColors[toneIdx]!;
+        ctx.setLineDash((slot & 1) === 1 ? dashPattern : []);
+        ctx.beginPath();
+        for (let i = 0; i < segs.length; i += 4) {
+          ctx.moveTo(segs[i]!, segs[i + 1]!);
+          ctx.lineTo(segs[i + 2]!, segs[i + 3]!);
+        }
+        ctx.stroke();
       }
-      ctx.stroke();
-    }
-    ctx.setLineDash([]);
+      ctx.setLineDash([]);
+    };
 
-    for (let toneIdx = 0; toneIdx < 3; toneIdx++) {
-      const tris = this.arrowTris[toneIdx]!;
-      if (tris.length === 0) continue;
-      ctx.globalAlpha = toneAlphas[toneIdx]!;
-      ctx.fillStyle = toneColors[toneIdx]!;
-      ctx.beginPath();
-      for (let i = 0; i < tris.length; i += 6) {
-        ctx.moveTo(tris[i]!, tris[i + 1]!);
-        ctx.lineTo(tris[i + 2]!, tris[i + 3]!);
-        ctx.lineTo(tris[i + 4]!, tris[i + 5]!);
-        ctx.closePath();
+    const drawArrowTones = (fromTone: number, toTone: number) => {
+      for (let toneIdx = fromTone; toneIdx < toTone; toneIdx++) {
+        const tris = this.arrowTris[toneIdx]!;
+        if (tris.length === 0) continue;
+        ctx.globalAlpha = toneAlphas[toneIdx]!;
+        ctx.fillStyle = toneColors[toneIdx]!;
+        ctx.beginPath();
+        for (let i = 0; i < tris.length; i += 6) {
+          ctx.moveTo(tris[i]!, tris[i + 1]!);
+          ctx.lineTo(tris[i + 2]!, tris[i + 3]!);
+          ctx.lineTo(tris[i + 4]!, tris[i + 5]!);
+          ctx.closePath();
+        }
+        ctx.fill();
       }
-      ctx.fill();
-    }
+    };
+
+    // Draw normal and faded links/arrows behind all nodes.
+    drawLinkSlots(0, 4);
+    drawArrowTones(0, 2);
 
     // 2. Bucket visible nodes into reused style maps (faded nodes are pre-blended opaque so links never bleed through).
     for (const bucket of this.fadedNodeBuckets.values()) bucket.circles.length = 0;
@@ -1137,7 +1144,11 @@ export class ForceGraph2DCanvas implements Graph2DRenderer {
         ctx.fill();
       }
     };
+    // Match Obsidian native graph z-order during focus/hover:
+    // unfocused (faded) nodes sit behind highlighted edges, while focused (lit/center) nodes sit on top.
     drawNodeBuckets(this.fadedNodeBuckets);
+    drawLinkSlots(4, 6);
+    drawArrowTones(2, 3);
     drawNodeBuckets(this.litNodeBuckets);
 
     // Draw focused/hovered center node on top of all links and nodes (without an extra border ring).
