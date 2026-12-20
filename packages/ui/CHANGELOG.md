@@ -4,6 +4,18 @@ Changes to the `@tag-ontology/ui` package, the browser graph views shared by the
 
 ## Unreleased
 
+## 0.1.4 — 2026-12-20
+
+### Fixed
+
+- **3D drag focus preservation:** Locked hover/focus highlighting onto the dragged node in 3D graph until release (across both drag-tension ON and OFF modes), matching 2D behavior so unfocused nodes stay dimmed while dragging.
+
+### Changed & Performance
+
+- **License:** Switched `@tag-ontology/ui` from MIT to **Apache-2.0** with a `NOTICE` file included in the published package (depends on `tag-ontology` `0.7.0`).
+
+[Full changelog](https://github.com/NamhyeonKo/tag-ontology/compare/tag-ontology-ui-0.1.3...tag-ontology-ui-0.1.4)
+
 ## 0.1.3 — 2026-12-20
 
 ### Fixed

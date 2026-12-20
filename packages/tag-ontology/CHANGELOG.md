@@ -4,6 +4,21 @@ Changes to the `tag-ontology` package (library and CLI). The [CLI contract](http
 
 ## Unreleased
 
+## 0.7.0 — 2026-12-20
+
+Adds safe Markdown note tag rewriting to the shared core/vault/view layers and switches the ecosystem license to Apache-2.0.
+
+### Added
+
+- **Safe Markdown note tag rewriter (`rewriteNoteTag`, `findBodyTagSpans`):** Added pure note tag span extraction and rewriting to `tag-ontology/vault` and `tag-ontology/view`—rewriting YAML frontmatter `tags` (preserving comments, formatting, `#` prefix, and deduplicating) and body inline `#tag` tokens (protecting code blocks, math, links, HTML, slash tags, BOM, and CRLF/LF).
+- **11-language UI strings:** Added localized labels and notices for opt-in note tag updates on rename and Dictionary check quick actions.
+
+### Changed & Performance
+
+- **License:** Switched `tag-ontology` from MIT to **Apache-2.0** with a `NOTICE` file included in the published package.
+
+[Full changelog](https://github.com/NamhyeonKo/tag-ontology/compare/tag-ontology-0.6.1...tag-ontology-0.7.0)
+
 ## 0.6.1 — 2026-12-20
 
 ### Fixed
