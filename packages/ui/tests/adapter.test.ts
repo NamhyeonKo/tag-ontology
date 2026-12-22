@@ -41,7 +41,7 @@ test('readDefaultGraphTheme uses light fallback for theme-light and resolves com
     },
     defaultView: {
       getComputedStyle(target: unknown) {
-        if (target === appendedProbe) {
+        if (appendedProbe && target === appendedProbe) {
           return { color: resolvedVars[appendedProbe.style.color] ?? '' };
         }
         if (target === body) {
