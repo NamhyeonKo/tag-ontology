@@ -4,7 +4,7 @@
 [![Node](https://img.shields.io/node/v/tag-ontology?logo=nodedotjs)](https://www.npmjs.com/package/tag-ontology)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/tag-ontology/tag-ontology/blob/main/LICENSE)
 
-**Index the map, not the text — core library, vault scanner, shared view models, and CLI for the Tag Ontology ecosystem.**
+**One index for people and AI to find the right book, not a snippet — core library, vault scanner, shared view models, and CLI for the Tag Ontology ecosystem.**
 
 Tag Ontology indexes only the **map** (concept tags, aliases, descriptions, and `broader` / `related` hierarchy) in a human-readable JSON dictionary while leaving original Markdown notes untouched. This package is the shared core used by [Tag Ontology for Obsidian](https://github.com/tag-ontology/obsidian-tag-ontology), [Tag Ontology for VS Code](https://github.com/tag-ontology/vscode-tag-ontology), [TOW (`tag-ontology-wiki`)](https://github.com/tag-ontology/tag-ontology-wiki), and [`@tag-ontology/ui`](https://www.npmjs.com/package/@tag-ontology/ui).
 
