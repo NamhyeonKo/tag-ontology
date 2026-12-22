@@ -14,7 +14,7 @@ Changes to the `@tag-ontology/ui` package, the browser graph views shared by the
 
 - **License:** Switched `@tag-ontology/ui` from MIT to **Apache-2.0** with a `NOTICE` file included in the published package (depends on `tag-ontology` `0.7.0`).
 
-[Full changelog](https://github.com/NamhyeonKo/tag-ontology/compare/tag-ontology-ui-0.1.3...tag-ontology-ui-0.1.4)
+[Full changelog](https://github.com/tag-ontology/tag-ontology/compare/tag-ontology-ui-0.1.3...tag-ontology-ui-0.1.4)
 
 ## 0.1.3 — 2026-12-20
 
@@ -24,7 +24,7 @@ Changes to the `@tag-ontology/ui` package, the browser graph views shared by the
 - **3D zoomed-out focus labels:** Restricted forced zoomed-out labels in 3D graph to the active focused/hovered node (`isCenter`), matching 2D behavior so distant neighbors follow the text fade threshold.
 - **2D focus draw order:** Reordered 2D batched rendering so unfocused (faded) nodes render behind highlighted edges while focused/center nodes remain on top, matching Obsidian's native Graph view.
 
-[Full changelog](https://github.com/NamhyeonKo/tag-ontology/compare/tag-ontology-ui-0.1.2...tag-ontology-ui-0.1.3)
+[Full changelog](https://github.com/tag-ontology/tag-ontology/compare/tag-ontology-ui-0.1.2...tag-ontology-ui-0.1.3)
 
 ## 0.1.2 — 2026-12-18
 
@@ -36,7 +36,7 @@ Changes to the `@tag-ontology/ui` package, the browser graph views shared by the
 
 - **Mobile touch & GPU hardening.** Added 10px movement tolerance, multi-touch pinch cancellation, zoom-aware hit radius, and click suppression for 2D touch long-press menus; capped 3D WebGL `pixelRatio` at `2`; and declared `touch-action: none` on all four graph stages.
 
-[Full changelog](https://github.com/NamhyeonKo/tag-ontology/compare/tag-ontology-ui-0.1.1...tag-ontology-ui-0.1.2)
+[Full changelog](https://github.com/tag-ontology/tag-ontology/compare/tag-ontology-ui-0.1.1...tag-ontology-ui-0.1.2)
 
 ## 0.1.1 — 2026-12-18
 

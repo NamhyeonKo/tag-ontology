@@ -1,6 +1,6 @@
 # Changelog
 
-Changes to the `tag-ontology` package (library and CLI). The [CLI contract](https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/cli.md) defines every command, field and exit code.
+Changes to the `tag-ontology` package (library and CLI). The [CLI contract](https://github.com/tag-ontology/tag-ontology/blob/main/docs/cli.md) defines every command, field and exit code.
 
 ## Unreleased
 
@@ -59,4 +59,4 @@ Changes to the `tag-ontology` package (library and CLI). The [CLI contract](http
 
 - Exports `isKebabName` for the kebab-case tag name option.
 
-Earlier versions are in the [commit history](https://github.com/NamhyeonKo/tag-ontology/commits/main).
+Earlier versions are in the [commit history](https://github.com/tag-ontology/tag-ontology/commits/main).
