@@ -36,5 +36,5 @@ When `--dictionary` is not passed explicitly, `tag-ontology` resolves the dictio
 ## Authoritative Specifications
 
 - **[CLI & Dictionary Contract](cli.md)** — Every CLI subcommand, flag, JSON output schema, validation rule, note-parsing rule, and exit code.
-- **[Philosophy](philosophy.md)** — Core "Index the map, not the text" philosophy and five design principles.
+- **[Philosophy](philosophy.md)** — “One index for people and AI to find the right book, not a snippet”: the core idea and five design principles.
 - **[Design Decisions](decisions.md)** — Architectural decisions, repository boundaries, and trade-offs.

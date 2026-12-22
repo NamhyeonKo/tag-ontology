@@ -10,7 +10,7 @@
 [![Node](https://img.shields.io/node/v/tag-ontology?logo=nodedotjs)](https://www.npmjs.com/package/tag-ontology)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-**Index the map, not the text — shared core library, CLI, and browser graph UI for the Tag Ontology ecosystem.**
+**One index for people and AI to find the right book, not a snippet — shared core library, CLI, and browser graph UI for the Tag Ontology ecosystem.**
 
 ## Why Tag Ontology?
 
@@ -85,7 +85,7 @@ Node-only vault scanning is under `tag-ontology/vault` (`readDictionary`, `scan`
 | [Architecture](docs/architecture.md) | Ecosystem dependency graph and strict one-way monorepo layers |
 | [Development](docs/development.md) | Local checks, tarball verification, and linking into sibling editors |
 | [CLI & Dictionary Contract](docs/cli.md) | Authoritative specification for every CLI command, JSON schema, exit code, and note-parsing rule |
-| [Philosophy](docs/philosophy.md) | Why Tag Ontology indexes the map, not the text, and the 5 core principles |
+| [Philosophy](docs/philosophy.md) | “One index for people and AI to find the right book, not a snippet”: why, and the 5 core principles |
 | [Design Decisions](docs/decisions.md) | Architectural decisions and trade-offs |
 | [Changelog (Core)](CHANGELOG.md) · [Changelog (UI)](packages/ui/CHANGELOG.md) | Release history for both npm packages |
 | [Contributing](CONTRIBUTING.md) | PR rules and npm OIDC release workflow |

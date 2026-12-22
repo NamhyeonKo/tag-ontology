@@ -1,6 +1,8 @@
-# Philosophy: Index the Map, Not the Text
+# Philosophy
 
-> **Core idea:** Instead of chunking and embedding document bodies, index only the **map** (concept tags, aliases, descriptions, and their hierarchy) so both humans and AI agents can **explore** the original documents intact.
+> **One index for people and AI to find the right book, not a snippet.**
+>
+> Instead of chunking and embedding document bodies, index only the **map** (concept tags, aliases, descriptions, and their hierarchy) so both humans and AI agents can **explore** the original documents intact.
 
 ## 1. The problem: RAG retrieves fragments, not structure
 
