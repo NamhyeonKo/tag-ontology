@@ -86,4 +86,4 @@ graph.destroy();
 
 ### Strict CSP Environments (e.g. VS Code Webviews)
 
-`@tag-ontology/ui`'s own code never injects `<style>` tags or uses `new Function`; colors come from CSS variables. When bundling for a strict Content Security Policy, strip runtime `styleInject` calls from `force-graph` and `cytoscape` at build time (see [vscode-tag-ontology's `esbuild.config.mjs`](https://github.com/NamhyeonKo/vscode-tag-ontology/blob/main/esbuild.config.mjs) for an example).
+`@tag-ontology/ui`'s own code never injects `<style>` tags or uses `new Function`; colors come from CSS variables. When bundling for a strict Content Security Policy, strip runtime `styleInject` calls from `force-graph` and `cytoscape` at build time (see [vscode-tag-ontology's `esbuild.config.mjs`](https://github.com/tag-ontology/vscode-tag-ontology/blob/main/esbuild.config.mjs) for an example).

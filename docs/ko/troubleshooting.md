@@ -30,4 +30,4 @@
 
 - **증상:** 브라우저 또는 웹뷰의 CSP가 `force-graph` 또는 `cytoscape` 내부의 인라인 `<style>` 요소를 차단합니다.
 - **원인:** `@tag-ontology/ui` 자체는 `<style>` 태그를 주입하거나 `new Function`을 사용하지 않지만, 상위 그래프 의존성에 `styleInject` 헬퍼가 포함되어 있을 수 있습니다.
-- **해결 방법:** 번들링 시 런타임 `styleInject` 호출을 제거하고 `@tag-ontology/ui/styles.css`를 정적 스타일시트로 로드하세요([vscode-tag-ontology의 `esbuild.config.mjs`](https://github.com/NamhyeonKo/vscode-tag-ontology/blob/main/esbuild.config.mjs) 참고).
+- **해결 방법:** 번들링 시 런타임 `styleInject` 호출을 제거하고 `@tag-ontology/ui/styles.css`를 정적 스타일시트로 로드하세요([vscode-tag-ontology의 `esbuild.config.mjs`](https://github.com/tag-ontology/vscode-tag-ontology/blob/main/esbuild.config.mjs) 참고).

@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-We provide security updates for the latest released version of the `tag-ontology` npm package. Report issues in the Obsidian plugin to its [repository](https://github.com/NamhyeonKo/obsidian-tag-ontology/security/advisories/new).
+We provide security updates for the latest released version of the `tag-ontology` npm package. Report issues in the Obsidian plugin to its [repository](https://github.com/tag-ontology/obsidian-tag-ontology/security/advisories/new).
 
 | Version | Supported |
 | --- | --- |
@@ -13,7 +13,7 @@ We provide security updates for the latest released version of the `tag-ontology
 
 If you discover a potential security vulnerability within **Tag Ontology**, please report it responsibly rather than opening a public issue.
 
-- **Private Reporting**: Please report security vulnerabilities via GitHub's [Private Vulnerability Reporting](https://github.com/NamhyeonKo/tag-ontology/security/advisories/new) if available, or contact the maintainer directly.
+- **Private Reporting**: Please report security vulnerabilities via GitHub's [Private Vulnerability Reporting](https://github.com/tag-ontology/tag-ontology/security/advisories/new) if available, or contact the maintainer directly.
 - **Information to include**:
   - Description of the vulnerability
   - Steps to reproduce or proof-of-concept

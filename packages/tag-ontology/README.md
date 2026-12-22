@@ -2,11 +2,11 @@
 
 [![npm](https://img.shields.io/npm/v/tag-ontology?logo=npm)](https://www.npmjs.com/package/tag-ontology)
 [![Node](https://img.shields.io/node/v/tag-ontology?logo=nodedotjs)](https://www.npmjs.com/package/tag-ontology)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/NamhyeonKo/tag-ontology/blob/main/LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/tag-ontology/tag-ontology/blob/main/LICENSE)
 
 **Index the map, not the text — core library, vault scanner, shared view models, and CLI for the Tag Ontology ecosystem.**
 
-Tag Ontology indexes only the **map** (concept tags, aliases, descriptions, and `broader` / `related` hierarchy) in a human-readable JSON dictionary while leaving original Markdown notes untouched. This package is the shared core used by [Tag Ontology for Obsidian](https://github.com/NamhyeonKo/obsidian-tag-ontology), [Tag Ontology for VS Code](https://github.com/NamhyeonKo/vscode-tag-ontology), [TOW (`tag-ontology-wiki`)](https://github.com/NamhyeonKo/tag-ontology-wiki), and [`@tag-ontology/ui`](https://www.npmjs.com/package/@tag-ontology/ui).
+Tag Ontology indexes only the **map** (concept tags, aliases, descriptions, and `broader` / `related` hierarchy) in a human-readable JSON dictionary while leaving original Markdown notes untouched. This package is the shared core used by [Tag Ontology for Obsidian](https://github.com/tag-ontology/obsidian-tag-ontology), [Tag Ontology for VS Code](https://github.com/tag-ontology/vscode-tag-ontology), [TOW (`tag-ontology-wiki`)](https://github.com/tag-ontology/tag-ontology-wiki), and [`@tag-ontology/ui`](https://www.npmjs.com/package/@tag-ontology/ui).
 
 Requires **Node.js 22.18 or later**. Pure ESM (CommonJS callers can use dynamic `import()`).
 
@@ -45,11 +45,11 @@ console.log(model.notesFor('ai', true)); // ['Notes/Training.md']
 
 ## Documentation
 
-- [Philosophy](https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/philosophy.md)
-- [Full CLI & Dictionary Contract](https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/cli.md)
+- [Philosophy](https://github.com/tag-ontology/tag-ontology/blob/main/docs/philosophy.md)
+- [Full CLI & Dictionary Contract](https://github.com/tag-ontology/tag-ontology/blob/main/docs/cli.md)
 - [Browser UI Engine (`@tag-ontology/ui`)](https://www.npmjs.com/package/@tag-ontology/ui)
-- [Changelog](https://github.com/NamhyeonKo/tag-ontology/blob/main/CHANGELOG.md)
+- [Changelog](https://github.com/tag-ontology/tag-ontology/blob/main/CHANGELOG.md)
 
 ## License
 
-[Apache-2.0](https://github.com/NamhyeonKo/tag-ontology/blob/main/LICENSE)
+[Apache-2.0](https://github.com/tag-ontology/tag-ontology/blob/main/LICENSE)

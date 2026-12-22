@@ -6,7 +6,7 @@
 
 [![npm](https://img.shields.io/npm/v/tag-ontology?logo=npm)](https://www.npmjs.com/package/tag-ontology)
 [![npm ui](https://img.shields.io/npm/v/@tag-ontology/ui?logo=npm&label=%40tag-ontology%2Fui)](https://www.npmjs.com/package/@tag-ontology/ui)
-[![CI](https://github.com/NamhyeonKo/tag-ontology/actions/workflows/ci.yml/badge.svg)](https://github.com/NamhyeonKo/tag-ontology/actions/workflows/ci.yml)
+[![CI](https://github.com/tag-ontology/tag-ontology/actions/workflows/ci.yml/badge.svg)](https://github.com/tag-ontology/tag-ontology/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/node/v/tag-ontology?logo=nodedotjs)](https://www.npmjs.com/package/tag-ontology)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
@@ -22,10 +22,10 @@ Instead of chunking and embedding document bodies, Tag Ontology indexes only the
 
 | Repository | Role |
 | --- | --- |
-| **[`tag-ontology`](https://github.com/NamhyeonKo/tag-ontology)** *(this repo)* | **Shared core, CLI, and browser UI engine (`tag-ontology` + `@tag-ontology/ui`)** |
-| [`obsidian-tag-ontology`](https://github.com/NamhyeonKo/obsidian-tag-ontology) | Obsidian plugin (desktop & mobile) for vault tag management and interactive graphs |
-| [`vscode-tag-ontology`](https://github.com/NamhyeonKo/vscode-tag-ontology) | VS Code / Open VSX extension for project docs and connected Obsidian vaults |
-| [`tag-ontology-wiki`](https://github.com/NamhyeonKo/tag-ontology-wiki) | TOW agent skills for Claude Code, Codex, and Google Antigravity |
+| **[`tag-ontology`](https://github.com/tag-ontology/tag-ontology)** *(this repo)* | **Shared core, CLI, and browser UI engine (`tag-ontology` + `@tag-ontology/ui`)** |
+| [`obsidian-tag-ontology`](https://github.com/tag-ontology/obsidian-tag-ontology) | Obsidian plugin (desktop & mobile) for vault tag management and interactive graphs |
+| [`vscode-tag-ontology`](https://github.com/tag-ontology/vscode-tag-ontology) | VS Code / Open VSX extension for project docs and connected Obsidian vaults |
+| [`tag-ontology-wiki`](https://github.com/tag-ontology/tag-ontology-wiki) | TOW agent skills for Claude Code, Codex, and Google Antigravity |
 
 ## Packages
 

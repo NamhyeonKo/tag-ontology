@@ -1,15 +1,15 @@
 # Contributing to tag-ontology
 
-Thank you for helping with `tag-ontology`, the library and CLI behind the [Tag Ontology Obsidian plugin](https://github.com/NamhyeonKo/obsidian-tag-ontology) and the [TOW agent skills](https://github.com/NamhyeonKo/tag-ontology-wiki). By participating, you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
+Thank you for helping with `tag-ontology`, the library and CLI behind the [Tag Ontology Obsidian plugin](https://github.com/tag-ontology/obsidian-tag-ontology) and the [TOW agent skills](https://github.com/tag-ontology/tag-ontology-wiki). By participating, you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-Report bugs and feature requests in [issues](https://github.com/NamhyeonKo/tag-ontology/issues). Report plugin issues in the plugin's repository.
+Report bugs and feature requests in [issues](https://github.com/tag-ontology/tag-ontology/issues). Report plugin issues in the plugin's repository.
 
 ## Development setup
 
 Requires Node.js 22.18.0 or later (tests use native TypeScript type stripping) and npm 10 or later.
 
 ```sh
-git clone https://github.com/NamhyeonKo/tag-ontology.git
+git clone https://github.com/tag-ontology/tag-ontology.git
 cd tag-ontology
 npm ci
 npm run build
@@ -36,6 +36,7 @@ Run these before opening a pull request. CI runs them on Node 22.18.0 and 24.
 
 ```sh
 npm run lint            # 0 errors
+npm run typecheck
 npm test
 npm run build
 npm run check:package   # inspect and install the actual npm tarballs
@@ -66,7 +67,7 @@ Each package is released on its own, by a tag:
 Both packages publish through [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) (OIDC). The repository holds no npm token. Each package has a trusted publisher on npmjs.com with these values:
 
 - Publisher: GitHub Actions
-- Organization/user: `NamhyeonKo`
+- Organization/user: `tag-ontology`
 - Repository: `tag-ontology`
 - Workflow filename: `publish-package.yml`
 - Environment: empty

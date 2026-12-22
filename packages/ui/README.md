@@ -1,11 +1,11 @@
 # `@tag-ontology/ui`
 
 [![npm](https://img.shields.io/npm/v/@tag-ontology/ui?logo=npm)](https://www.npmjs.com/package/@tag-ontology/ui)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/NamhyeonKo/tag-ontology/blob/main/LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/tag-ontology/tag-ontology/blob/main/LICENSE)
 
-Shared browser graph views for the Tag Ontology ecosystem — powering both [Tag Ontology for Obsidian](https://github.com/NamhyeonKo/obsidian-tag-ontology) (desktop & mobile) and [Tag Ontology for VS Code](https://github.com/NamhyeonKo/vscode-tag-ontology). It renders the view models from [`tag-ontology/view`](https://www.npmjs.com/package/tag-ontology) and requires a DOM; for the core library and CLI alone, install `tag-ontology`.
+Shared browser graph views for the Tag Ontology ecosystem — powering both [Tag Ontology for Obsidian](https://github.com/tag-ontology/obsidian-tag-ontology) (desktop & mobile) and [Tag Ontology for VS Code](https://github.com/tag-ontology/vscode-tag-ontology). It renders the view models from [`tag-ontology/view`](https://www.npmjs.com/package/tag-ontology) and requires a DOM; for the core library and CLI alone, install `tag-ontology`.
 
-Read the ecosystem [Philosophy](https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/philosophy.md) to see why Tag Ontology indexes the concept map rather than document bodies.
+Read the ecosystem [Philosophy](https://github.com/tag-ontology/tag-ontology/blob/main/docs/philosophy.md) to see why Tag Ontology indexes the concept map rather than document bodies.
 
 ```sh
 npm install @tag-ontology/ui
@@ -40,14 +40,14 @@ graph.update({ model, base, settings, state });
 graph.destroy();
 ```
 
-This package's own code never injects `<style>` elements or uses `new Function`; colors come from CSS variables so hosts theme the views from their stylesheet. Under a strict Content Security Policy (such as a VS Code webview), strip the runtime `styleInject` calls from `force-graph` and `cytoscape` when bundling, as the [VS Code extension build](https://github.com/NamhyeonKo/vscode-tag-ontology/blob/main/esbuild.config.mjs) does.
+This package's own code never injects `<style>` elements or uses `new Function`; colors come from CSS variables so hosts theme the views from their stylesheet. Under a strict Content Security Policy (such as a VS Code webview), strip the runtime `styleInject` calls from `force-graph` and `cytoscape` when bundling, as the [VS Code extension build](https://github.com/tag-ontology/vscode-tag-ontology/blob/main/esbuild.config.mjs) does.
 
 ## Documentation
 
-- [Philosophy](https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/philosophy.md)
-- [Core Repository (`tag-ontology`)](https://github.com/NamhyeonKo/tag-ontology)
-- [Changelog](https://github.com/NamhyeonKo/tag-ontology/blob/main/packages/ui/CHANGELOG.md)
+- [Philosophy](https://github.com/tag-ontology/tag-ontology/blob/main/docs/philosophy.md)
+- [Core Repository (`tag-ontology`)](https://github.com/tag-ontology/tag-ontology)
+- [Changelog](https://github.com/tag-ontology/tag-ontology/blob/main/packages/ui/CHANGELOG.md)
 
 ## License
 
-[Apache-2.0](https://github.com/NamhyeonKo/tag-ontology/blob/main/LICENSE)
+[Apache-2.0](https://github.com/tag-ontology/tag-ontology/blob/main/LICENSE)

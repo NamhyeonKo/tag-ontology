@@ -21,7 +21,7 @@
 ## 환경 설정 및 검증
 
 ```sh
-git clone https://github.com/NamhyeonKo/tag-ontology.git
+git clone https://github.com/tag-ontology/tag-ontology.git
 cd tag-ontology
 npm ci
 npm run build

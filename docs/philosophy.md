@@ -25,13 +25,13 @@ Indexing only the map keeps the index small, deterministic, and human-readable t
 
 The difference between a second brain and RAG is only **who builds and reads the index**. Because the tag dictionary is a plain JSON file with SKOS-style relations (`broader`, `related`, `aliases`, `facet`), **humans and AI agents share the exact same map**:
 
-- **Humans** browse, edit, and visually explore concept hierarchies in [Obsidian](https://github.com/NamhyeonKo/obsidian-tag-ontology) and [VS Code](https://github.com/NamhyeonKo/vscode-tag-ontology).
-- **AI agents** inspect the tag catalog, run deterministic set/hierarchy queries (including descendant roll-up and `AND`/`OR`/`NOT`), check candidate metadata, and open only the needed source files via [TOW (`tag-ontology-wiki`)](https://github.com/NamhyeonKo/tag-ontology-wiki).
+- **Humans** browse, edit, and visually explore concept hierarchies in [Obsidian](https://github.com/tag-ontology/obsidian-tag-ontology) and [VS Code](https://github.com/tag-ontology/vscode-tag-ontology).
+- **AI agents** inspect the tag catalog, run deterministic set/hierarchy queries (including descendant roll-up and `AND`/`OR`/`NOT`), check candidate metadata, and open only the needed source files via [TOW (`tag-ontology-wiki`)](https://github.com/tag-ontology/tag-ontology-wiki).
 
 ## 4. Five principles
 
 1. **Leave source documents untouched.** Indexing lives in metadata and the dictionary JSON (or `.tow/` overlay files when even frontmatter should not be touched).
 2. **Deterministic engine for set and hierarchy logic.** Models suggest and choose tags; deterministic code decides which documents match.
 3. **Humans own the vocabulary.** AI proposes tags and dictionary edits; humans review and approve them. Visual graph editing keeps vocabulary governance sustainable.
-4. **Same query, same answer everywhere.** Obsidian, VS Code, the CLI, and agent skills all run on the shared [`tag-ontology`](https://github.com/NamhyeonKo/tag-ontology) core.
+4. **Same query, same answer everywhere.** Obsidian, VS Code, the CLI, and agent skills all run on the shared [`tag-ontology`](https://github.com/tag-ontology/tag-ontology) core.
 5. **Coexist with full-text search.** The concept map is the primary exploration path; full-text search (`rg`, BM25, native search) remains the fallback for granular facts.

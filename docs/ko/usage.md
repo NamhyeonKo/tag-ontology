@@ -86,4 +86,4 @@ graph.destroy();
 
 ### 엄격한 CSP 환경 (예: VS Code 웹뷰)
 
-`@tag-ontology/ui` 자체 코드는 `<style>` 태그를 주입하거나 `new Function`을 사용하지 않으며, 모든 색상은 CSS 변수에서 가져옵니다. 엄격한 콘텐츠 보안 정책(CSP) 환경용으로 번들링할 때는 빌드 시점에 `force-graph`와 `cytoscape`의 런타임 `styleInject` 호출을 제거하세요(예시는 [vscode-tag-ontology의 `esbuild.config.mjs`](https://github.com/NamhyeonKo/vscode-tag-ontology/blob/main/esbuild.config.mjs) 참고).
+`@tag-ontology/ui` 자체 코드는 `<style>` 태그를 주입하거나 `new Function`을 사용하지 않으며, 모든 색상은 CSS 변수에서 가져옵니다. 엄격한 콘텐츠 보안 정책(CSP) 환경용으로 번들링할 때는 빌드 시점에 `force-graph`와 `cytoscape`의 런타임 `styleInject` 호출을 제거하세요(예시는 [vscode-tag-ontology의 `esbuild.config.mjs`](https://github.com/tag-ontology/vscode-tag-ontology/blob/main/esbuild.config.mjs) 참고).

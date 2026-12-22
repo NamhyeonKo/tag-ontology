@@ -284,7 +284,7 @@ test('GraphLegend hides when custom hierarchy colors are off and renders swatche
   const legend = new GraphLegend(
     root as unknown as HTMLElement,
     makeAdapter(false),
-    { onColor() {}, onChoosePalette() {}, onSavePalette() {} },
+    { choosePalette() {}, setColor() {}, savePalette() {} },
   );
 
   legend.render({ ...DEFAULT_VIEW_SETTINGS, customColors: false, hierarchyColors: true });
