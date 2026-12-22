@@ -77,12 +77,15 @@ Node-only vault scanning is under `tag-ontology/vault` (`readDictionary`, `scan`
 
 | Document | Contents |
 | --- | --- |
+| [Installation](docs/installation.md) | Node 22.18+ requirements, `npx`, npm installation for `tag-ontology` and `@tag-ontology/ui` |
+| [Usage](docs/usage.md) | CLI workflows, Core & Vault library examples, and embedding `@tag-ontology/ui` |
+| [Reference](docs/reference.md) | Complete entry points for `tag-ontology` and `@tag-ontology/ui`, plus dictionary discovery order |
+| [Development](docs/development.md) | Monorepo layers, local checks, tarball verification, and linking into sibling editors |
+| [CLI & Dictionary Contract](docs/cli.md) | Authoritative specification for every CLI command, JSON schema, exit code, and note-parsing rule |
 | [Philosophy](docs/philosophy.md) | Why Tag Ontology indexes the map, not the text, and the 5 core principles |
-| [CLI & Dictionary Contract](docs/cli.md) | Every CLI command (`check`, `scan`, `usage`, `show`, `suggest`, `subset`, `plan`, `apply`), JSON schema, exit codes, and note-parsing rules |
 | [Design Decisions](docs/decisions.md) | Architectural decisions and trade-offs |
-| [`@tag-ontology/ui` Guide](packages/ui/README.md) | Browser graph renderers, `GraphHostAdapter`, and CSP bundling notes |
 | [Changelog (Core)](CHANGELOG.md) · [Changelog (UI)](packages/ui/CHANGELOG.md) | Release history for both npm packages |
-| [Contributing](CONTRIBUTING.md) | Monorepo development, testing, and release workflow |
+| [Contributing](CONTRIBUTING.md) | PR rules and npm OIDC release workflow |
 
 ## License
 
