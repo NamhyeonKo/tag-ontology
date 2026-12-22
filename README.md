@@ -80,7 +80,10 @@ Node-only vault scanning is under `tag-ontology/vault` (`readDictionary`, `scan`
 | [Installation](docs/installation.md) | Node 22.18+ requirements, `npx`, npm installation for `tag-ontology` and `@tag-ontology/ui` |
 | [Usage](docs/usage.md) | CLI workflows, Core & Vault library examples, and embedding `@tag-ontology/ui` |
 | [Reference](docs/reference.md) | Complete entry points for `tag-ontology` and `@tag-ontology/ui`, plus dictionary discovery order |
-| [Development](docs/development.md) | Monorepo layers, local checks, tarball verification, and linking into sibling editors |
+| [Troubleshooting](docs/troubleshooting.md) | Node/ESM issues, stale base hashes, overlay paths, and strict CSP bundling |
+| [FAQ](docs/faq.md) | Vector RAG comparison, browser usage, two-step concurrency, and `GraphHostAdapter` |
+| [Architecture](docs/architecture.md) | Ecosystem dependency graph and strict one-way monorepo layers |
+| [Development](docs/development.md) | Local checks, tarball verification, and linking into sibling editors |
 | [CLI & Dictionary Contract](docs/cli.md) | Authoritative specification for every CLI command, JSON schema, exit code, and note-parsing rule |
 | [Philosophy](docs/philosophy.md) | Why Tag Ontology indexes the map, not the text, and the 5 core principles |
 | [Design Decisions](docs/decisions.md) | Architectural decisions and trade-offs |
