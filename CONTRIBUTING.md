@@ -36,6 +36,7 @@ Run these before opening a pull request. CI runs them on Node 22.18.0 and 24.
 
 ```sh
 npm run lint            # 0 errors
+npm run typecheck
 npm test
 npm run build
 npm run check:package   # inspect and install the actual npm tarballs
