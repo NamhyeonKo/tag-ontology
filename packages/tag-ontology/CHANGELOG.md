@@ -1,6 +1,6 @@
 # Changelog
 
-Changes to the `tag-ontology` package (library and CLI). The [CLI contract](https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/cli.md) defines every command, field and exit code.
+Changes to the `tag-ontology` package (library and CLI). The [CLI contract](https://github.com/tag-ontology/tag-ontology/blob/main/docs/cli.md) defines every command, field and exit code.
 
 ## Unreleased
 
@@ -17,7 +17,7 @@ Adds safe Markdown note tag rewriting to the shared core/vault/view layers and s
 
 - **License:** Switched `tag-ontology` from MIT to **Apache-2.0** with a `NOTICE` file included in the published package.
 
-[Full changelog](https://github.com/NamhyeonKo/tag-ontology/compare/tag-ontology-0.6.1...tag-ontology-0.7.0)
+[Full changelog](https://github.com/tag-ontology/tag-ontology/compare/tag-ontology-0.6.1...tag-ontology-0.7.0)
 
 ## 0.6.1 — 2026-12-20
 
@@ -26,7 +26,7 @@ Adds safe Markdown note tag rewriting to the shared core/vault/view layers and s
 - **CSS color parsing:** Extended `cssColorToHex()` to parse 3/4/8-digit hex (`#fff`, `#abc8`, `#11223380`) and `color(srgb r g b)` strings used by modern themes and computed styles.
 - **3D zoomed-out focus labels:** Added `isCenter` support to `computeLabelOpacity3D()` so only the active focused/hovered node stays visible when zoomed far out while lit neighbors follow the distance fade threshold.
 
-[Full changelog](https://github.com/NamhyeonKo/tag-ontology/compare/tag-ontology-0.6.0...tag-ontology-0.6.1)
+[Full changelog](https://github.com/tag-ontology/tag-ontology/compare/tag-ontology-0.6.0...tag-ontology-0.6.1)
 
 ## 0.6.0 — 2026-12-18
 
@@ -83,4 +83,4 @@ Adds safe Markdown note tag rewriting to the shared core/vault/view layers and s
 
 - Exports `isKebabName` for the kebab-case tag name option.
 
-Earlier versions are in the [commit history](https://github.com/NamhyeonKo/tag-ontology/commits/main).
+Earlier versions are in the [commit history](https://github.com/tag-ontology/tag-ontology/commits/main).

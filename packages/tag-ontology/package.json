@@ -6,7 +6,7 @@
   "author": "NamhyeonKo",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/NamhyeonKo/tag-ontology.git",
+    "url": "git+https://github.com/tag-ontology/tag-ontology.git",
     "directory": "packages/tag-ontology"
   },
   "type": "module",
@@ -53,7 +53,7 @@
     "yaml": "2.9.1"
   },
   "bugs": {
-    "url": "https://github.com/NamhyeonKo/tag-ontology/issues"
+    "url": "https://github.com/tag-ontology/tag-ontology/issues"
   },
-  "homepage": "https://github.com/NamhyeonKo/tag-ontology#readme"
+  "homepage": "https://github.com/tag-ontology/tag-ontology#readme"
 }

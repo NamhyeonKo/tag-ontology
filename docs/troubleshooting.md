@@ -30,4 +30,4 @@ Common errors and solutions when using `tag-ontology` (CLI & library) or `@tag-o
 
 - **Symptom:** Browser or webview CSP blocks an inline `<style>` element inside `force-graph` or `cytoscape`.
 - **Cause:** `@tag-ontology/ui` itself never injects `<style>` tags or uses `new Function`, but upstream graph dependencies may include a `styleInject` helper.
-- **Fix:** Strip runtime `styleInject` calls during bundling and load `@tag-ontology/ui/styles.css` as a static stylesheet (see [vscode-tag-ontology's `esbuild.config.mjs`](https://github.com/NamhyeonKo/vscode-tag-ontology/blob/main/esbuild.config.mjs)).
+- **Fix:** Strip runtime `styleInject` calls during bundling and load `@tag-ontology/ui/styles.css` as a static stylesheet (see [vscode-tag-ontology's `esbuild.config.mjs`](https://github.com/tag-ontology/vscode-tag-ontology/blob/main/esbuild.config.mjs)).
