@@ -1,5 +1,4 @@
 import ForceGraph3D, { type ForceGraph3DInstance } from '3d-force-graph';
-import { forceCenter } from 'd3-force-3d';
 import type { Ontology } from 'tag-ontology';
 import {
   arrowAt,
@@ -698,15 +697,7 @@ export class ForceGraph3DCanvas {
       });
     }
 
-    graph.d3Force('center', null);
     graph.d3Force('gravity', this.gravityForce());
-    const settleCenter = forceCenter<ThreeNode>();
-    graph.d3Force('settleCenter', Object.assign((alpha: number) => {
-      // Recenter the layout as it settles without pulling it away from a dragged node.
-      if (this.dragId === undefined) {
-        settleCenter.strength((this.state?.forces.center ?? 0.52) * CENTER_SCALE)(alpha);
-      }
-    }, { initialize: (nodes: ThreeNode[]) => settleCenter.initialize?.(nodes) }));
     const scene = graph.scene();
     scene.fog = new Fog(this.theme.background, 1, 1000);
     this.lines = new LineSegments(new BufferGeometry(), new LineBasicMaterial({ vertexColors: true, transparent: true }));
