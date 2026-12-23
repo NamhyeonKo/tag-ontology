@@ -167,3 +167,12 @@ The `tag-ontology/view` subpath holds the editor-independent view logic shared a
 
 - **Why:** the Obsidian plugin and the VS Code extension must produce the same layout, colors, labels and normalized settings (anticipated in [23](#23-a-repository-of-its-own)). Putting this code under `tag-ontology/view` keeps both editors reading one implementation without pulling Node or DOM code into `core`.
 - **Rejected:** a separate npm package (another version to coordinate alongside `tag-ontology`); keeping two copies across the plugin and VS Code repositories (the two would drift, as the plugin and `vault_meta.py` did before [6](#6-one-validator)).
+
+## 25. Document search without an index or embeddings
+
+`search-tags` and `search-docs` answer from the files as they are at that moment. `core/search.ts` holds the rules as pure functions over notes and the dictionary, and `vault` reads the files.
+
+- **Why:** notes change often, and an index or a set of embeddings is one more thing to keep current, wrong until it is updated. People and agents see the same thing, the frontmatter and the tag dictionary, and an agent that searches again with another tag can make up for words that don't match.
+- **Experimental:** whether the dictionary helps an agent more than `grep` alone is being measured. The commands may change or go until then.
+- **Rejected:** one tool per kind of search (keyword, tag, vector), which can't join conditions; embeddings for descriptions or text; a stored inverted index.
+- **Cost:** every run reads every note.

@@ -43,6 +43,8 @@ export interface Issue {
 export interface ValidateOptions {
   // 'kebab' also warns about names that aren't lowercase letters and digits joined by single hyphens.
   names?: 'obsidian' | 'kebab';
+  // Leaves out warnings, whose checks on a large, deep hierarchy take far longer than finding the errors.
+  errorsOnly?: boolean;
 }
 
 // An entry that passed the shape checks; a list field that failed them is kept as empty so it isn't reported twice.
@@ -131,6 +133,8 @@ export function validate(raw: unknown, options: ValidateOptions = {}): Issue[] {
   }
   const cycle = [...waiting].filter(([tag, count]) => count > 0 && isAbove(tag, tag)).map(([tag]) => tag);
   for (const tag of cycle) report('broader-cycle', `Cycle in broader relations: ${cycle.join(', ')}`, { tag });
+  // Everything below is a warning.
+  if (options.errorsOnly) return issues.sort(compareIssues);
 
   for (const tag of tags) {
     const error = tagNameError(tag);
@@ -174,6 +178,6 @@ export const isWellFormed = (raw: unknown, issues = validate(raw)): raw is RawDi
 
 // The plugin opens exactly the dictionaries without errors; this throws the first one and tells TypeScript the shape holds.
 export function assertDictionary(raw: unknown): asserts raw is RawDictionary {
-  const error = validate(raw).find(issue => issue.severity === 'error');
+  const [error] = validate(raw, { errorsOnly: true });
   if (error) throw new Error(error.message);
 }
