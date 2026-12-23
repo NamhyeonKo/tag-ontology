@@ -4,6 +4,14 @@ Changes to the `tag-ontology` package (library and CLI). The [CLI contract](http
 
 ## Unreleased
 
+## 0.7.1 — 2026-12-24
+
+### Fixed
+
+- **Graph center force default:** Match the default strength of Obsidian's built-in Graph view.
+
+[Full changelog](https://github.com/tag-ontology/tag-ontology/compare/tag-ontology-0.7.0...tag-ontology-0.7.1)
+
 ## 0.7.0 — 2026-12-20
 
 Adds safe Markdown note tag rewriting to the shared core/vault/view layers and switches the ecosystem license to Apache-2.0.

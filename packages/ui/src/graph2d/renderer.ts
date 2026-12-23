@@ -2,6 +2,7 @@ import { forceCollide } from 'd3-force-3d';
 import ForceGraph from 'force-graph';
 import type { Ontology } from 'tag-ontology';
 import {
+  FORCES,
   buildGraph2D,
   computeCenterTransform,
   computeFitTransform,
@@ -28,6 +29,7 @@ import {
   type GraphHostAdapter,
   type SharedGraphState,
 } from '../adapter.ts';
+import { centerForceStrength } from '../center-force.ts';
 import { createEl } from '../dom.ts';
 
 type GraphInstance = ForceGraph<GraphNode2D, GraphLink2D>;
@@ -255,7 +257,7 @@ export class ForceGraph2DCanvas implements Graph2DRenderer {
         'gravity',
         Object.assign(
           (alpha: number) => {
-            const k = (this.state?.forces.center ?? 0.52) * 0.08 * alpha;
+            const k = centerForceStrength(this.state?.forces.center ?? FORCES.center.value) * alpha;
             for (const node of this.gravityNodes) {
               if (node.fx !== undefined || node.fy !== undefined) continue;
               const x = node.x ?? 0;
