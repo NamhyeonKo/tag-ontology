@@ -337,7 +337,7 @@ Finds notes and returns their frontmatter, not their text: open the note to read
 | Condition | A note meets it when |
 | --- | --- |
 | `--tags` | its tags satisfy the expression: `AND`, `OR`, `NOT` and parentheses, where a space means `AND`. A tag is found by name or alias, ignoring case, and brings its narrower tags; `=tag` is that tag alone. Quote a name with spaces, parentheses or a leading `=`: `'"session timeout" OR oauth'` |
-| `--about` | its title, description, tags or their aliases share a word |
+| `--about` | its title or description shares a word |
 | `--title` | its title has every word. Without a `title` property, the title is the file name |
 | `--type` | its `type` property is the value, ignoring case |
 | `--path` | it is the note, is in the folder, or matches the glob, as in `--exclude` |

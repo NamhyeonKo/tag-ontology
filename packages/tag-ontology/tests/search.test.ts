@@ -63,6 +63,8 @@ test('a card is the frontmatter, without the body', () => {
 });
 
 test('about looks at the fields it is given', () => {
+  // The title and description by default; tags have their own condition.
+  assert.deepEqual([paths({ about: 'expiry' }), paths({ about: '만료' }), paths({ about: '외부' })], [[], ['a/timeout.md'], ['a/oauth.md']]);
   assert.deepEqual(paths({ about: '인증 sign' }), []);
   assert.deepEqual(paths({ about: '만료' }, { about: ['description'] }), []);
   assert.deepEqual(paths({ about: '만료' }, { about: ['title'] }), ['a/timeout.md']);

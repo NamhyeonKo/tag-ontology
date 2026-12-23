@@ -175,4 +175,5 @@ The `tag-ontology/view` subpath holds the editor-independent view logic shared a
 - **Why:** notes change often, and an index or a set of embeddings is one more thing to keep current, wrong until it is updated. People and agents see the same thing, the frontmatter and the tag dictionary, and an agent that searches again with another tag can make up for words that don't match.
 - **Experimental:** whether the dictionary helps an agent more than `grep` alone is being measured. The commands may change or go until then.
 - **Rejected:** one tool per kind of search (keyword, tag, vector), which can't join conditions; embeddings for descriptions or text; a stored inverted index.
+- **`about` is the title and description:** adding tags to that text helped on medical abstracts with expert tags (nDCG@10 22.6 to 26.0) and hurt on Wikipedia passages with categories (34.9 to 31.3), so tags stay a condition of their own. The description alone finds little (3.9 and 14.8).
 - **Cost:** every run reads every note.
