@@ -12,6 +12,10 @@ Changes to the `tag-ontology` package (library and CLI). The [CLI contract](http
 
 - **Opening a large dictionary:** building `Ontology` checks only for errors and no longer computes warnings it then drops. `validate()` takes `errorsOnly` for the same.
 
+### Fixed
+
+- **Graph center force default:** Match the default strength of Obsidian's built-in Graph view.
+
 ## 0.7.0 — 2026-12-20
 
 Adds safe Markdown note tag rewriting to the shared core/vault/view layers and switches the ecosystem license to Apache-2.0.

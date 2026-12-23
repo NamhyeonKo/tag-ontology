@@ -24,7 +24,7 @@ test('sanitizes saved settings to the supported fields', () => {
     dictionaryPath: '03_Resources/tags.json', layout: 'tree', expanded: ['a', 'b'], showNotes: false, showRelated: true,
     customColors: false, hierarchyColors: false, hierarchyPalette: [...DEFAULT_VIEW_SETTINGS.hierarchyPalette], customHierarchyPalette: [], hierarchyPalettePreset: '', savedHierarchyPalettes: [], workingPaletteSource: '', tagColor: '', titleAccent: true, tagListStyle: 'chips', focus: false, focusDescendants: true, focusNotes: true, focusMode: 'off', tagSizeMode: 'cumulative', tagSizeBasis: 'tag', noteLinkSize: true, enable3d: true,
     perspectiveLabels: true, labelSize: 1, kebabNames: false, enableExplorer: true, enableTree: true, enableTreeHorizontal: true,
-    forces3d: { center: 0.52, repel: 10, link: 1, distance: 250 }, dragTension3d: true, language: 'auto',
+    forces3d: { center: 0.518713248970312, repel: 10, link: 1, distance: 250 }, dragTension3d: true, language: 'auto',
     filters3d: { search: '', attachments: false, existingOnly: true, orphans: true },
     display3d: { arrows: false, textFadeThreshold: 0, nodeSize: 1, linkThickness: 1 },
   });
