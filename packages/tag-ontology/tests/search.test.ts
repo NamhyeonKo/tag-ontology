@@ -162,6 +162,15 @@ test('a word of one syllable is found with its particle', () => {
   assert.deepEqual(paths({ about: '책을' }, {}, some).sort(), ['1.md', '2.md']);
 });
 
+test('an English plural and its singular are one word', () => {
+  const some = [note('1.md', [], { title: 'Physicists of two countries' }, ''), note('2.md', [], { title: 'A class on the virus' }, '')];
+  for (const about of ['physicist', 'Country', 'countries']) assert.deepEqual(paths({ about }, {}, some), ['1.md'], about);
+  assert.deepEqual(paths({ about: 'classes viru' }, {}, some), []);
+  assert.deepEqual(paths({ about: 'virus' }, {}, some), ['2.md']);
+  const dict = Object.fromEntries(['french-physicists', 'physicists', 'bakers'].map(tag => [tag, { description: '', broader: [] }]));
+  assert.deepEqual(search({}, [], dict).searchTags('physicist').tags.map(item => item.tag), ['physicists', 'french-physicists']);
+});
+
 test('narrower tags are listed by the notes they bring', () => {
   const leaves = Object.fromEntries(Array.from({ length: 11 }, (_, i) => [`leaf-${i}`, { description: '', broader: ['top'] }]));
   const dict = { top: { description: '', broader: [] }, zoo: { description: '', broader: ['top'] }, deep: { description: '', broader: ['zoo'] }, ...leaves };

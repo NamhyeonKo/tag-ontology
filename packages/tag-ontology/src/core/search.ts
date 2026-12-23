@@ -81,11 +81,17 @@ function property(note: SearchNote | undefined, name: string): string[] {
   return (Array.isArray(value) ? value as unknown[] : [value]).filter(item => ['string', 'number', 'boolean'].includes(typeof item)).map(String).filter(item => item.trim());
 }
 
+// An English plural as its singular, by the three rules of Harman's S-stemmer; nothing else about a word is changed.
+const singular = (word: string) => !/^[a-z]{4,}$/.test(word) ? word
+  : /ies$/.test(word) ? /[ae]ies$/.test(word) ? word : word.replace(/ies$/, 'y')
+  : /es$/.test(word) ? /[aeo]es$/.test(word) ? word : word.slice(0, -1)
+  : /[^us]s$/.test(word) ? word.slice(0, -1) : word;
+
 // Hangul as pairs of syllables, so that a particle doesn't hide a word; other scripts as whole words.
 // A word of one syllable has no pair: in a query it also looks for words that start with it (책 finds 책을), and 책을 for 책 alone.
 export function searchTokens(text: string, asked = false): string[] {
   return (fold(text).match(/[가-힣]+|(?:(?![가-힣])[\p{L}\p{M}\p{N}])+/gu) ?? []).flatMap(word => {
-    if (!/^[가-힣]/.test(word)) return [word];
+    if (!/^[가-힣]/.test(word)) return [singular(word)];
     if (word.length === 1) return asked ? [word, `^${word}`] : [word];
     const pairs = Array.from({ length: word.length - 1 }, (_, i) => word.slice(i, i + 2));
     return asked ? word.length === 2 ? [...pairs, word.slice(0, 1)] : pairs : [...pairs, `^${word.slice(0, 1)}`];
@@ -197,7 +203,8 @@ export class DocumentSearch {
       const tier = keys.includes(term) ? 2 : keys.some(key => key.length > 1 && (key.includes(term) || term.includes(key))) ? 1 : 0;
       if (tier || words.has(tag)) tiers.set(tag, tier);
     }
-    return [...tiers.keys()].sort((a, b) => (tiers.get(b) ?? 0) - (tiers.get(a) ?? 0) || (words.get(b) ?? 0) - (words.get(a) ?? 0) || byCodeUnit(a, b));
+    // Among equals, the shorter name: physicists before 19th-century-french-physicists.
+    return [...tiers.keys()].sort((a, b) => (tiers.get(b) ?? 0) - (tiers.get(a) ?? 0) || (words.get(b) ?? 0) - (words.get(a) ?? 0) || a.length - b.length || byCodeUnit(a, b));
   }
 
   // A dictionary tag, or else the tags with that alias, and a tag of that name that only notes use.
