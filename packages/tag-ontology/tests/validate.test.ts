@@ -172,3 +172,10 @@ test('isKebabName accepts only lowercase words and digits joined by single hyphe
   for (const name of ['ml', 'machine-learning', 'cve-2026-41266']) assert.ok(isKebabName(name), name);
   for (const name of ['', 'ML', 'Python', 'machine_learning', 'a--b', '-a', 'a-', 'a/b']) assert.ok(!isKebabName(name), name);
 });
+
+test('errorsOnly gives the same errors and no warnings', () => {
+  const raw = { a: { description: '', broader: ['b'], related: ['none'] }, b: { description: 'B', broader: ['a'] }, 'c d': { description: 'C' } };
+  const all = validate(raw), errors = validate(raw, { errorsOnly: true });
+  assert.ok(all.length > errors.length);
+  assert.deepEqual(errors, all.filter(item => item.severity === 'error'));
+});
