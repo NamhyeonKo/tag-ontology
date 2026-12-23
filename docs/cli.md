@@ -343,7 +343,7 @@ Finds notes and returns their frontmatter, not their text: open the note to read
 | `--path` | it is the note, is in the folder, or matches the glob, as in `--exclude` |
 | `--body` | its text holds at least one of the words literally, ignoring case. `"Quoted words"` are one phrase |
 
-Notes are ordered by how well `--about` and `--body` match: more of the words, and rarer ones, come first. With neither, by path. Korean text is compared by pairs of syllables, so a particle doesn't hide a word.
+Notes are ordered by how well `--about` and `--body` match: more of the words, and rarer ones, come first. With neither, by path. For `--about`, Korean is compared by pairs of syllables, so a particle doesn't hide a word of two syllables or more; a word of one syllable is found when the query is that syllable, alone or with a particle of one syllable that the note uses too.
 
 ```json
 {

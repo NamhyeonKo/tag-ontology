@@ -79,7 +79,7 @@ test('narrower tags stop at the depth given', () => {
 test('an unknown tag and a broken condition are errors, not empty results', () => {
   assert.throws(() => search().searchDocs({ tags: 'session' }), (error: Error) => error instanceof SearchError && error.message.includes('session-expiry'));
   for (const tags of ['(redis', 'redis AND', 'redis )', 'OR redis', 'NOT']) assert.throws(() => search().searchDocs({ tags }), SearchError, tags);
-  assert.throws(() => search().searchDocs({ about: ' ' }), SearchError);
+  for (const given of [{ about: ' ' }, { title: '""' }, { body: '" "' }, {}]) assert.throws(() => search().searchDocs(given), SearchError);
   assert.equal(search().searchDocs({ tags: 'oauth AND redis' }).total, 0);
 });
 
@@ -121,6 +121,13 @@ test('tag names that need quoting survive in next searches', () => {
   }
   assert.equal(engine.searchDocs({ tags: '"=x" AND "a(b)"' }).total, 2);
   assert.equal(engine.searchDocs({ tags: '"OR"' }).total, 2);
+});
+
+test('a tag name that starts with # is found, and # before a name is ignored', () => {
+  const dict = { '#security': { description: '', broader: [] }, auth: { description: '', broader: ['#security'] } };
+  const engine = search({}, [note('1.md', ['auth'], null, 'q'), note('2.md', ['#security'], null, 'q'), note('3.md', ['#security'], null, 'z')], dict);
+  assert.deepEqual(['#security', '#auth', 'auth'].map(tags => engine.searchDocs({ tags }).total), [3, 1, 1]);
+  assert.deepEqual(engine.searchDocs({ tags: 'auth' }).next.map(item => item.total), [3]);
 });
 
 test('a note tagged with an alias adds to what the alias finds', () => {

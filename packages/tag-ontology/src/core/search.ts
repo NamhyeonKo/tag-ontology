@@ -150,7 +150,7 @@ export class DocumentSearch {
   }
 
   searchDocs(conditions: Conditions, { limit = 10, offset = 0, next = true }: Page & { next?: boolean } = {}): DocumentResults {
-    const blank = CONDITIONS.find(name => conditions[name]?.trim() === '');
+    const blank = CONDITIONS.find(name => conditions[name] !== undefined && !conditions[name].replaceAll('"', '').trim());
     if (blank) throw new SearchError(`The ${blank} condition is empty.`);
     const given = Object.fromEntries(CONDITIONS.flatMap(name => conditions[name]?.trim() ? [[name, conditions[name].trim()]] : [])) as Conditions;
     if (!Object.keys(given).length) throw new SearchError(`Give at least one condition: ${CONDITIONS.join(', ')}.`);
@@ -200,7 +200,8 @@ export class DocumentSearch {
 
   // A dictionary tag, or else the tags with that alias, and a tag of that name that only notes use.
   private resolve(raw: string): string[] {
-    const key = fold(raw.replace(/^#/, '')), name = this.names.get(key), aliased = this.byAlias.get(key) ?? [];
+    // A leading # is how people write a tag, but a name can also hold one.
+    const exact = fold(raw), key = this.names.has(exact) || this.byAlias.has(exact) ? exact : exact.replace(/^#/, ''), name = this.names.get(key), aliased = this.byAlias.get(key) ?? [];
     if (name !== undefined) return this.model.entries.has(name) ? [name] : [...aliased, name];
     if (aliased.length) return aliased;
     const similar = this.rankTags(raw).slice(0, 5);
