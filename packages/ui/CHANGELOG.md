@@ -4,6 +4,10 @@ Changes to the `@tag-ontology/ui` package, the browser graph views shared by the
 
 ## Unreleased
 
+### Fixed
+
+- Linked nodes follow a dragged node in the 3D force graph when drag tension is enabled, matching the 2D force graph.
+
 ## 0.1.4 — 2026-12-20
 
 ### Fixed
