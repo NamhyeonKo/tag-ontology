@@ -697,6 +697,7 @@ export class ForceGraph3DCanvas {
       });
     }
 
+    graph.d3Force('center', null);
     graph.d3Force('gravity', this.gravityForce());
     const scene = graph.scene();
     scene.fog = new Fog(this.theme.background, 1, 1000);

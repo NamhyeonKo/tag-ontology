@@ -63,6 +63,13 @@ test('ForceGraph3DCanvas locks hover highlight onto the dragged node until relea
   assert.match(graph3dSrc, /this\.dragId = item\.id;/);
 });
 
+test('both force graphs leave centering to gravity so linked nodes can follow a drag', () => {
+  for (const source of [graph2dSrc, graph3dSrc]) {
+    assert.match(source, /\.d3Force\('center', null\)/);
+    assert.match(source, /\.d3Force\(\s*'gravity',/);
+  }
+});
+
 test('MindMapCanvas guards large trees with viewport culling and avoids large GPU layer promotion', () => {
   assert.match(mindmapSrc, /CULL_THRESHOLD_NODES/);
   assert.match(mindmapSrc, /is-large/);
