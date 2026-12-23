@@ -34,7 +34,7 @@ Options:
   --offset <n>          Results to skip (search-tags, search-docs)
   --depth <n>           Levels of narrower tags a tag brings (search-tags, search-docs; default: all)
   --tags <condition>    Tags with AND, OR, NOT and ( ); =tag for the tag alone (search-docs)
-  --about <words>       Words in the title, description, tags and tag aliases (search-docs)
+  --about <words>       Words in the title and description (search-docs)
   --title <words>       Words the title must have (search-docs)
   --type <value>        The frontmatter type (search-docs)
   --path <path>         A note, a folder or a glob (search-docs)

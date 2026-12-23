@@ -26,7 +26,7 @@ export type AboutField = 'title' | 'description' | 'tags' | 'aliases';
 export interface SearchOptions {
   // How many levels of narrower tags a tag brings; all of them when absent.
   depth?: number;
-  // Which text `about` is compared with.
+  // Which text `about` is compared with; the title and description when absent. Tags have a condition of their own.
   about?: readonly AboutField[];
 }
 
@@ -130,7 +130,7 @@ export class DocumentSearch {
   constructor(model: Ontology, notes: readonly SearchNote[], options: SearchOptions = {}) {
     this.model = model;
     this.depth = options.depth ?? Infinity;
-    this.fields = options.about ?? ['title', 'description', 'tags', 'aliases'];
+    this.fields = options.about ?? ['title', 'description'];
     // A lone # in the frontmatter is read as a tag with no name.
     this.notes = new Map(notes.map(note => [note.path, { ...note, tags: note.tags.filter(tag => tag.trim()) }]));
     for (const [tag, entry] of model.entries) {
