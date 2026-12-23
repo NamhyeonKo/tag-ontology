@@ -24,7 +24,7 @@ npx tag-ontology check --root /path/to/vault --json
 | `tag-ontology` | Pure dictionary model (`Ontology`), `validate`, `usage`, `planChanges`, `isKebabName` (no filesystem or editor deps) |
 | `tag-ontology/vault` | Node-only vault scanner (`scan`) and dictionary reader (`readDictionary`) |
 | `tag-ontology/view` | Shared graph layout, focus, sizing, color palette, explorer card, and 11-language i18n view models |
-| `tag-ontology` (CLI) | `check`, `scan`, `usage`, `show`, `suggest`, `subset`, `plan`, `apply` |
+| `tag-ontology` (CLI) | `check`, `scan`, `usage`, `show`, `suggest`, `subset`, `plan`, `apply`, `search-tags`, `search-docs` |
 
 ## Quick Example
 

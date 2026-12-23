@@ -1,19 +1,20 @@
 #!/usr/bin/env node
-import { readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { Ontology, type Suggestion } from '../core/ontology.ts';
 import { planChanges } from '../core/plan.ts';
+import { DocumentSearch, SearchError } from '../core/search.ts';
 import { usage } from '../core/usage.ts';
 import { serialize } from '../core/dictionary.ts';
 import { compareIssues, isWellFormed, validate, type Issue } from '../core/validate.ts';
 import { findDictionary, readDictionary, writeDictionary } from '../vault/dictionary-file.ts';
-import { PathError, scan } from '../vault/scan.ts';
+import { PathError, readNotes, scan } from '../vault/scan.ts';
 import { OverlayError, overlayIssues, readOverlay } from '../vault/overlay.ts';
 import { argumentsOf, HELP, UsageError } from './arguments.ts';
 import { readChanges } from './changes.ts';
 import { show, type NoteSources } from './show.ts';
 import { subset } from './subset.ts';
-import { checkText, editText, scanText, showText, suggestText, usageText, visible, type EditFields } from './text.ts';
+import { checkText, documentsText, editText, scanText, showText, suggestText, tagsText, usageText, visible, type EditFields } from './text.ts';
 
 function run(): void {
   const args = argumentsOf(process.argv.slice(2));
@@ -45,7 +46,9 @@ function run(): void {
     output(issues, { notes }, undefined, sorted => scanText(result.notes, sorted));
     return;
   }
-  const file = readDictionary(dictionary);
+  const searching = command === 'search-tags' || command === 'search-docs';
+  // Notes can be searched in a vault that has no dictionary yet; one named with --dictionary must exist.
+  const file = searching && values.dictionary === undefined && !existsSync(dictionary) ? { raw: {}, hash: '', issues: [] } : readDictionary(dictionary);
   if (command === 'plan' || command === 'apply') {
     const changesFile = resolve(root, rest[0]!);
     const path = relative(root, changesFile);
@@ -71,7 +74,7 @@ function run(): void {
     edited(plan.issues, { ...result, written: true, hash });
     return;
   }
-  const issues = file.issues.length ? file.issues : validate(file.raw, { names });
+  const issues = file.issues.length ? file.issues : validate(file.raw, { names, errorsOnly: searching });
   if (command === 'check' || issues.some(item => item.severity === 'error')) { output(issues); return; }
   if (!isWellFormed(file.raw, issues)) { output(issues); return; }
   if (command === 'subset') {
@@ -90,6 +93,22 @@ function run(): void {
       if (result.length) matched = term;
     }
     output([], { query: rest[0], matched, suggestions: result }, 0, () => suggestText(result));
+    return;
+  }
+  if (searching) {
+    const read = readNotes(root, { exclude });
+    const notes = read.notes.map(({ path, frontmatter, body, tags, bodyTags }) =>
+      ({ path, frontmatter, body, tags: [...new Set([...tags, ...bodyTags, ...overlay.get(path) ?? []])] }));
+    const found = [...read.issues, ...overlayIssues(root, overlay, new Set(notes.map(note => note.path)))];
+    const search = new DocumentSearch(new Ontology(file.raw, []), notes, { depth: args.depth });
+    const page = { limit: args.limit, offset: args.offset };
+    if (command === 'search-tags') {
+      const result = search.searchTags(rest.join(' '), page);
+      output(found, { ...result }, undefined, () => tagsText(result));
+    } else {
+      const result = search.searchDocs(values, { ...page, next: !values['no-next'] });
+      output(found, { ...result }, undefined, () => documentsText(result));
+    }
     return;
   }
   const all = scan(root, { exclude });
@@ -113,7 +132,7 @@ function run(): void {
 
 try { run(); }
 catch (error) {
-  const code = error instanceof UsageError || error instanceof PathError || error instanceof OverlayError
+  const code = error instanceof UsageError || error instanceof PathError || error instanceof OverlayError || error instanceof SearchError
     || error instanceof Error && 'syscall' in error && typeof error.syscall === 'string' ? 2 : 70;
   process.stderr.write(`tag-ontology: ${visible(error instanceof Error ? error.message : String(error))}\n`);
   process.exitCode = code;

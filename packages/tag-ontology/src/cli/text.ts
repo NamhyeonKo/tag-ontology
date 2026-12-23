@@ -1,5 +1,6 @@
 // What the CLI prints without --json. It is for people, not a contract (docs/cli.md), so it may change in any release.
 import type { EntryDiff } from '../core/plan.ts';
+import type { DocumentResults, TagResults } from '../core/search.ts';
 import type { Usage } from '../core/usage.ts';
 import type { Issue } from '../core/validate.ts';
 import type { ScannedNote } from '../vault/scan.ts';
@@ -109,4 +110,20 @@ export function editText(command: 'plan' | 'apply', fields: EditFields, issues: 
   else if (fields.written) lines.push(`Written. New hash: ${fields.hash ?? '-'}`);
   else lines.push(diff && !diff.length ? 'Nothing to write.' : 'Not written.');
   return lines;
+}
+
+export function tagsText({ total, tags }: TagResults): string[] {
+  return total ? [...tags.flatMap(item => [
+    `${item.tag}  ${count(item.documents, 'note')}${item.aliases.length ? `  (${item.aliases.join(', ')})` : ''}`,
+    ...item.description ? [`  ${item.description}`] : [],
+  ]), `${tags.length} of ${count(total, 'tag')}`] : ['No matching tags.'];
+}
+
+export function documentsText({ total, documents, next }: DocumentResults): string[] {
+  return [
+    ...documents.flatMap(item => [`${item.path}  ${item.title}`, `  ${item.description ?? item.excerpt ?? ''}`,
+      ...item.match ? [`  > ${item.match}`] : [], ...item.tags.length ? [`  tags: ${item.tags.join(', ')}`] : []]),
+    total ? `${documents.length} of ${count(total, 'note')}` : 'No matching notes.',
+    ...next.map(item => `Next: ${Object.entries(item.conditions).map(([name, value]) => `--${name} '${value}'`).join(' ')}  ${count(item.total, 'note')}, ${item.because}`),
+  ];
 }

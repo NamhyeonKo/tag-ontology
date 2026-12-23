@@ -3,5 +3,6 @@ export * from './core/dictionary.ts';
 export * from './core/locations.ts';
 export * from './core/ontology.ts';
 export * from './core/plan.ts';
+export * from './core/search.ts';
 export * from './core/usage.ts';
 export * from './core/validate.ts';

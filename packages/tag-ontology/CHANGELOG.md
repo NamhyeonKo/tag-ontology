@@ -4,6 +4,14 @@ Changes to the `tag-ontology` package (library and CLI). The [CLI contract](http
 
 ## Unreleased
 
+### Added
+
+- **Document search (experimental):** `search-tags` finds tags by name, alias or description, and `search-docs` finds notes by tag expression, words, title, type, path or body text. Both read the files as they are, with no index and no embeddings, and return frontmatter instead of text. The library exports `DocumentSearch`, and `readNotes` from `tag-ontology/vault`.
+
+### Changed & Performance
+
+- **Opening a large dictionary:** building `Ontology` checks only for errors and no longer computes warnings it then drops. `validate()` takes `errorsOnly` for the same.
+
 ## 0.7.0 — 2026-12-20
 
 Adds safe Markdown note tag rewriting to the shared core/vault/view layers and switches the ecosystem license to Apache-2.0.

@@ -9,7 +9,7 @@ Overview reference for both npm packages in this monorepo (`tag-ontology` and `@
 | `tag-ontology` | Pure JS (Node, Browser, Workers) | `Ontology`, dictionary normalization & lookup, `validate`, `usage`, `planChanges`, dictionary path discovery (`locations`), kebab-case checks. Zero filesystem or DOM dependencies. |
 | `tag-ontology/vault` | Node.js `>=22.18` | `readDictionary`, `scan`, frontmatter/body tag extraction, link resolution, `.tow/` overlay reading, safe tag rewrite helpers. |
 | `tag-ontology/view` | Pure JS (Editor / Browser hosts) | Hierarchy depth computation, depth color palettes, 2D/3D/Mind map/Explorer view-model builders, focus mode highlighting, node sizing, search filters, dictionary check sections, and 11-language i18n (`en`, `ko`, `ja`, `zh-CN`, `zh-TW`, `es`, `fr`, `de`, `pt-BR`, `ru`, `it`). |
-| `tag-ontology` (CLI bin) | Node.js `>=22.18` | Commands: `check`, `scan`, `usage`, `show`, `suggest`, `subset`, `plan`, `apply`. |
+| `tag-ontology` (CLI bin) | Node.js `>=22.18` | Commands: `check`, `scan`, `usage`, `show`, `suggest`, `subset`, `plan`, `apply`, `search-tags`, `search-docs`. |
 
 ## `@tag-ontology/ui` Package Entry Points
 

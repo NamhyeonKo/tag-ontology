@@ -9,7 +9,7 @@ const version = (JSON.parse(readFileSync(new URL('../package.json', import.meta.
 
 test('--help aligns the --tags-file description with adjacent option descriptions', () => {
   const help = cli(['--help']).stdout;
-  assert.match(help, /^  --tags-file <file>    Tags for files without them; repeatable \(scan, usage, show\)$/m);
+  assert.match(help, /^  --tags-file <file>    Tags for files without them; repeatable \(scan, usage, show, search-tags, search-docs\)$/m);
 });
 
 test('--version and --help print and exit 0', () => {
@@ -17,7 +17,7 @@ test('--version and --help print and exit 0', () => {
   const help = cli(['--help']);
   assert.equal(help.code, 0);
   assert.match(help.stdout, /^Usage: tag-ontology <command>/);
-  assert.match(help.stdout, /^  --tags-file <file>    Tags for files without them; repeatable \(scan, usage, show\)$/m);
+  assert.match(help.stdout, /^  --tags-file <file>    Tags for files without them; repeatable \(scan, usage, show, search-tags, search-docs\)$/m);
 });
 
 test('wrong usage exits 2 with nothing on stdout and the reason on stderr', () => {

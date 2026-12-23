@@ -87,13 +87,18 @@ export class Ontology {
     this.unused = [...this.direct].filter(([, taggedNotes]) => taggedNotes.length === 0).map(([tag]) => tag);
   }
 
-  descendants(tag: string): Set<string> {
+  // `depth` limits how many levels down it goes.
+  descendants(tag: string, depth = Infinity): Set<string> {
     const found = new Set<string>();
-    const queue = [tag];
-    for (const item of queue) {
-      for (const child of this.children.get(item) ?? []) {
-        if (!found.has(child)) { found.add(child); queue.push(child); }
+    let level = [tag];
+    for (let step = 0; step < depth && level.length; step++) {
+      const below: string[] = [];
+      for (const item of level) {
+        for (const child of this.children.get(item) ?? []) {
+          if (!found.has(child)) { found.add(child); below.push(child); }
+        }
       }
+      level = below;
     }
     return found;
   }

@@ -25,6 +25,7 @@ export interface ScanOptions {
 }
 
 export interface Scan { notes: ScannedNote[]; issues: Issue[] }
+export interface ReadNote extends ScannedNote { body: string }
 
 // A path given to scan() that it can't use, which the CLI reports as wrong usage.
 export class PathError extends Error {}
@@ -33,6 +34,12 @@ const globToRegExp = (glob: string) => new RegExp(`^${glob.replace(/^\.\//, '').
   token => token === '**/' ? '(?:.*/)?' : token === '**' ? '.*' : token === '*' ? '[^/]*' : token === '?' ? '[^/]' : `\\${token}`)}$`);
 
 export function scan(root: string, options: ScanOptions = {}): Scan {
+  const { notes, issues } = readNotes(root, options);
+  return { notes: notes.map(({ path, frontmatter, tags, bodyTags, headings, links }) => ({ path, frontmatter, tags, bodyTags, headings, links })), issues };
+}
+
+// scan() with the text of each note, which the scan's own output leaves out.
+export function readNotes(root: string, options: ScanOptions = {}): { notes: ReadNote[]; issues: Issue[] } {
   const patterns = (options.exclude ?? []).map(globToRegExp);
   const matches = (path: string) => patterns.some(pattern => pattern.test(path));
   // A note is skipped when a glob matches its path or the path of a folder above it.
@@ -65,7 +72,7 @@ export function scan(root: string, options: ScanOptions = {}): Scan {
     else if (stats.isFile() && isIncludedNote(path)) found.add(path);
   }
 
-  const notes: ScannedNote[] = [], issues: Issue[] = [];
+  const notes: ReadNote[] = [], issues: Issue[] = [];
   for (const path of [...found].sort()) {
     const { frontmatter, body, error } = readFrontmatter(readFileSync(join(root, path), 'utf8'));
     let jsonFrontmatter = frontmatter, problem = error;
@@ -73,7 +80,7 @@ export function scan(root: string, options: ScanOptions = {}): Scan {
     catch { jsonFrontmatter = null; problem = 'The frontmatter cannot be represented as JSON (for example, circular YAML aliases).'; }
     if (problem !== undefined) issues.push(issue('invalid-frontmatter', `${path}: ${problem}`, { path }));
     const { tags: bodyTags, headings, links } = readBody(body);
-    notes.push({ path, frontmatter: jsonFrontmatter, tags: frontmatterTags(frontmatter), bodyTags, headings, links });
+    notes.push({ path, frontmatter: jsonFrontmatter, tags: frontmatterTags(frontmatter), bodyTags, headings, links, body });
   }
   return { notes, issues: issues.sort(compareIssues) };
 }
