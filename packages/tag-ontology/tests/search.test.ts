@@ -130,6 +130,12 @@ test('a tag name that starts with # is found, and # before a name is ignored', (
   assert.deepEqual(engine.searchDocs({ tags: 'auth' }).next.map(item => item.total), [3]);
 });
 
+test('a tag with no name is not a tag', () => {
+  const engine = search({}, [note('1.md', ['', 'work'], null, 'q'), note('2.md', ['', 'work'], null, 'q'), note('3.md', [], null, 'q')], { '': { description: '', broader: [] }, work: { description: '', broader: [''] } });
+  assert.deepEqual(engine.searchDocs({ body: 'q' }).next.map(item => item.conditions), [{ tags: 'work' }]);
+  assert.deepEqual(engine.searchDocs({ tags: 'work' }).next, []);
+});
+
 test('a note tagged with an alias adds to what the alias finds', () => {
   assert.deepEqual(paths({ tags: '인증' }, {}, [...notes, note('c.md', ['인증'], null, '')]), ['a/oauth.md', 'a/timeout.md', 'c.md']);
 });

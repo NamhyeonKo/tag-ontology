@@ -72,6 +72,7 @@ const tagWords = (expression: string): string[] => [...expression.matchAll(/[()]
 
 // A name that the expression would read as something else is quoted. One with a quote in it can't be written.
 const tagWord = (tag: string) => /^[^\s()"=][^\s()"]*$/.test(tag) && !['AND', 'OR', 'NOT'].includes(tag) ? tag : `"${tag}"`;
+const isWritable = (tag: string) => tag.trim() !== '' && !tag.includes('"');
 const isTagWord = (word: string) => !['(', ')', 'AND', 'OR', 'NOT'].includes(word);
 
 // A property's text, found as Obsidian finds tags: the first key with the name, in any case. YAML reads a title like 1984 as a number.
@@ -130,12 +131,13 @@ export class DocumentSearch {
     this.model = model;
     this.depth = options.depth ?? Infinity;
     this.fields = options.about ?? ['title', 'description', 'tags', 'aliases'];
-    this.notes = new Map(notes.map(note => [note.path, note]));
+    // A lone # in the frontmatter is read as a tag with no name.
+    this.notes = new Map(notes.map(note => [note.path, { ...note, tags: note.tags.filter(tag => tag.trim()) }]));
     for (const [tag, entry] of model.entries) {
       this.names.set(fold(tag), tag);
       for (const alias of entry.aliases) this.byAlias.set(fold(alias), [...new Set([...this.byAlias.get(fold(alias)) ?? [], tag])]);
     }
-    for (const note of notes) {
+    for (const note of this.notes.values()) {
       for (const raw of note.tags) {
         const tag = this.names.get(fold(raw)) ?? raw;
         this.names.set(fold(raw), tag);
@@ -333,7 +335,7 @@ export class DocumentSearch {
       for (const [i, word] of words.entries()) {
         if (!isTagWord(word)) continue;
         for (const tag of this.resolve(word.replace(/^=/, '').replaceAll('"', ''))) {
-          for (const parent of (this.model.entries.get(tag)?.broader ?? []).filter(item => !item.includes('"'))) add(`${parent} is broader than ${tag}`, { ...conditions, tags: words.map((item, j) => i === j ? tagWord(parent) : item).join(' ') });
+          for (const parent of (this.model.entries.get(tag)?.broader ?? []).filter(item => isWritable(item))) add(`${parent} is broader than ${tag}`, { ...conditions, tags: words.map((item, j) => i === j ? tagWord(parent) : item).join(' ') });
         }
       }
     }
@@ -343,7 +345,7 @@ export class DocumentSearch {
     }
     // A tag frequent in this result and rare elsewhere says more than one that is frequent everywhere.
     const weight = (tag: string) => (shared.get(tag) ?? 0) * Math.log(this.notes.size / (this.tagged.get(tag)?.size ?? 1));
-    for (const tag of [...shared.keys()].filter(item => (shared.get(item) ?? 0) > 1 && !item.includes('"')).sort((a, b) => weight(b) - weight(a) || byCodeUnit(a, b)).slice(0, NEXT_SHOWN + 1)) {
+    for (const tag of [...shared.keys()].filter(item => (shared.get(item) ?? 0) > 1 && isWritable(item)).sort((a, b) => weight(b) - weight(a) || byCodeUnit(a, b)).slice(0, NEXT_SHOWN + 1)) {
       if (order.length > limit) add(`narrows this result to ${tag}`, { ...conditions, tags: tags === undefined ? tagWord(tag) : `( ${tags} ) AND ${tagWord(tag)}` });
       else add(`${shared.get(tag)} of these are tagged ${tag}`, { tags: tagWord(tag) });
     }
