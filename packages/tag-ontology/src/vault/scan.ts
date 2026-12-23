@@ -1,6 +1,7 @@
 // Which files of a vault are notes, and what `tag-ontology scan` reads from each (docs/cli.md, Notes).
 import { lstatSync, readdirSync, readFileSync } from 'node:fs';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { globToRegExp } from '../core/glob.ts';
 import { isIncludedNote } from '../core/ontology.ts';
 import { compareIssues, issue, type Issue } from '../core/validate.ts';
 import { readBody, type Heading } from './body.ts';
@@ -29,9 +30,6 @@ export interface ReadNote extends ScannedNote { body: string }
 
 // A path given to scan() that it can't use, which the CLI reports as wrong usage.
 export class PathError extends Error {}
-
-const globToRegExp = (glob: string) => new RegExp(`^${glob.replace(/^\.\//, '').replace(/\/$/, '').replace(/\*\*\/|\*\*|\*|\?|[.+^${}()|[\]\\]/g,
-  token => token === '**/' ? '(?:.*/)?' : token === '**' ? '.*' : token === '*' ? '[^/]*' : token === '?' ? '[^/]' : `\\${token}`)}$`);
 
 export function scan(root: string, options: ScanOptions = {}): Scan {
   const { notes, issues } = readNotes(root, options);

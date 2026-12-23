@@ -112,6 +112,48 @@ test('next searches run, find something and differ from the result', () => {
   assert.deepEqual(search().searchDocs({ tags: 'oauth AND redis' }, { next: false }).next, []);
 });
 
+test('tag names that need quoting survive in next searches', () => {
+  const dict = { 'security topics': { description: '', broader: [] }, authentication: { description: '', broader: ['security topics'] } };
+  const odd = [note('1.md', ['a(b)', '=x'], null, 'q'), note('2.md', ['a(b)', '=x'], null, 'q'), note('3.md', ['authentication'], null, 'q'), note('4.md', ['OR', 'say"it'], null, 'z'), note('5.md', ['OR', 'say"it'], null, 'q')];
+  const engine = search({}, odd, dict);
+  for (const given of [{ tags: 'authentication' }, { body: 'q' }, { path: '**' }, { body: 'q', tags: 'NOT authentication' }]) {
+    for (const item of engine.searchDocs(given, { limit: 1 }).next) assert.equal(engine.searchDocs(item.conditions).total, item.total);
+  }
+  assert.equal(engine.searchDocs({ tags: '"=x" AND "a(b)"' }).total, 2);
+  assert.equal(engine.searchDocs({ tags: '"OR"' }).total, 2);
+});
+
+test('a note tagged with an alias adds to what the alias finds', () => {
+  assert.deepEqual(paths({ tags: '인증' }, {}, [...notes, note('c.md', ['인증'], null, '')]), ['a/oauth.md', 'a/timeout.md', 'c.md']);
+});
+
+test('titles that are numbers, in capitals or not text are kept', () => {
+  const odd = [note('1.md', [], { title: 1984 }, ''), note('2.md', [], { Title: 'Capital', Description: 'Said' }, ''), note('3.md', [], { title: { a: 1 } }, '')];
+  const cards = search({}, odd).searchDocs({ path: '**' }).documents.map(item => [item.title, item.description, item.properties]);
+  assert.deepEqual(cards, [['1984', undefined, {}], ['Capital', 'Said', {}], ['3', undefined, { title: { a: 1 } }]]);
+  assert.deepEqual(paths({ title: '1984' }, {}, odd), ['1.md']);
+});
+
+test('paths follow the globs of --exclude, and decomposed Hangul is found', () => {
+  const some = [note('README.md', [], null, ''), note('notes/x/README.md', [], null, ''), note('세션.md'.normalize('NFD'), [], null, '')];
+  assert.deepEqual(paths({ path: '**/README.md' }, {}, some), ['README.md', 'notes/x/README.md']);
+  assert.deepEqual(paths({ path: './notes' }, {}, some), ['notes/x/README.md']);
+  for (const given of [{ title: '세션' }, { about: '세션' }, { path: '세션.md' }]) assert.equal(search({}, some).searchDocs(given).total, 1);
+});
+
+test('a word of one syllable is found with its particle', () => {
+  const some = [note('1.md', [], { title: '책을 읽는 법' }, ''), note('2.md', [], { title: '책' }, ''), note('3.md', [], { title: '공책' }, '')];
+  assert.deepEqual(paths({ about: '책' }, {}, some).sort(), ['1.md', '2.md']);
+  assert.deepEqual(paths({ about: '책을' }, {}, some).sort(), ['1.md', '2.md']);
+});
+
+test('narrower tags are listed by the notes they bring', () => {
+  const leaves = Object.fromEntries(Array.from({ length: 11 }, (_, i) => [`leaf-${i}`, { description: '', broader: ['top'] }]));
+  const dict = { top: { description: '', broader: [] }, zoo: { description: '', broader: ['top'] }, deep: { description: '', broader: ['zoo'] }, ...leaves };
+  const some = [...Object.keys(leaves).map(tag => note(`${tag}.md`, [tag], null, '')), note('d1.md', ['deep'], null, ''), note('d2.md', ['deep'], null, '')];
+  assert.deepEqual(search({}, some, dict).searchTags('top').tags[0]?.narrower[0], { tag: 'zoo', documents: 2 });
+});
+
 function vault(t: { after: (fn: () => void) => void }) {
   const root = mkdtempSync(join(tmpdir(), 'tag-ontology-search-'));
   t.after(() => { rmSync(root, { recursive: true, force: true }); });
@@ -146,6 +188,8 @@ test('the commands tell wrong usage and unreadable frontmatter from no result', 
   writeFileSync(join(root, 'broken.md'), '---\ntitle: [\n---\nfindable');
   const broken = json(['search-docs', '--body', 'findable'], root);
   assert.deepEqual([broken.code, broken.doc.total, (broken.doc.issues as { code: string }[])[0]?.code], [0, 1, 'invalid-frontmatter']);
+  assert.match(cli(['search-docs', '--body', 'findable'], root).stdout, /warning: broken\.md/);
+  assert.match(cli(['search-docs', '--tags', '', '--body', 'x'], root).stderr, /tags condition is empty/);
   assert.match(cli(['search-docs', '--tags', 'redis'], root).stdout, /a\/timeout\.md {2}세션 만료 시간 조정/);
   assert.match(cli(['search-tags', 'nothing-like-it-xyz'], root).stdout, /No matching tags/);
 });

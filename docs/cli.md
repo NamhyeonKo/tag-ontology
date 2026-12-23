@@ -306,7 +306,7 @@ Without `--json`, stdout is exactly the resulting dictionary in the same seriali
 tag-ontology search-tags [words…] [--limit N] [--offset N] [--depth N] [--json]
 ```
 
-Finds tags by the words of their name, aliases and description. A tag whose name or alias is the query comes first, then one whose name or alias contains it or is contained in it, then the rest by how well the words match. Without words, lists every tag, the most used first. Tags that notes use but the dictionary doesn't define are included, with an empty `description`.
+Finds tags by the words of their name, aliases and description. A tag whose name or alias is the query comes first, then one whose name or alias contains it or is contained in it, then the rest by how well the words match. Without words, lists every tag, those written on the most notes first. Tags that notes use but the dictionary doesn't define are included, with an empty `description`.
 
 ```json
 {
@@ -322,7 +322,7 @@ Finds tags by the words of their name, aliases and description. A tag whose name
 
 - `total`: how many tags match, before `--limit` and `--offset`.
 - `documents`: notes with the tag or a narrower one.
-- `narrower`: the ten most used at most.
+- `narrower`: at most ten, those with the most `documents` first.
 
 ### search-docs
 
@@ -332,15 +332,15 @@ Finds tags by the words of their name, aliases and description. A tag whose name
 tag-ontology search-docs [--tags <condition>] [--about <words>] [--title <words>] [--type <value>] [--path <path>] [--body <words>] [--limit N] [--offset N] [--depth N] [--no-next] [--json]
 ```
 
-Finds notes and returns their frontmatter, not their text: open the note to read it. At least one condition is needed, and a note must meet all of them. Files are read on every run, so there is no index to update.
+Finds notes and returns their frontmatter, not their text: open the note to read it. At least one condition is needed, none may be empty, and a note must meet all of them. Files are read on every run, so there is no index to update.
 
 | Condition | A note meets it when |
 | --- | --- |
-| `--tags` | its tags satisfy the expression: `AND`, `OR`, `NOT` and parentheses, where a space means `AND`. A tag is found by name or alias, ignoring case, and brings its narrower tags; `=tag` is that tag alone. Quote an alias with spaces: `'"session timeout" OR oauth'` |
+| `--tags` | its tags satisfy the expression: `AND`, `OR`, `NOT` and parentheses, where a space means `AND`. A tag is found by name or alias, ignoring case, and brings its narrower tags; `=tag` is that tag alone. Quote a name with spaces, parentheses or a leading `=`: `'"session timeout" OR oauth'` |
 | `--about` | its title, description, tags or their aliases share a word |
 | `--title` | its title has every word. Without a `title` property, the title is the file name |
 | `--type` | its `type` property is the value, ignoring case |
-| `--path` | it is the note, is in the folder, or matches the glob |
+| `--path` | it is the note, is in the folder, or matches the glob, as in `--exclude` |
 | `--body` | its text holds at least one of the words literally, ignoring case. `"Quoted words"` are one phrase |
 
 Notes are ordered by how well `--about` and `--body` match: more of the words, and rarer ones, come first. With neither, by path. Korean text is compared by pairs of syllables, so a particle doesn't hide a word.
@@ -359,7 +359,8 @@ Notes are ordered by how well `--about` and `--body` match: more of the words, a
 
 - `total`: how many notes match, before `--limit` and `--offset`. No match is success, with `total` 0.
 - `tags`: from the frontmatter, the body and `--tags-file`.
-- `properties`: the rest of the frontmatter.
+- `title`, `description`: read from the property of that name, in any case; a number is taken as text.
+- `properties`: the rest of the frontmatter, including a `title` or `description` that isn't text.
 - `excerpt`: the start of the text, only in place of a missing `description`.
 - `match`: only with `--body`, the line that matched best, cut to 160 characters.
 - `length`: characters in the text.

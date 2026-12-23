@@ -1,5 +1,6 @@
 // Finding documents through their frontmatter and the tag dictionary (docs/cli.md, search-tags and search-docs).
 // Nothing is indexed: the caller passes the notes as they are now, and every answer is computed from them.
+import { globToRegExp } from './glob.ts';
 import type { Ontology } from './ontology.ts';
 
 export interface SearchNote {
@@ -61,22 +62,38 @@ export class SearchError extends Error {}
 
 const NARROWER_SHOWN = 10, NEXT_SHOWN = 5;
 const byCodeUnit = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
-const strings = (value: unknown): string[] => (Array.isArray(value) ? value as unknown[] : [value]).filter(item => typeof item === 'string');
-const squeeze = (text: string) => text.toLowerCase().replace(/[\s_-]+/g, '');
+// Text as it is compared: case ignored, and Hangul composed, since macOS file names may hold it decomposed.
+const fold = (text: string) => text.normalize('NFC').toLowerCase();
+const squeeze = (text: string) => fold(text).replace(/[\s_-]+/g, '');
 // Words, or "quoted phrases" kept whole.
-const phrases = (text: string) => [...new Set([...text.matchAll(/"([^"]+)"|([^\s"]+)/g)].map(found => (found[1] ?? found[2] ?? '').toLowerCase()))];
+const phrases = (text: string) => [...new Set([...text.matchAll(/"([^"]+)"|([^\s"]+)/g)].map(found => fold(found[1] ?? found[2] ?? '')))];
 
 const tagWords = (expression: string): string[] => [...expression.matchAll(/[()]|=?"[^"]+"|[^\s()]+/g)].map(found => found[0]);
 
+// A name that the expression would read as something else is quoted. One with a quote in it can't be written.
+const tagWord = (tag: string) => /^[^\s()"=][^\s()"]*$/.test(tag) && !['AND', 'OR', 'NOT'].includes(tag) ? tag : `"${tag}"`;
+const isTagWord = (word: string) => !['(', ')', 'AND', 'OR', 'NOT'].includes(word);
+
+// A property's text, found as Obsidian finds tags: the first key with the name, in any case. YAML reads a title like 1984 as a number.
+function property(note: SearchNote | undefined, name: string): string[] {
+  const key = Object.keys(note?.frontmatter ?? {}).find(item => item.toLowerCase() === name), value = key === undefined ? undefined : note?.frontmatter?.[key];
+  return (Array.isArray(value) ? value as unknown[] : [value]).filter(item => ['string', 'number', 'boolean'].includes(typeof item)).map(String).filter(item => item.trim());
+}
+
 // Hangul as pairs of syllables, so that a particle doesn't hide a word; other scripts as whole words.
-export function searchTokens(text: string): string[] {
-  return (text.toLowerCase().match(/[가-힣]+|(?:(?![가-힣])[\p{L}\p{M}\p{N}])+/gu) ?? []).flatMap(word =>
-    /^[가-힣]{2}/.test(word) ? Array.from({ length: word.length - 1 }, (_, i) => word.slice(i, i + 2)) : [word]);
+// A word of one syllable has no pair: in a query it also looks for words that start with it (책 finds 책을), and 책을 for 책 alone.
+export function searchTokens(text: string, asked = false): string[] {
+  return (fold(text).match(/[가-힣]+|(?:(?![가-힣])[\p{L}\p{M}\p{N}])+/gu) ?? []).flatMap(word => {
+    if (!/^[가-힣]/.test(word)) return [word];
+    if (word.length === 1) return asked ? [word, `^${word}`] : [word];
+    const pairs = Array.from({ length: word.length - 1 }, (_, i) => word.slice(i, i + 2));
+    return asked ? word.length === 2 ? [...pairs, word.slice(0, 1)] : pairs : [...pairs, `^${word.slice(0, 1)}`];
+  });
 }
 
 // BM25 over texts counted on the spot. Only texts with at least one of the words get a score.
 function rank(query: string, texts: ReadonlyMap<string, readonly string[]>, k = 1.2, b = 0.75): Map<string, number> {
-  const words = new Set(searchTokens(query)), counts = new Map<string, Map<string, number>>(), scores = new Map<string, number>();
+  const words = new Set(searchTokens(query, true)), counts = new Map<string, Map<string, number>>(), scores = new Map<string, number>();
   let total = 0;
   for (const [key, tokens] of texts) {
     total += tokens.length;
@@ -97,9 +114,6 @@ function rank(query: string, texts: ReadonlyMap<string, readonly string[]>, k = 
   return scores;
 }
 
-const globToRegExp = (glob: string) => new RegExp(`^${glob.replace(/\*\*|\*|\?|[.+^${}()|[\]\\]/g,
-  token => token === '**' ? '.*' : token === '*' ? '[^/]*' : token === '?' ? '[^/]' : `\\${token}`)}$`);
-
 export class DocumentSearch {
   private readonly notes: Map<string, SearchNote>;
   // Tag names by their lower-case form: the dictionary's, then tags only notes use.
@@ -118,13 +132,13 @@ export class DocumentSearch {
     this.fields = options.about ?? ['title', 'description', 'tags', 'aliases'];
     this.notes = new Map(notes.map(note => [note.path, note]));
     for (const [tag, entry] of model.entries) {
-      this.names.set(tag.toLowerCase(), tag);
-      for (const alias of entry.aliases) this.byAlias.set(alias.toLowerCase(), [...this.byAlias.get(alias.toLowerCase()) ?? [], tag]);
+      this.names.set(fold(tag), tag);
+      for (const alias of entry.aliases) this.byAlias.set(fold(alias), [...new Set([...this.byAlias.get(fold(alias)) ?? [], tag])]);
     }
     for (const note of notes) {
       for (const raw of note.tags) {
-        const tag = this.names.get(raw.toLowerCase()) ?? raw;
-        this.names.set(raw.toLowerCase(), tag);
+        const tag = this.names.get(fold(raw)) ?? raw;
+        this.names.set(fold(raw), tag);
         this.tagged.set(tag, (this.tagged.get(tag) ?? new Set()).add(note.path));
       }
     }
@@ -136,6 +150,8 @@ export class DocumentSearch {
   }
 
   searchDocs(conditions: Conditions, { limit = 10, offset = 0, next = true }: Page & { next?: boolean } = {}): DocumentResults {
+    const blank = CONDITIONS.find(name => conditions[name]?.trim() === '');
+    if (blank) throw new SearchError(`The ${blank} condition is empty.`);
     const given = Object.fromEntries(CONDITIONS.flatMap(name => conditions[name]?.trim() ? [[name, conditions[name].trim()]] : [])) as Conditions;
     if (!Object.keys(given).length) throw new SearchError(`Give at least one condition: ${CONDITIONS.join(', ')}.`);
     const found = this.match(given), order = [...found.keys()].sort((a, b) => (found.get(b) ?? 0) - (found.get(a) ?? 0) || byCodeUnit(a, b));
@@ -155,11 +171,10 @@ export class DocumentSearch {
 
   private tagCard(tag: string): TagCard {
     const entry = this.model.entries.get(tag);
-    const own = (name: string) => this.tagged.get(name)?.size ?? 0;
     return {
       ...this.countOf(tag), aliases: [...entry?.aliases ?? []], description: entry?.description ?? '',
       broader: (entry?.broader ?? []).map(this.countOf),
-      narrower: [...this.model.children.get(tag) ?? []].sort((a, b) => own(b) - own(a) || byCodeUnit(a, b)).slice(0, NARROWER_SHOWN).map(this.countOf),
+      narrower: [...this.model.children.get(tag) ?? []].map(this.countOf).sort((a, b) => b.documents - a.documents || byCodeUnit(a.tag, b.tag)).slice(0, NARROWER_SHOWN),
       related: this.model.related(tag).map(this.countOf),
     };
   }
@@ -183,9 +198,11 @@ export class DocumentSearch {
     return [...tiers.keys()].sort((a, b) => (tiers.get(b) ?? 0) - (tiers.get(a) ?? 0) || (words.get(b) ?? 0) - (words.get(a) ?? 0) || byCodeUnit(a, b));
   }
 
+  // A dictionary tag, or else the tags with that alias, and a tag of that name that only notes use.
   private resolve(raw: string): string[] {
-    const key = raw.replace(/^#/, '').toLowerCase(), name = this.names.get(key), found = name === undefined ? this.byAlias.get(key) : [name];
-    if (found) return found;
+    const key = fold(raw.replace(/^#/, '')), name = this.names.get(key), aliased = this.byAlias.get(key) ?? [];
+    if (name !== undefined) return this.model.entries.has(name) ? [name] : [...aliased, name];
+    if (aliased.length) return aliased;
     const similar = this.rankTags(raw).slice(0, 5);
     throw new SearchError(`Unknown tag ${raw}.${similar.length ? ` Try: ${similar.join(', ')}.` : ''}`);
   }
@@ -232,14 +249,14 @@ export class DocumentSearch {
     let found = tags === undefined ? [...this.notes.keys()] : [...this.select(tags)];
     if (title !== undefined) {
       const words = phrases(title);
-      found = found.filter(item => { const name = this.titleOf(item).toLowerCase(); return words.every(word => name.includes(word)); });
+      found = found.filter(item => { const name = fold(this.titleOf(item)); return words.every(word => name.includes(word)); });
     }
     if (type !== undefined) {
-      found = found.filter(item => strings(this.notes.get(item)?.frontmatter?.type).some(value => value.toLowerCase() === type.toLowerCase()));
+      found = found.filter(item => property(this.notes.get(item), 'type').some(value => fold(value) === fold(type)));
     }
     if (path !== undefined) {
-      const pattern = globToRegExp(path), folder = `${path.replace(/\/$/, '')}/`;
-      found = found.filter(item => item === path || item.startsWith(folder) || pattern.test(item));
+      const wanted = path.normalize('NFC').replace(/^\.\//, '').replace(/\/$/, ''), pattern = globToRegExp(wanted);
+      found = found.filter(item => { const name = item.normalize('NFC'); return name === wanted || name.startsWith(`${wanted}/`) || pattern.test(name); });
     }
     let scores = new Map(found.map(item => [item, 0]));
     for (const part of [about === undefined ? undefined : this.rankAbout(about), body === undefined ? undefined : this.grep(body)]) {
@@ -256,9 +273,9 @@ export class DocumentSearch {
     if (!this.aboutTokens.size) {
       for (const [path, note] of this.notes) {
         const text: Record<AboutField, () => string[]> = {
-          title: () => [this.titleOf(path)], description: () => strings(note.frontmatter?.description),
+          title: () => [this.titleOf(path)], description: () => property(note, 'description'),
           tags: () => note.tags.map(tag => tag.replaceAll(/[_/-]/g, ' ')),
-          aliases: () => note.tags.flatMap(tag => this.model.entries.get(this.names.get(tag.toLowerCase()) ?? tag)?.aliases ?? []),
+          aliases: () => note.tags.flatMap(tag => this.model.entries.get(this.names.get(fold(tag)) ?? tag)?.aliases ?? []),
         };
         this.aboutTokens.set(path, searchTokens(this.fields.flatMap(field => text[field]()).join(' ')));
       }
@@ -270,7 +287,7 @@ export class DocumentSearch {
   private grep(query: string): Map<string, number> {
     const scores = new Map<string, number>(), hits = new Map<string, string[]>(phrases(query).map(word => [word, []]));
     for (const [path, note] of this.notes) {
-      const text = note.body.toLowerCase();
+      const text = fold(note.body);
       for (const [word, paths] of hits) if (text.includes(word)) paths.push(path);
     }
     for (const paths of hits.values()) {
@@ -280,13 +297,15 @@ export class DocumentSearch {
   }
 
   private titleOf(path: string): string {
-    const title = this.notes.get(path)?.frontmatter?.title;
-    return typeof title === 'string' && title.trim() ? title.trim() : path.slice(path.lastIndexOf('/') + 1).replace(/\.md$/, '');
+    return property(this.notes.get(path), 'title').join(' ').trim() || path.slice(path.lastIndexOf('/') + 1).replace(/\.md$/, '');
   }
 
   private documentCard(path: string, body?: string): DocumentCard {
-    const note = this.notes.get(path)!, description = strings(note.frontmatter?.description).join(' ').trim();
-    const properties = Object.fromEntries(Object.entries(note.frontmatter ?? {}).filter(([key]) => !/^(title|description|tags)$/i.test(key)));
+    const note = this.notes.get(path)!, description = property(note, 'description').join(' ').trim();
+    // What the card already shows is left out; a title that isn't text, for one, stays here.
+    const shown = new Set(['title', 'description', 'tags'].flatMap(name => name === 'tags' || property(note, name).length
+      ? Object.keys(note.frontmatter ?? {}).find(key => key.toLowerCase() === name) ?? [] : []));
+    const properties = Object.fromEntries(Object.entries(note.frontmatter ?? {}).filter(([key]) => !shown.has(key)));
     return {
       path, title: this.titleOf(path),
       ...description ? { description } : { excerpt: Array.from(note.body.replace(/\s+/g, ' ').trim()).slice(0, 120).join('') },
@@ -311,21 +330,21 @@ export class DocumentSearch {
     if (tags !== undefined && order.length < 3) {
       const words = tagWords(tags);
       for (const [i, word] of words.entries()) {
-        if (['(', ')', 'AND', 'OR', 'NOT'].includes(word)) continue;
+        if (!isTagWord(word)) continue;
         for (const tag of this.resolve(word.replace(/^=/, '').replaceAll('"', ''))) {
-          for (const parent of this.model.entries.get(tag)?.broader ?? []) add(`${parent} is broader than ${tag}`, { ...conditions, tags: words.map((item, j) => i === j ? parent : item).join(' ') });
+          for (const parent of (this.model.entries.get(tag)?.broader ?? []).filter(item => !item.includes('"'))) add(`${parent} is broader than ${tag}`, { ...conditions, tags: words.map((item, j) => i === j ? tagWord(parent) : item).join(' ') });
         }
       }
     }
     const shared = new Map<string, number>();
     for (const path of order.slice(0, Math.max(limit, 10))) {
-      for (const tag of new Set(this.notes.get(path)?.tags.map(raw => this.names.get(raw.toLowerCase()) ?? raw))) shared.set(tag, (shared.get(tag) ?? 0) + 1);
+      for (const tag of new Set(this.notes.get(path)?.tags.map(raw => this.names.get(fold(raw)) ?? raw))) shared.set(tag, (shared.get(tag) ?? 0) + 1);
     }
     // A tag frequent in this result and rare elsewhere says more than one that is frequent everywhere.
     const weight = (tag: string) => (shared.get(tag) ?? 0) * Math.log(this.notes.size / (this.tagged.get(tag)?.size ?? 1));
-    for (const tag of [...shared.keys()].filter(item => (shared.get(item) ?? 0) > 1).sort((a, b) => weight(b) - weight(a) || byCodeUnit(a, b)).slice(0, NEXT_SHOWN + 1)) {
-      if (order.length > limit) add(`narrows this result to ${tag}`, { ...conditions, tags: tags === undefined ? tag : `( ${tags} ) AND ${tag}` });
-      else add(`${shared.get(tag)} of these are tagged ${tag}`, { tags: tag });
+    for (const tag of [...shared.keys()].filter(item => (shared.get(item) ?? 0) > 1 && !item.includes('"')).sort((a, b) => weight(b) - weight(a) || byCodeUnit(a, b)).slice(0, NEXT_SHOWN + 1)) {
+      if (order.length > limit) add(`narrows this result to ${tag}`, { ...conditions, tags: tags === undefined ? tagWord(tag) : `( ${tags} ) AND ${tagWord(tag)}` });
+      else add(`${shared.get(tag)} of these are tagged ${tag}`, { tags: tagWord(tag) });
     }
     return next;
   }
@@ -334,9 +353,9 @@ export class DocumentSearch {
 function matchingLine(body: string, words: readonly string[]): string {
   let best = '', most = 0;
   for (const line of body.split('\n')) {
-    const lower = line.toLowerCase(), held = words.filter(word => lower.includes(word)).length;
-    if (held > most) { best = line; most = held; }
+    const lower = fold(line), held = words.filter(word => lower.includes(word)).length;
+    if (held > most) { best = line.normalize('NFC'); most = held; }
   }
-  const at = Math.max(0, Math.min(...words.map(word => best.toLowerCase().indexOf(word)).filter(i => i >= 0), best.length) - 60);
+  const at = Math.max(0, Math.min(...words.map(word => fold(best).indexOf(word)).filter(i => i >= 0), best.length) - 60);
   return best.slice(at, at + 160).trim();
 }

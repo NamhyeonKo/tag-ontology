@@ -14,7 +14,7 @@ import { argumentsOf, HELP, UsageError } from './arguments.ts';
 import { readChanges } from './changes.ts';
 import { show, type NoteSources } from './show.ts';
 import { subset } from './subset.ts';
-import { checkText, documentsText, editText, scanText, showText, suggestText, tagsText, usageText, visible, type EditFields } from './text.ts';
+import { checkText, documentsText, editText, issueLines, scanText, showText, suggestText, tagsText, usageText, visible, type EditFields } from './text.ts';
 
 function run(): void {
   const args = argumentsOf(process.argv.slice(2));
@@ -104,10 +104,10 @@ function run(): void {
     const page = { limit: args.limit, offset: args.offset };
     if (command === 'search-tags') {
       const result = search.searchTags(rest.join(' '), page);
-      output(found, { ...result }, undefined, () => tagsText(result));
+      output(found, { ...result }, undefined, sorted => [...tagsText(result), ...issueLines(sorted)]);
     } else {
       const result = search.searchDocs(values, { ...page, next: !values['no-next'] });
-      output(found, { ...result }, undefined, () => documentsText(result));
+      output(found, { ...result }, undefined, sorted => [...documentsText(result), ...issueLines(sorted)]);
     }
     return;
   }
