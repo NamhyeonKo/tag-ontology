@@ -54,7 +54,8 @@ export const TEXT_FADE = { min: -3, max: 3, step: 0.1, value: 0 } as const;
 export const NODE_SIZE = { min: 0.1, max: 5, step: 0.1, value: 1 } as const;
 export const LINK_THICKNESS = { min: 0.1, max: 5, step: 0.1, value: 1 } as const;
 export const FORCES: Record<keyof Forces, { min: number; max: number; step: number; value: number }> = {
-  center: { min: 0, max: 1, step: 0.01, value: 0.52 },
+  // Obsidian's default slider position maps to an effective center force of 0.1.
+  center: { min: 0, max: 1, step: 0.01, value: 0.518713248970312 },
   repel: { min: 0, max: 20, step: 0.1, value: 10 },
   link: { min: 0, max: 1, step: 0.01, value: 1 },
   distance: { min: 30, max: 500, step: 1, value: 250 },

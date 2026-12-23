@@ -1,6 +1,7 @@
 import ForceGraph3D, { type ForceGraph3DInstance } from '3d-force-graph';
 import type { Ontology } from 'tag-ontology';
 import {
+  FORCES,
   arrowAt,
   buildGraph3D,
   computeFlyDestination,
@@ -48,6 +49,7 @@ import {
 } from 'three';
 import SpriteText from 'three-spritetext';
 import { DEFAULT_GRAPH_THEME, type SharedGraphState } from '../adapter.ts';
+import { centerForceStrength } from '../center-force.ts';
 import { createEl } from '../dom.ts';
 
 export interface Graph3DCallbacks {
@@ -112,7 +114,6 @@ interface LinkForce3D {
 const REPEL_SCALE = -6;
 const DOUBLE_CLICK_MS = 200;
 const DISTANCE_SCALE = 0.12;
-const CENTER_SCALE = 0.04;
 const ALPHA_MIN = 0.001;
 const ARROW = 1.8;
 const DASH = 1.6;
@@ -1258,7 +1259,7 @@ export class ForceGraph3DCanvas {
   private gravityForce(): ((alpha: number) => void) & { initialize: (nodes: ThreeNode[]) => void } {
     let nodes: (ThreeNode & { vx?: number; vy?: number; vz?: number })[] = [];
     const force = (alpha: number): void => {
-      const pull = (this.state?.forces.center ?? 0.52) * CENTER_SCALE * alpha;
+      const pull = centerForceStrength(this.state?.forces.center ?? FORCES.center.value) * alpha;
       for (const node of nodes) {
         node.vx = (node.vx ?? 0) - (node.x ?? 0) * pull;
         node.vy = (node.vy ?? 0) - (node.y ?? 0) * pull;
