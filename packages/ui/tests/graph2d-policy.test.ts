@@ -70,6 +70,13 @@ test('both force graphs leave centering to gravity so linked nodes can follow a 
   }
 });
 
+test('the 3D graph settles toward the center only outside a node drag', () => {
+  const start = graph3dSrc.indexOf("graph.d3Force('settleCenter'");
+  const settleForce = graph3dSrc.slice(start, graph3dSrc.indexOf('const scene = graph.scene()', start));
+  assert.match(settleForce, /if \(this\.dragId === undefined\)/);
+  assert.match(settleForce, /settleCenter\.strength\(\(this\.state\?\.forces\.center \?\? 0\.52\) \* CENTER_SCALE\)/);
+});
+
 test('MindMapCanvas guards large trees with viewport culling and avoids large GPU layer promotion', () => {
   assert.match(mindmapSrc, /CULL_THRESHOLD_NODES/);
   assert.match(mindmapSrc, /is-large/);
