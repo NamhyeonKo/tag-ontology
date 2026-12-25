@@ -4,6 +4,14 @@ Changes to the `@tag-ontology/ui` package, the browser graph views shared by the
 
 ## Unreleased
 
+## 0.1.5 — 2026-12-24
+
+### Fixed
+
+- **Graph center force:** Use Obsidian's nonlinear center-force slider in 2D and 3D. Built on `tag-ontology` `0.7.1`.
+
+[Full changelog](https://github.com/tag-ontology/tag-ontology/compare/tag-ontology-ui-0.1.4...tag-ontology-ui-0.1.5)
+
 ## 0.1.4 — 2026-12-20
 
 ### Fixed

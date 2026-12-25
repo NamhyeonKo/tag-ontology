@@ -1,11 +1,20 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { computeLabelOpacity3D, labelOpacity2D } from 'tag-ontology/view';
+import { DEFAULT_VIEW_SETTINGS, computeLabelOpacity3D, labelOpacity2D } from 'tag-ontology/view';
+import { centerForceStrength } from '../src/center-force.ts';
 
 const graph2dSrc = readFileSync(new URL('../src/graph2d/renderer.ts', import.meta.url), 'utf8');
 const graph3dSrc = readFileSync(new URL('../src/graph3d/renderer.ts', import.meta.url), 'utf8');
 const mindmapSrc = readFileSync(new URL('../src/mindmap/renderer.ts', import.meta.url), 'utf8');
+
+test('center force follows the Obsidian slider curve', () => {
+  assert.equal(centerForceStrength(0), 0);
+  assert.ok(Math.abs(centerForceStrength(0.52) - 0.1007) < 0.0001);
+  assert.ok(Math.abs(centerForceStrength(0.75) - 0.3093) < 0.0001);
+  assert.equal(centerForceStrength(1), 1);
+  assert.ok(Math.abs(centerForceStrength(DEFAULT_VIEW_SETTINGS.forces3d.center) - 0.1) < 1e-12);
+});
 
 test('labelOpacity2D shows zoomed-out label only for the focused/hovered center node', () => {
   const zoomedOutScale = 0.2;
